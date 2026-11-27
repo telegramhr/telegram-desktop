@@ -172,9 +172,17 @@ $advent_cities = [
 
 $acf_stories = advent_borko_stories((int) get_the_ID());
 
+// AI razgovor radi samo kad je uključen "Borko - advent" i kad postoje SDK i API ključ (plugins/advent-borko).
+$advent_chat_enabled = $acf_stories !== null && function_exists('advent_borko_is_available') && advent_borko_is_available();
+
 return [
     'categories' => $advent_categories,
     'stories'    => $acf_stories ?? array_values(array_filter($advent_stories, fn($s) => !empty($s['published']))),
     'cities'     => $advent_cities,
     'is_demo'    => $acf_stories === null,
+    'chat'       => [
+        'enabled'  => $advent_chat_enabled,
+        'endpoint' => $advent_chat_enabled ? rest_url('advent/v1/borko') : '',
+        'post_id'  => (int) get_the_ID(),
+    ],
 ];
