@@ -1,9 +1,9 @@
 import { $, esc } from "./dom.js";
-import { storyArt } from "./dialog.js";
+import { storyCard, countLabel } from "./cards.js";
 import { CAROUSELS, updateCarousel } from "./carousel.js";
+import { WINTER } from "./guide.js";
 
 export const ALL = "Sve kuglice";
-export const WINTER = "Zimske aktivnosti";
 
 // Mjesta za kuglice na boru (% ilustracije), od vrha prema dnu, red po red.
 // Koriste se za članke bez zadanog položaja (svi iz ACF-a). Najviše TREE_SLOTS.length kuglica;
@@ -47,9 +47,6 @@ function placeOrnaments(stories) {
   return [...fixed, ...slots.map((pos, i) => ({ story: free[i], pos }))];
 }
 
-const storyCard = (s) =>
-  `<button class="story-card" type="button" data-story="${esc(s.id)}">${storyArt(s, "story-art")}<span class="meta">${esc(s.portal)} / ${esc(s.category)}</span><h3>${esc(s.title)}</h3><p>${esc(s.excerpt)}</p><span class="more">Otkrij priču →</span></button>`;
-
 function ornaments(placed, filter) {
   return placed
     .map(({ story: s, pos: [x, y] }) => {
@@ -59,13 +56,9 @@ function ornaments(placed, filter) {
     .join("");
 }
 
-const countLabel = (n) => {
-  const mod10 = n % 10, mod100 = n % 100;
-  const word = mod10 === 1 && mod100 !== 11 ? "priča" : mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14) ? "priče" : "priča";
-  return `${n} ${word}`;
-};
-
-export function createTree({ stories, categories }, onStoryClick) {
+export function createTree({ stories: all, categories }, onStoryClick) {
+  // Zimske aktivnosti pripadaju gradovima vodiča (guide.js), ne boru.
+  const stories = all.filter((s) => s.category !== WINTER);
   let filter = ALL;
   const placed = placeOrnaments(stories);
   $("#ornaments").classList.toggle("is-dense", placed.length > DENSE_FROM);
@@ -76,13 +69,9 @@ export function createTree({ stories, categories }, onStoryClick) {
       .map((c) => `<button type="button" class="${filter === c ? "active" : ""}" aria-pressed="${filter === c}" data-cat="${esc(c)}">${esc(c)}</button>`)
       .join("");
 
-    const main = stories.filter((s) => s.category !== WINTER && (filter === ALL || s.category === filter));
-    const winter = stories.filter((s) => s.category === WINTER);
-    $("#storyCount").textContent = countLabel(main.length);
-    $("#storyGrid").innerHTML = main.map(storyCard).join("");
-    $("#winterCount").textContent = countLabel(winter.length);
-    $("#winterGrid").innerHTML = winter.map(storyCard).join("");
-    $(".winter-stories").hidden = winter.length === 0;
+    const shown = stories.filter((s) => filter === ALL || s.category === filter);
+    $("#storyCount").textContent = countLabel(shown.length);
+    $("#storyGrid").innerHTML = shown.map(storyCard).join("");
     requestAnimationFrame(() => CAROUSELS.forEach(updateCarousel));
   }
 

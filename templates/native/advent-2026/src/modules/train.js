@@ -1,30 +1,9 @@
-import { $, esc, reducedMotion } from "./dom.js";
-import { showDialog } from "./dialog.js";
+import { $, reducedMotion } from "./dom.js";
 
 const TRIP_MS = 65000; // jedan smjer
 const MAX_FRAME_MS = 64;
 const LOOKAHEAD = 16;
 const TURN_SMOOTHING_MS = 85;
-
-export function createStations(cities, onOpen) {
-  $("#stations").innerHTML = cities
-    .map((c, i) => `<button class="station" type="button" style="left:${Number(c.x)}%;top:${Number(c.y)}%" data-city="${i}">${esc(c.name)}</button>`)
-    .join("");
-
-  function showCity(i) {
-    const c = cities[i];
-    if (!c) return;
-    document.querySelectorAll(".station").forEach((b, j) => b.classList.toggle("active", i === j));
-    showDialog(`<p class="eyebrow">Adventski vodič · Stanica ${i + 1}</p><h2>${esc(c.name)}</h2><p class="hand">${esc(c.tagline)}</p><p>${esc(c.body)}</p><p>Na ovoj stanici u kampanji otkrivamo članke i videa o lokalnim okusima, izletima i događanjima.</p><small>Ogledni vodič · Programi i termini adventa za 2026. nisu potvrđeni ovim previewom.</small>`);
-    onOpen?.(c);
-  }
-
-  $("#stations").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-city]");
-    if (b) showCity(Number(b.dataset.city));
-  });
-  return showCity;
-}
 
 /** Vlak vozi po #route, ostaje uspravan i okreće se horizontalno; na kraju se vraća istom trasom. */
 export function initTrain() {

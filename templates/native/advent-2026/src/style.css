@@ -8,6 +8,7 @@
 
 @import "./styles/base.css";
 @import "./styles/layout.css";
+@import "./styles/guide.css";
 
 html {
   scroll-behavior: smooth;

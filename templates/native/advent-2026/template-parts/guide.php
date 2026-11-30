@@ -19,11 +19,11 @@
         </svg>
         <div id="stations"></div>
     </section>
-    <p class="map-caption">Od Zagreba do Dubrovnika, svaka stanica skriva novu priču. Klikni na ime grada i istraži Borkove prijedloge.</p>
+    <p class="map-caption">Od Zagreba do Dubrovnika, svaka stanica skriva novu priču. Klikni na ime grada i otkrij zimske aktivnosti koje te tamo čekaju.</p>
     <section class="stories winter-stories" aria-labelledby="winterTitle">
         <div class="section-head">
             <div>
-                <p class="eyebrow">Iz adventskog vodiča</p>
+                <p class="eyebrow">Stanice adventskog vodiča</p>
                 <h2 id="winterTitle">Zimske aktivnosti</h2>
             </div>
             <div class="carousel-tools">
@@ -34,6 +34,7 @@
                 </div>
             </div>
         </div>
+        <div class="categories city-filter" id="cityFilter" role="group" aria-label="Zimske aktivnosti po gradovima"></div>
         <div class="story-grid" id="winterGrid" tabindex="0" aria-label="Zimske aktivnosti — listaj lijevo ili desno"></div>
     </section>
 </section>

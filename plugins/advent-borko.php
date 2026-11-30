@@ -107,6 +107,15 @@ if (!function_exists('tg_advent_borko_fetch_meta')) {
     }
 }
 
+// AI razgovor s Borkom (baza znanja, pretraga arhive, Claude, REST endpoint).
+require_once __DIR__ . '/advent-borko/knowledge.php';
+require_once __DIR__ . '/advent-borko/story-index.php';
+require_once __DIR__ . '/advent-borko/archive-search.php';
+require_once __DIR__ . '/advent-borko/moderation.php';
+require_once __DIR__ . '/advent-borko/claude.php';
+require_once __DIR__ . '/advent-borko/rest.php';
+require_once __DIR__ . '/advent-borko/migrate.php';
+
 add_action('wp_ajax_tg_advent_borko_fetch', 'tg_advent_borko_ajax_fetch');
 if (!function_exists('tg_advent_borko_ajax_fetch')) {
     function tg_advent_borko_ajax_fetch()

@@ -3195,42 +3195,121 @@ random : Nasumično',
         'show_in_rest' => 0,
     ));
 
-    // Borko - advent (native advent-2026): checkbox + one tab with an article repeater per category.
-    // Category slugs must match the keys read in templates/native/advent-2026/inc/data.php.
+    // Borko - advent (native advent-2026): checkbox + one tab with an article repeater per tree category
+    // Two levels: tab "Kategorije" (group with a tab per tree category) and tab "Zimske aktivnosti" (group with a tab per city). Slugs come from inc/acf-stories.php.
+    require_once dirname(__DIR__) . '/templates/native/advent-2026/inc/acf-stories.php';
+    if (!function_exists('tg_advent_borko_repeater')) {
+        /**
+         * Repeater članaka (URL + autofill naslova, opisa i slike). Ključ field_advent_borko_<slug> se ne mijenja
+         * (na njega se veže admin JS i ACF reference u postmeta); $name je naziv unutar grupe.
+         */
+        function tg_advent_borko_repeater($slug, $name, $label, $instructions) {
+            $repeater = 'field_advent_borko_' . $slug;
+            return array(
+            'key' => $repeater,
+            'label' => $label,
+            'name' => $name,
+            'type' => 'repeater',
+            'instructions' => $instructions,
+            'required' => 0,
+            'conditional_logic' => 0,
+            'layout' => 'block',
+            'button_label' => 'Dodaj članak',
+            'collapsed' => $repeater . '_title',
+            'min' => 0,
+            'max' => 0,
+            'sub_fields' => array(
+                array(
+                    'key' => $repeater . '_url',
+                    'label' => 'URL članka',
+                    'name' => 'url',
+                    'type' => 'url',
+                    'instructions' => 'Zalijepi link — naslov, opis i slika povuku se automatski.',
+                    'required' => 1,
+                    'placeholder' => 'https://www.telegram.hr/...',
+                    'parent_repeater' => $repeater,
+                ),
+                array(
+                    'key' => $repeater . '_title',
+                    'label' => 'Naslov',
+                    'name' => 'title',
+                    'type' => 'text',
+                    'required' => 1,
+                    'parent_repeater' => $repeater,
+                ),
+                array(
+                    'key' => $repeater . '_description',
+                    'label' => 'Opis',
+                    'name' => 'description',
+                    'type' => 'textarea',
+                    'required' => 0,
+                    'rows' => 3,
+                    'new_lines' => '',
+                    'parent_repeater' => $repeater,
+                ),
+                array(
+                    'key' => $repeater . '_ogimage',
+                    'label' => 'Slika s portala',
+                    'name' => 'og_image',
+                    'type' => 'url',
+                    'instructions' => 'Popunjava se automatski iz URL-a članka.',
+                    'required' => 0,
+                    'parent_repeater' => $repeater,
+                ),
+                array(
+                    'key' => $repeater . '_image',
+                    'label' => 'Druga slika (neobavezno)',
+                    'name' => 'image',
+                    'type' => 'image',
+                    'instructions' => 'Ako se postavi, koristi se umjesto slike s portala.',
+                    'required' => 0,
+                    'return_format' => 'id',
+                    'preview_size' => 'medium',
+                    'library' => 'all',
+                    'parent_repeater' => $repeater,
+                ),
+            ),
+            );
+        }
+    }
+
+    if (!function_exists('tg_advent_borko_group')) {
+        /** Grupa (bez naslova) s po jednim tabom i repeaterom za svaku stavku ($items: slug => naziv). */
+        function tg_advent_borko_group($name, $label, array $items, callable $repeater, $when_enabled) {
+            $sub_fields = array();
+            foreach ($items as $slug => $item_label) {
+                $sub_fields[] = array(
+                    'key' => 'field_' . $name . '_tab_' . $slug,
+                    'label' => $item_label,
+                    'name' => '',
+                    'type' => 'tab',
+                    'placement' => 'top',
+                    'endpoint' => 0,
+                );
+                $sub_fields[] = $repeater($slug, $item_label);
+            }
+            return array(
+                'key' => 'field_' . $name,
+                'label' => $label,
+                'name' => $name,
+                'type' => 'group',
+                'conditional_logic' => $when_enabled,
+                'layout' => 'block',
+                'sub_fields' => $sub_fields,
+            );
+        }
+    }
+
     if (!function_exists('tg_advent_borko_fields')) {
         function tg_advent_borko_fields() {
-            $categories = array(
-                'recepti' => 'Recepti',
-                'pokloni' => 'Pokloni',
-                'dom'     => 'Dom',
-                'stil'    => 'Stil',
-                'ljepota' => 'Ljepota',
-                'zimske_aktivnosti' => 'Zimske aktivnosti',
-            );
             $when_enabled = array(
                 array(
                     array('field' => 'field_advent_borko', 'operator' => '==', 'value' => '1'),
                 ),
             );
-
-            $fields = array(
-                array(
-                    'key' => 'field_advent_borko',
-                    'label' => 'Borko - advent',
-                    'name' => 'advent_borko',
-                    'type' => 'true_false',
-                    'instructions' => 'Označiti za Borko adventski native (template advent-2026/index). Prikazuje tabove s člancima po kategorijama.',
-                    'required' => 0,
-                    'conditional_logic' => 0,
-                    'default_value' => 0,
-                    'ui' => 1,
-                ),
-            );
-
-            foreach ($categories as $slug => $label) {
-                $repeater = 'field_advent_borko_' . $slug;
-                $fields[] = array(
-                    'key' => 'field_advent_borko_tab_' . $slug,
+            $tab = static function ($key, $label) use ($when_enabled) {
+                return array(
+                    'key' => 'field_advent_borko_tab_' . $key,
                     'label' => $label,
                     'name' => '',
                     'type' => 'tab',
@@ -3238,72 +3317,32 @@ random : Nasumično',
                     'placement' => 'top',
                     'endpoint' => 0,
                 );
-                $fields[] = array(
-                    'key' => $repeater,
-                    'label' => $label . ' — članci',
-                    'name' => 'advent_borko_' . $slug,
-                    'type' => 'repeater',
-                    'instructions' => 'Svaki članak postaje jedna kuglica na boru i kartica ispod bora. Redoslijed ovdje = redoslijed na stranici.',
+            };
+
+            $fields = array(
+                array(
+                    'key' => 'field_advent_borko',
+                    'label' => 'Borko - advent',
+                    'name' => 'advent_borko',
+                    'type' => 'true_false',
+                    'instructions' => 'Označiti za Borko adventski native (template advent-2026/index). Prikazuje tabove s člancima po kategorijama bora i tab sa zimskim aktivnostima po gradovima vodiča.',
                     'required' => 0,
-                    'conditional_logic' => $when_enabled,
-                    'layout' => 'block',
-                    'button_label' => 'Dodaj članak',
-                    'collapsed' => $repeater . '_title',
-                    'min' => 0,
-                    'max' => 0,
-                    'sub_fields' => array(
-                        array(
-                            'key' => $repeater . '_url',
-                            'label' => 'URL članka',
-                            'name' => 'url',
-                            'type' => 'url',
-                            'instructions' => 'Zalijepi link — naslov, opis i slika povuku se automatski.',
-                            'required' => 1,
-                            'placeholder' => 'https://www.telegram.hr/...',
-                            'parent_repeater' => $repeater,
-                        ),
-                        array(
-                            'key' => $repeater . '_title',
-                            'label' => 'Naslov',
-                            'name' => 'title',
-                            'type' => 'text',
-                            'required' => 1,
-                            'parent_repeater' => $repeater,
-                        ),
-                        array(
-                            'key' => $repeater . '_description',
-                            'label' => 'Opis',
-                            'name' => 'description',
-                            'type' => 'textarea',
-                            'required' => 0,
-                            'rows' => 3,
-                            'new_lines' => '',
-                            'parent_repeater' => $repeater,
-                        ),
-                        array(
-                            'key' => $repeater . '_ogimage',
-                            'label' => 'Slika s portala',
-                            'name' => 'og_image',
-                            'type' => 'url',
-                            'instructions' => 'Popunjava se automatski iz URL-a članka.',
-                            'required' => 0,
-                            'parent_repeater' => $repeater,
-                        ),
-                        array(
-                            'key' => $repeater . '_image',
-                            'label' => 'Druga slika (neobavezno)',
-                            'name' => 'image',
-                            'type' => 'image',
-                            'instructions' => 'Ako se postavi, koristi se umjesto slike s portala.',
-                            'required' => 0,
-                            'return_format' => 'id',
-                            'preview_size' => 'medium',
-                            'library' => 'all',
-                            'parent_repeater' => $repeater,
-                        ),
-                    ),
-                );
-            }
+                    'conditional_logic' => 0,
+                    'default_value' => 0,
+                    'ui' => 1,
+                ),
+            );
+
+            // Dvije razine: gornji tab (Kategorije / Zimske aktivnosti) sadrži grupu s vlastitim tabovima.
+            $fields[] = $tab('kategorije', 'Kategorije');
+            $fields[] = tg_advent_borko_group(ADVENT_BORKO_GROUP_CATEGORIES, 'Kategorije bora', ADVENT_BORKO_CATEGORIES, static function ($slug, $label) {
+                return tg_advent_borko_repeater($slug, $slug, $label . ' — članci', 'Svaki članak postaje jedna kuglica na boru i kartica ispod bora. Redoslijed ovdje = redoslijed na stranici.');
+            }, $when_enabled);
+
+            $fields[] = $tab('zimske_aktivnosti', 'Zimske aktivnosti');
+            $fields[] = tg_advent_borko_group(ADVENT_BORKO_GROUP_CITIES, 'Zimske aktivnosti po gradovima Adventskog vodiča', ADVENT_BORKO_CITIES, static function ($city, $name) {
+                return tg_advent_borko_repeater('grad_' . $city, $city, $name . ' — zimske aktivnosti', 'Prikazuju se na stanici ' . $name . ' u Adventskom vodiču i u karuselu ispod karte (ne na boru). Redoslijed ovdje = redoslijed na stranici.');
+            }, $when_enabled);
 
             return $fields;
         }

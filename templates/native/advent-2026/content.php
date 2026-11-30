@@ -1,5 +1,6 @@
 <?php
 $advent = require __DIR__ . '/inc/data.php';
+$advent_portals = require __DIR__ . '/inc/portals.php';
 $assets = $native_path . '/assets/unlock';
 ?>
 <div class="unlock-december"

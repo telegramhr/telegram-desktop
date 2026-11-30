@@ -23,7 +23,7 @@ export function showStory(story) {
     ? `<a class="pill red article-link" href="${esc(story.url)}">Otkrij više ↗</a>`
     : `<a class="pill red article-link" role="link" aria-disabled="true" title="Poveznica na ovaj članak još nije dodana">Otkrij više ↗</a>`;
 
-  showDialog(`<p class="eyebrow">${esc(story.portal)} · ${esc(story.category)}</p>${storyArt(story, "dialog-art")}<h2>${esc(story.title)}</h2>${story.excerpt ? `<p><em>${esc(story.excerpt)}</em></p>` : ""}${story.body ? `<p>${esc(story.body)}</p>` : ""}<small>${note}</small><br>${link}`);
+  showDialog(`<p class="eyebrow">${esc(story.portal)} · ${esc(story.category)}${story.cityName ? ` · ${esc(story.cityName)}` : ""}</p>${storyArt(story, "dialog-art")}<h2>${esc(story.title)}</h2>${story.excerpt ? `<p><em>${esc(story.excerpt)}</em></p>` : ""}${story.body ? `<p>${esc(story.body)}</p>` : ""}<small>${note}</small><br>${link}`);
 }
 
 export function showAbout() {
