@@ -12,6 +12,7 @@
  *  - published false = članak se ne prikazuje
  *
  * Gradovi (cities): x/y u postocima karte (1536 × 1024), ne smiju prekriti prugu.
+ * Redoslijed gradova = redoslijed stanica uz prugu (Stanica 1, 2, …).
  * Popis gradova (id => naziv) je u ADVENT_BORKO_CITIES (inc/acf-stories.php); ovdje su samo položaj i tekst.
  *
  * Kad je na native postu uključeno "Borko - advent", članci dolaze iz ACF tabova
@@ -134,6 +135,15 @@ $advent_cities = [
         'y'       => 27,
         'tagline' => 'Šetnja gradom, svjetla i topli zalogaji',
         'body'    => 'Prošeći centrom, potraži mirniju ulicu za fotografiranje i odaberi mjesto za topli napitak. Borkov prijedlog: ostavi dio večeri za šetnju bez plana.',
+    ],
+    [
+        // Stanica na adventskoj kućici istočno od Zagreba.
+        'id'      => 'zagrebacka_zupanija',
+        'name'    => ADVENT_BORKO_CITIES['zagrebacka_zupanija'],
+        'x'       => 46.7,
+        'y'       => 24,
+        'tagline' => 'Samobor i okolica: kremšnite, šetnje i zimski izleti',
+        'body'    => 'Na pola sata od Zagreba čekaju te samoborski trg, topla kremšnita i šetnje po brdima. Zagrebačka županija dobra je ideja za kratki zimski izlet izvan grada.',
     ],
     [
         'id'      => 'osijek',

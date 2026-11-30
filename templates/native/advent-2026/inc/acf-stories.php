@@ -19,6 +19,7 @@ if (!defined('ADVENT_BORKO_CITIES')) {
     // Zimske aktivnosti vežu se uz grad i prikazuju samo uz Adventski vodič (ne na boru).
     define('ADVENT_BORKO_CITIES', [
         'zagreb'    => 'Zagreb',
+        'zagrebacka_zupanija' => 'Zagrebačka županija',
         'osijek'    => 'Osijek',
         'rijeka'    => 'Rijeka',
         'split'     => 'Split',
