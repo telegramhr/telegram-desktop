@@ -182,8 +182,51 @@
     right: 2.5%;
     bottom: 44%;
     width: 28%;
+    /* Dno je vezano uz Borka, pa prozor ide prema gore, do vrha scene. */
+    height: min(calc(56% - 24px), 480px);
     max-height: none;
     z-index: 8;
+  }
+  /* Laptop i tablet (položeno): scena je niža, pa prozor koristi cijelu visinu do vrha i širi je. */
+  @media (min-width: 801px) and (max-width: 1439px) {
+    .tree .chat {
+      width: 32%;
+      height: calc(56% - 24px);
+    }
+  }
+  /* Tablet: niska scena, pa zbijeno zaglavlje i prijedlozi u jednom redu ostavljaju više mjesta porukama. */
+  @media (min-width: 801px) and (max-width: 1100px) {
+    .tree .chat {
+      width: 40%;
+    }
+    .tree .chat-head {
+      padding: 10px 14px;
+    }
+    .tree .chat-head strong {
+      font-size: 18px;
+    }
+    .tree .chat > .messages {
+      padding: 12px 14px;
+    }
+    .tree .suggestions {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 0 12px 8px;
+      scrollbar-width: none;
+    }
+    .tree .suggestions button {
+      flex: none;
+    }
+    .tree .chat form:last-child {
+      padding-bottom: 12px;
+    }
+  }
+  .tree .chat.open {
+    display: flex;
+    flex-direction: column;
+  }
+  .tree .chat > * {
+    flex: none;
   }
   .tree .chat:after {
     right: 18%;
@@ -203,8 +246,10 @@
   .tree:has(.chat.open) .tree-chat {
     visibility: hidden;
   }
-  .tree .messages {
-    max-height: 150px;
+  .tree .chat > .messages {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
   }
   .tree .suggestions button {
     font-size: 10px;
@@ -294,6 +339,7 @@
       bottom: auto;
       width: calc(100% - 28px);
       max-width: none;
+      height: auto;
       max-height: none;
       margin: 0 14px 18px;
     }
@@ -319,8 +365,15 @@
       right: 8%;
       bottom: -24px;
     }
-    .tree .messages {
-      max-height: 135px;
+    .tree .chat > .messages {
+      flex: none;
+      height: min(250px, 36vh);
+    }
+    /* Tablet (uspravno) ima više mjesta od mobitela. */
+    @media (min-width: 601px) {
+      .tree .chat > .messages {
+        height: min(380px, 42vh);
+      }
     }
     .tree .chat-head {
       padding: 12px;

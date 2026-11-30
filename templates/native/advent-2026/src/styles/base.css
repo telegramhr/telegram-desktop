@@ -533,6 +533,10 @@
     padding: 10px;
     gap: 6px;
   }
+  /* Bez napomene ispod (demo), polje za pitanje treba malo zraka do ruba. */
+  .chat form:last-child {
+    padding-bottom: 22px;
+  }
   .chat input {
     width: 100%;
     min-width: 0;

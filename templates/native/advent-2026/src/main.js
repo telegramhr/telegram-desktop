@@ -14,7 +14,7 @@ window.addEventListener("DOMContentLoaded", () => {
   initDialog();
   createTree(data, openStory);
   initCarousels(openStory);
-  const showCity = initGuide(data, openStory);
+  initGuide(data, openStory);
   initTrain();
-  initChat({ ...data, showStory, showCity });
+  initChat(data);
 });
