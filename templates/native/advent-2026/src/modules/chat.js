@@ -1,10 +1,10 @@
 import { $, isSafeUrl } from "./dom.js";
 import { askBorko, BorkoError } from "./chat-api.js";
-import { demoAnswer } from "./chat-demo.js";
 
 const RATE_LIMITED = 429;
+const UNAVAILABLE = "Ups! Borko je trenutno na kratkoj pauzi i ne može odgovarati. Uskoro sam opet tu za tebe, pokušaj ponovno malo kasnije. 🎄";
 
-export function initChat({ stories, cities, chat: chatConfig, showStory, showCity }) {
+export function initChat({ chat: chatConfig }) {
   const chat = $("#chat");
   const askHero = $("#askHero");
   const form = $("#chatForm");
@@ -35,13 +35,6 @@ export function initChat({ stories, cities, chat: chatConfig, showStory, showCit
     messages.scrollTop = messages.scrollHeight;
     return b;
   }
-  function action(target, label, onClick) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.textContent = label;
-    btn.addEventListener("click", onClick);
-    target.append(btn);
-  }
   /** Preporuka iz AI odgovora: prava poveznica na članak (otvara se u novoj kartici, razgovor ostaje). */
   function articleLink(target, item) {
     if (!isSafeUrl(item.url) || typeof item.title !== "string") return;
@@ -65,22 +58,6 @@ export function initChat({ stories, cities, chat: chatConfig, showStory, showCit
     chat.querySelectorAll("[data-query]").forEach((b) => { b.disabled = value; });
   }
 
-  function answerFromDemo(question, intro) {
-    const result = demoAnswer(question, { stories, cities });
-    const b = bubble(intro ? `${intro} ${result.text}` : result.text);
-    if (result.cityIndex >= 0) {
-      action(b, `Otkrij ${cities[result.cityIndex].name} →`, () => showCity(result.cityIndex));
-      return;
-    }
-    result.stories.forEach((s) => action(b, `${s.title} →`, () => showStory(s)));
-    if (result.travel) {
-      action(b, "Ukrcaj se u Adventski vodič →", () => {
-        closeChat();
-        location.hash = "adventski-vodic";
-      });
-    }
-  }
-
   async function answerFromAi(question) {
     history = [...history, { role: "user", content: question }];
     const typing = bubble("Borko razmišlja…", "typing");
@@ -97,7 +74,7 @@ export function initChat({ stories, cities, chat: chatConfig, showStory, showCit
       if (error instanceof BorkoError && error.status === RATE_LIMITED) {
         bubble(error.message);
       } else {
-        answerFromDemo(question, "Ups, trenutno ne mogu potražiti članke. Evo nekoliko ideja:");
+        bubble(UNAVAILABLE);
       }
     } finally {
       setBusy(false);
@@ -109,10 +86,11 @@ export function initChat({ stories, cities, chat: chatConfig, showStory, showCit
     const question = q.trim();
     if (!question || busy) return;
     bubble(question, "user");
+    // Bez AI-ja (nema ključa ili Borko nije uključen na postu) nema zamjenskih odgovora.
     if (chatConfig.enabled) {
       answerFromAi(question);
     } else {
-      answerFromDemo(question);
+      bubble(UNAVAILABLE);
     }
   }
 

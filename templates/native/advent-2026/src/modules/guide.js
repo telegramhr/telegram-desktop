@@ -27,7 +27,6 @@ function cityDialogHtml(city, index, activities, isDemo) {
   return `<p class="eyebrow">Adventski vodič · Stanica ${index + 1}</p><h2>${esc(city.name)}</h2><p class="hand">${esc(city.tagline)}</p><p>${esc(city.body)}</p>${list}${note}`;
 }
 
-/** @returns {(index: number) => void} otvara stanicu (koristi i chat) */
 export function initGuide({ stories, cities, isDemo }, onStoryClick) {
   const activities = stories.filter((s) => s.category === WINTER);
   const byCity = (id) => activities.filter((s) => s.city === id);
@@ -90,5 +89,4 @@ export function initGuide({ stories, cities, isDemo }, onStoryClick) {
 
   $(".winter-stories").hidden = activities.length === 0;
   setFilter(ALL_CITIES);
-  return showCity;
 }

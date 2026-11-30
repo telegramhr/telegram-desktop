@@ -2,7 +2,7 @@
 <aside class="chat" id="chat" aria-label="Razgovor s Borkom">
     <div class="chat-head">
         <span style="font-size:30px" aria-hidden="true">✧</span>
-        <div><strong>Borko</strong><small>TVOJ BLAGDANSKI POMOĆNIK<?php echo $chat_ai ? '' : ' · DEMO'; ?></small></div>
+        <div><strong>Borko</strong><small>TVOJ BLAGDANSKI POMOĆNIK</small></div>
         <button class="close" id="closeChat" type="button" aria-label="Zatvori razgovor">×</button>
     </div>
     <div class="messages" id="messages" aria-live="polite">
@@ -18,11 +18,9 @@
         <input id="question" placeholder="Pitaj me nešto o blagdanima…" autocomplete="off" aria-label="Pitanje Borku" maxlength="500">
         <button class="send" aria-label="Pošalji pitanje">↑</button>
     </form>
-    <div class="chat-disclaimer">
-        <?php if ($chat_ai) : ?>
+    <?php if ($chat_ai) : ?>
+        <div class="chat-disclaimer">
             Borko je AI pomoćnik i može pogriješiti. Pitanja obrađuje Anthropic; ne upisuj osobne podatke.
-        <?php else : ?>
-            Demo razgovor s oglednim preporukama.
-        <?php endif; ?>
-    </div>
+        </div>
+    <?php endif; ?>
 </aside>
