@@ -51,10 +51,10 @@
   }
   dialog .city-activity {
     display: flex;
-    flex-direction: column;
-    gap: 2px;
+    align-items: center;
+    gap: 14px;
     width: 100%;
-    padding: 10px 12px;
+    padding: 8px;
     border: 1px solid #d2c6af;
     border-radius: 8px;
     background: #fff9ee;
@@ -62,14 +62,35 @@
     text-align: left;
     transition: border-color var(--duration-fast, 150ms), transform var(--duration-fast, 150ms);
   }
+  dialog .city-activity-img {
+    flex: none;
+    width: 112px;
+    aspect-ratio: 4 / 3;
+    height: auto;
+    border-radius: 5px;
+    object-fit: cover;
+    background: #e9dcc4;
+  }
+  dialog .city-activity-img.is-icon {
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    color: #c9b48f;
+  }
+  dialog .city-activity-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
   dialog .city-activity small {
     font: 10px Arial;
     letter-spacing: .08em;
     text-transform: uppercase;
     color: #867b68;
   }
-  dialog .city-activity span {
-    text-decoration: underline;
+  dialog .city-activity-title {
+    line-height: 1.35;
   }
   dialog .city-activity:hover {
     border-color: var(--red);
@@ -77,6 +98,9 @@
   }
 
   @media (max-width: 800px) {
+    dialog .city-activity-img {
+      width: 84px;
+    }
     .station {
       gap: 4px;
     }

@@ -11,8 +11,13 @@ import { CAROUSELS, updateCarousel } from "./carousel.js";
 export const WINTER = "Zimske aktivnosti";
 const ALL_CITIES = "";
 
+const activityThumb = (s) =>
+  s.image
+    ? `<img class="city-activity-img" src="${esc(s.image)}" alt="" width="112" height="84" loading="lazy">`
+    : `<span class="city-activity-img is-icon" aria-hidden="true">${esc(s.icon || "✧")}</span>`;
+
 const cityActivity = (s) =>
-  `<li><button class="city-activity" type="button" data-story="${esc(s.id)}"><small>${esc(s.portal)}</small><span>${esc(s.title)} →</span></button></li>`;
+  `<li><button class="city-activity" type="button" data-story="${esc(s.id)}">${activityThumb(s)}<span class="city-activity-text"><small>${esc(s.portal)}</small><span class="city-activity-title">${esc(s.title)} →</span></span></button></li>`;
 
 function cityDialogHtml(city, index, activities, isDemo) {
   const list = activities.length
