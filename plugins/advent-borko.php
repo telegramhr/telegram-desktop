@@ -114,6 +114,7 @@ require_once __DIR__ . '/advent-borko/archive-search.php';
 require_once __DIR__ . '/advent-borko/moderation.php';
 require_once __DIR__ . '/advent-borko/claude.php';
 require_once __DIR__ . '/advent-borko/rest.php';
+require_once __DIR__ . '/advent-borko/migrate.php';
 
 add_action('wp_ajax_tg_advent_borko_fetch', 'tg_advent_borko_ajax_fetch');
 if (!function_exists('tg_advent_borko_ajax_fetch')) {

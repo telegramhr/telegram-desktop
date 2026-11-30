@@ -2,7 +2,8 @@ import { loadData } from "./modules/data.js";
 import { initDialog, showStory } from "./modules/dialog.js";
 import { initCarousels } from "./modules/carousel.js";
 import { createTree } from "./modules/tree.js";
-import { createStations, initTrain } from "./modules/train.js";
+import { initTrain } from "./modules/train.js";
+import { initGuide } from "./modules/guide.js";
 import { initChat } from "./modules/chat.js";
 
 window.addEventListener("DOMContentLoaded", () => {
@@ -13,7 +14,7 @@ window.addEventListener("DOMContentLoaded", () => {
   initDialog();
   createTree(data, openStory);
   initCarousels(openStory);
-  const showCity = createStations(data.cities);
+  const showCity = initGuide(data, openStory);
   initTrain();
   initChat({ ...data, showStory, showCity });
 });

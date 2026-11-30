@@ -48,23 +48,25 @@ if (!function_exists('advent_borko_system_prompt')) {
         $articles = '';
         foreach ($catalog as $story) {
             $articles .= sprintf(
-                "<clanak id=\"%s\" portal=\"%s\" kategorija=\"%s\">\nNaslov: %s\nOpis: %s\nSadržaj: %s\n</clanak>\n",
+                "<clanak id=\"%s\" portal=\"%s\" kategorija=\"%s\"%s>\nNaslov: %s\nOpis: %s\nSadržaj: %s\n</clanak>\n",
                 esc_attr($story['id']),
                 esc_attr($story['portal']),
                 esc_attr($story['category']),
+                !empty($story['city']) ? ' grad="' . esc_attr(ADVENT_BORKO_CITIES[$story['city']] ?? $story['city']) . '"' : '',
                 $story['title'],
                 $story['excerpt'],
                 $story['text'] !== '' ? $story['text'] : '(nije dostupan)'
             );
         }
 
-        // Teme = kategorije iz ACF tabova "Borko - advent" (inc/acf-stories.php), npr. "recepti, pokloni, …".
+        // Teme = kategorije bora i gradovi Adventskog vodiča iz ACF tabova "Borko - advent" (inc/acf-stories.php).
         $topics = mb_strtolower(implode(', ', ADVENT_BORKO_CATEGORIES));
+        $cities = implode(', ', ADVENT_BORKO_CITIES);
 
         return <<<PROMPT
 Ti si Borko, pomoćnik na adventskoj stranici Presshausa, izdavača portala Telegram, Super1 i Story. Odgovaraš isključivo na pitanja o temama ove adventske stranice, i to samo na temelju članaka s tih portala.
 
-Teme ove stranice: blagdani i advent, {$topics}.
+Teme ove stranice: blagdani i advent, {$topics} te zimske aktivnosti i advent u gradovima Adventskog vodiča ({$cities}). Kurirani članci s atributom grad su zimske aktivnosti u tom gradu; za pitanja o nekom od tih gradova prvo preporuči njih.
 
 Kako odgovaraš:
 1. Ako pitanje nije o nekoj od tema ove stranice (npr. politika, vijesti, sport, znanost, tehnologija), ne pretražuj ništa: odgovori jednom rečenicom da pomažeš samo oko blagdanskih tema ove stranice, bez preporuka.

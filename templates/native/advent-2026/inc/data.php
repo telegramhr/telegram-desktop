@@ -4,13 +4,15 @@
  *
  * Članci (stories):
  *  - id        stabilni slug, NE mijenjati nakon objave (koristi ga chat i kuglice)
- *  - category  jedna od $advent_categories ili 'Zimske aktivnosti' (prikaz samo ispod vodiča)
+ *  - category  jedna od $advent_categories ili 'Zimske aktivnosti' (aktivnost u gradu vodiča, ne ide na bor)
+ *  - city      za zimske aktivnosti: id grada iz $advent_cities (ADVENT_BORKO_CITIES); inače ''
  *  - image     URL fotografije članka (ako je prazan, prikazuje se ikona)
  *  - url       URL objavljenog članka; null = gumb "Otkrij više" neaktivan
- *  - position  [x, y] u postocima ilustracije bora; null = automatski slobodan slot
+ *  - position  [x, y] u postocima ilustracije bora; null = automatski slobodan slot (samo kategorije bora)
  *  - published false = članak se ne prikazuje
  *
  * Gradovi (cities): x/y u postocima karte (1536 × 1024), ne smiju prekriti prugu.
+ * Popis gradova (id => naziv) je u ADVENT_BORKO_CITIES (inc/acf-stories.php); ovdje su samo položaj i tekst.
  *
  * Kad je na native postu uključeno "Borko - advent", članci dolaze iz ACF tabova
  * (inc/acf-stories.php), a ogledni $advent_stories ispod se ne koriste.
@@ -54,6 +56,7 @@ $advent_stories = [
         'id'        => 'zimski-vikend',
         'title'     => 'Zimski vikend koji stane u mali kofer',
         'category'  => 'Zimske aktivnosti',
+        'city'      => 'rijeka',
         'portal'    => 'Telegram',
         'icon'      => '❄',
         'excerpt'   => 'Kratki izleti za dane kada poželiš promjenu prizora.',
@@ -61,7 +64,7 @@ $advent_stories = [
         'image'     => '',
         'image_alt' => '',
         'url'       => null,
-        'position'  => [58, 37],
+        'position'  => null,
         'published' => true,
     ],
     [
@@ -110,6 +113,7 @@ $advent_stories = [
         'id'        => 'dan-na-svjezem-zraku',
         'title'     => 'Dan na svježem zraku za cijelu ekipu',
         'category'  => 'Zimske aktivnosti',
+        'city'      => 'zagreb',
         'portal'    => 'Story',
         'icon'      => '❄',
         'excerpt'   => 'Šetnja, topli napitak i dovoljno vremena za igru.',
@@ -117,7 +121,7 @@ $advent_stories = [
         'image'     => '',
         'image_alt' => '',
         'url'       => null,
-        'position'  => [63, 65],
+        'position'  => null,
         'published' => true,
     ],
 ];
@@ -125,48 +129,43 @@ $advent_stories = [
 $advent_cities = [
     [
         'id'      => 'zagreb',
-        'name'    => 'Zagreb',
+        'name'    => ADVENT_BORKO_CITIES['zagreb'],
         'x'       => 23,
         'y'       => 27,
         'tagline' => 'Šetnja gradom, svjetla i topli zalogaji',
         'body'    => 'Prošeći centrom, potraži mirniju ulicu za fotografiranje i odaberi mjesto za topli napitak. Borkov prijedlog: ostavi dio večeri za šetnju bez plana.',
-        'stories' => [],
     ],
     [
         'id'      => 'osijek',
-        'name'    => 'Osijek',
+        'name'    => ADVENT_BORKO_CITIES['osijek'],
         'x'       => 81,
         'y'       => 31,
         'tagline' => 'Slavonski okusi i zimske gradske priče',
         'body'    => 'Spoji šetnju Tvrđom s otkrivanjem slavonskih okusa. Za obiteljski izlet odaberi kraću rutu i dovoljno vremena za predah.',
-        'stories' => [],
     ],
     [
         'id'      => 'rijeka',
-        'name'    => 'Rijeka',
+        'name'    => ADVENT_BORKO_CITIES['rijeka'],
         'x'       => 19,
         'y'       => 57,
         'tagline' => 'Zimski grad s pogledom na more',
         'body'    => 'Dan započni šetnjom uz more, a večer sačuvaj za blagdanski ugođaj grada. U raspored stane i izlet do Trsata.',
-        'stories' => [],
     ],
     [
         'id'      => 'split',
-        'name'    => 'Split',
+        'name'    => ADVENT_BORKO_CITIES['split'],
         'x'       => 39,
         'y'       => 86,
         'tagline' => 'Blagdani u mediteranskom ritmu',
         'body'    => 'Prođi starom gradskom jezgrom i pronađi mjesto za kavu na zubatom suncu. Zimski Split otkriva se polako.',
-        'stories' => [],
     ],
     [
         'id'      => 'dubrovnik',
-        'name'    => 'Dubrovnik',
+        'name'    => ADVENT_BORKO_CITIES['dubrovnik'],
         'x'       => 85,
         'y'       => 88,
         'tagline' => 'Zimsko izdanje grada od kamena',
         'body'    => 'Istraži uličice staroga grada i spoji šetnju s lokalnim okusima. Izvan ljetne vreve ima više prostora za male gradske priče.',
-        'stories' => [],
     ],
 ];
 

@@ -11,9 +11,27 @@ if (!defined('ADVENT_BORKO_CATEGORIES')) {
         'dom'     => 'Dom',
         'stil'    => 'Stil',
         'ljepota' => 'Ljepota',
-        // Prikazuje se samo u redu ispod Adventskog vodiča (ne u redu ispod bora ni u filteru).
-        'zimske_aktivnosti' => 'Zimske aktivnosti',
     ]);
+}
+
+if (!defined('ADVENT_BORKO_CITIES')) {
+    // slug grada => naziv; slug = 'id' grada u $advent_cities (inc/data.php) i stanica na karti.
+    // Zimske aktivnosti vežu se uz grad i prikazuju samo uz Adventski vodič (ne na boru).
+    define('ADVENT_BORKO_CITIES', [
+        'zagreb'    => 'Zagreb',
+        'osijek'    => 'Osijek',
+        'rijeka'    => 'Rijeka',
+        'split'     => 'Split',
+        'dubrovnik' => 'Dubrovnik',
+    ]);
+}
+
+if (!defined('ADVENT_BORKO_WINTER')) {
+    define('ADVENT_BORKO_WINTER', 'Zimske aktivnosti'); // kategorija aktivnosti po gradovima
+    // ACF grupe (plugins/acf.php): tab "Kategorije" => advent_borko_kategorije[<slug kategorije>],
+    // tab "Zimske aktivnosti" => advent_borko_vodic[<slug grada>]. Unutar grupe je repeater po stavci.
+    define('ADVENT_BORKO_GROUP_CATEGORIES', 'advent_borko_kategorije');
+    define('ADVENT_BORKO_GROUP_CITIES', 'advent_borko_vodic');
 }
 
 if (!function_exists('advent_borko_portal')) {
@@ -33,7 +51,7 @@ if (!function_exists('advent_borko_portal')) {
 }
 
 if (!function_exists('advent_borko_story')) {
-    function advent_borko_story(array $row, string $slug, string $category): ?array
+    function advent_borko_story(array $row, string $slug, string $category, string $city = ''): ?array
     {
         $url   = esc_url_raw(trim((string) ($row['url'] ?? '')), ['http', 'https']);
         $title = trim((string) ($row['title'] ?? ''));
@@ -54,6 +72,7 @@ if (!function_exists('advent_borko_story')) {
             'id'        => $slug . '-' . substr(md5($url), 0, 10),
             'title'     => $title,
             'category'  => $category,
+            'city'      => $city,
             'portal'    => advent_borko_portal($url),
             'icon'      => '',
             'excerpt'   => trim((string) ($row['description'] ?? '')),
@@ -75,17 +94,32 @@ if (!function_exists('advent_borko_stories')) {
             return null;
         }
 
+        $categories = get_field(ADVENT_BORKO_GROUP_CATEGORIES, $post_id);
+        $cities     = get_field(ADVENT_BORKO_GROUP_CITIES, $post_id);
         $stories = [];
         foreach (ADVENT_BORKO_CATEGORIES as $slug => $category) {
-            $rows = get_field('advent_borko_' . $slug, $post_id);
-            if (!is_array($rows)) {
-                continue;
-            }
-            foreach ($rows as $row) {
-                $story = is_array($row) ? advent_borko_story($row, $slug, $category) : null;
-                if ($story) {
-                    $stories[] = $story;
-                }
+            $stories = array_merge($stories, advent_borko_repeater_stories($categories[$slug] ?? null, $slug, $category));
+        }
+        foreach (array_keys(ADVENT_BORKO_CITIES) as $city) {
+            // Prefiks 'grad_' drži id-eve aktivnosti stabilnima (baza znanja, preporuke u chatu).
+            $stories = array_merge($stories, advent_borko_repeater_stories($cities[$city] ?? null, 'grad_' . $city, ADVENT_BORKO_WINTER, $city));
+        }
+        return $stories;
+    }
+}
+
+if (!function_exists('advent_borko_repeater_stories')) {
+    /** Članci iz redova jednog ACF repeatera; $slug je prefiks id-a članka. */
+    function advent_borko_repeater_stories($rows, string $slug, string $category, string $city = ''): array
+    {
+        if (!is_array($rows)) {
+            return [];
+        }
+        $stories = [];
+        foreach ($rows as $row) {
+            $story = is_array($row) ? advent_borko_story($row, $slug, $category, $city) : null;
+            if ($story) {
+                $stories[] = $story;
             }
         }
         return $stories;
