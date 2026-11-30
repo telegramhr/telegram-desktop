@@ -4,8 +4,8 @@
  *
  * Sitemap daje samo URL, ali je slug opisan ("ante-gelo-progovorio-o-jeleni-percin..."), pa se
  * pretražuju riječi sluga; za najbolje pogotke naslov, opis i slika povlače se sa stranice (og: tagovi).
- * Svaki mjesec je zasebna opcija (bez autoloada). Dnevni cron osvježava tekući i prošli mjesec,
- * a starije mjesece gradi jednom.
+ * Indeksiraju se mjeseci od ADVENT_BORKO_SEARCH_SINCE (archive-search.php) do danas. Svaki mjesec je zasebna
+ * opcija (bez autoloada). Dnevni cron osvježava tekući i prošli mjesec, a starije mjesece gradi jednom.
  */
 
 if (!defined('ABSPATH')) {
@@ -13,7 +13,6 @@ if (!defined('ABSPATH')) {
 }
 
 const ADVENT_BORKO_STORY_SITEMAP = 'https://story.hr/sitemaps/articles_%04d_%02d.xml';
-const ADVENT_BORKO_STORY_MONTHS = 12;
 const ADVENT_BORKO_STORY_OPTION = 'advent_borko_story_idx_%04d_%02d';
 const ADVENT_BORKO_STORY_EVENT = 'advent_borko_story_index_refresh';
 const ADVENT_BORKO_STORY_PREFIX = 'st-';
@@ -22,14 +21,14 @@ const ADVENT_BORKO_STORY_STEM = 4;          // najkraći prefiks riječi za hrva
 const ADVENT_BORKO_STOPWORDS = ['koji', 'koja', 'koje', 'kako', 'gdje', 'kada', 'zasto', 'imas', 'imate', 'neki', 'neko', 'nesto', 'mozes', 'treba', 'trebam', 'sto', 'ili', 'ali', 'clanak', 'clanke', 'story', 'telegram', 'super1'];
 
 if (!function_exists('advent_borko_story_months')) {
-    /** @return list<array{0:int,1:int}> [godina, mjesec], najnoviji prvi */
+    /** @return list<array{0:int,1:int}> [godina, mjesec] od tekućeg do mjeseca ADVENT_BORKO_SEARCH_SINCE, najnoviji prvi */
     function advent_borko_story_months(): array
     {
+        $since = new DateTimeImmutable(ADVENT_BORKO_SEARCH_SINCE, wp_timezone());
+        $first = $since->modify('first day of this month');
         $months = [];
-        $date = new DateTimeImmutable('first day of this month', wp_timezone());
-        for ($i = 0; $i < ADVENT_BORKO_STORY_MONTHS; $i++) {
+        for ($date = new DateTimeImmutable('first day of this month', wp_timezone()); $date >= $first; $date = $date->modify('-1 month')) {
             $months[] = [(int) $date->format('Y'), (int) $date->format('n')];
-            $date = $date->modify('-1 month');
         }
         return $months;
     }

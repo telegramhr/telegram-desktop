@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) {
 }
 
 const ADVENT_BORKO_SEARCH_LIMIT = 5;
-const ADVENT_BORKO_SEARCH_MAX_AGE = '3 years ago';
+const ADVENT_BORKO_SEARCH_SINCE = '2026-11-01'; // najstariji članak koji Borko pretražuje (svi portali, i Story)
 const ADVENT_BORKO_SEARCH_CACHE_TTL = HOUR_IN_SECONDS;
 const ADVENT_BORKO_ARCHIVE_PREFIX = 'tg-';
 const ADVENT_BORKO_SEARCH_TOOL = 'pretrazi_portale';
@@ -48,7 +48,7 @@ if (!function_exists('advent_borko_search_archive')) {
         }
         $query = mb_substr($query, 0, 80);
 
-        $cache_key = 'advent_borko_search_' . md5(mb_strtolower($query));
+        $cache_key = 'advent_borko_search_' . md5(ADVENT_BORKO_SEARCH_SINCE . '|' . mb_strtolower($query));
         $cached = get_transient($cache_key);
         if (is_array($cached)) {
             return $cached;
@@ -63,7 +63,7 @@ if (!function_exists('advent_borko_search_archive')) {
             'no_found_rows'       => true,
             'ignore_sticky_posts' => true,
             'has_password'        => false,
-            'date_query'          => [['after' => ADVENT_BORKO_SEARCH_MAX_AGE]],
+            'date_query'          => [['after' => ADVENT_BORKO_SEARCH_SINCE, 'inclusive' => true]],
             'ep_integrate'        => true,
         ]))->posts;
 
@@ -79,8 +79,8 @@ if (!function_exists('advent_borko_search_tool')) {
     {
         return [
             'name'        => ADVENT_BORKO_SEARCH_TOOL,
-            'description' => 'Pretražuje članke portala Telegram i Super1 (zadnje tri godine) i Story (zadnjih godinu '
-                . 'dana) i vraća najrelevantnije s id-em, naslovom, portalom i kratkim opisom. Koristi ga kad među '
+            'description' => 'Pretražuje članke portala Telegram, Super1 i Story objavljene od 1. 11. 2026. '
+                . 'i vraća najrelevantnije s id-em, naslovom, portalom i kratkim opisom. Koristi ga kad među '
                 . 'kuriranim člancima nema dobrog odgovora na pitanje. Upit piši kratko, ključnim riječima na '
                 . 'hrvatskom (npr. "medenjaci recept", "advent Zagreb", "kaput špica").',
             'inputSchema' => [
