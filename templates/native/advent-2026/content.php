@@ -10,6 +10,7 @@ $assets = $native_path . '/assets/unlock';
         <?php include __DIR__ . '/template-parts/tree.php'; ?>
         <?php include __DIR__ . '/template-parts/stories.php'; ?>
         <?php include __DIR__ . '/template-parts/guide.php'; ?>
+        <?php include __DIR__ . '/template-parts/client-logos.php'; ?>
     </main>
     <?php include __DIR__ . '/template-parts/footer.php'; ?>
     <dialog id="detail">

@@ -3325,7 +3325,7 @@ random : Nasumično',
                     'label' => 'Borko - advent',
                     'name' => 'advent_borko',
                     'type' => 'true_false',
-                    'instructions' => 'Označiti za Borko adventski native (template advent-2026/index). Prikazuje tabove s člancima po kategorijama bora i tab sa zimskim aktivnostima po gradovima vodiča.',
+                    'instructions' => 'Označiti za Borko adventski native (template advent-2026/index). Prikazuje tabove s člancima po kategorijama bora, tab sa zimskim aktivnostima po gradovima vodiča i tab s logotipima sponzora.',
                     'required' => 0,
                     'conditional_logic' => 0,
                     'default_value' => 0,
@@ -3343,6 +3343,46 @@ random : Nasumično',
             $fields[] = tg_advent_borko_group(ADVENT_BORKO_GROUP_CITIES, 'Zimske aktivnosti po gradovima Adventskog vodiča', ADVENT_BORKO_CITIES, static function ($city, $name) {
                 return tg_advent_borko_repeater('grad_' . $city, $city, $name . ' — zimske aktivnosti', 'Prikazuju se na stanici ' . $name . ' u Adventskom vodiču i u karuselu ispod karte (ne na boru). Redoslijed ovdje = redoslijed na stranici.');
             }, $when_enabled);
+
+            $fields[] = $tab('sponzori', 'Sponzori');
+            $fields[] = array(
+                'key' => 'field_advent_borko_sponzori',
+                'label' => 'Logotipi sponzora',
+                'name' => ADVENT_BORKO_SPONSORS,
+                'type' => 'repeater',
+                'instructions' => 'Prikazuju se na dnu stranice, u sekciji "Partneri projekta". Redoslijed ovdje = redoslijed na stranici. Ako nije unesen nijedan logo, sekcija se ne prikazuje.',
+                'required' => 0,
+                'conditional_logic' => $when_enabled,
+                'layout' => 'table',
+                'button_label' => 'Dodaj sponzora',
+                'collapsed' => 'field_advent_borko_sponzori_name',
+                'min' => 0,
+                'max' => 0,
+                'sub_fields' => array(
+                    array(
+                        'key' => 'field_advent_borko_sponzori_logo',
+                        'label' => 'Logo',
+                        'name' => 'logo',
+                        'type' => 'image',
+                        'instructions' => 'WebP ili PNG, po mogućnosti bez praznog ruba. Bijela podloga je u redu.',
+                        'required' => 1,
+                        'return_format' => 'id',
+                        'preview_size' => 'thumbnail',
+                        'library' => 'all',
+                        'mime_types' => 'webp,png,jpg,jpeg',
+                        'parent_repeater' => 'field_advent_borko_sponzori',
+                    ),
+                    array(
+                        'key' => 'field_advent_borko_sponzori_name',
+                        'label' => 'Naziv sponzora',
+                        'name' => 'name',
+                        'type' => 'text',
+                        'instructions' => 'Koristi se kao alt tekst logotipa.',
+                        'required' => 1,
+                        'parent_repeater' => 'field_advent_borko_sponzori',
+                    ),
+                ),
+            );
 
             return $fields;
         }
