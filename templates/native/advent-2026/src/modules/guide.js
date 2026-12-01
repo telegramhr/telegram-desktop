@@ -19,15 +19,14 @@ const activityThumb = (s) =>
 const cityActivity = (s) =>
   `<li><button class="city-activity" type="button" data-story="${esc(s.id)}">${activityThumb(s)}<span class="city-activity-text"><small>${esc(s.portal)}</small><span class="city-activity-title">${esc(s.title)} →</span></span></button></li>`;
 
-function cityDialogHtml(city, index, activities, isDemo) {
+function cityDialogHtml(city, index, activities) {
   const list = activities.length
     ? `<h3 class="city-activities-title">Zimske aktivnosti</h3><ul class="city-activities">${activities.map(cityActivity).join("")}</ul>`
     : `<p><em>Aktivnosti za ${esc(city.name)} stižu uskoro.</em></p>`;
-  const note = isDemo ? "<small>Ogledni vodič · Programi i termini adventa za 2026. nisu potvrđeni ovim previewom.</small>" : "";
-  return `<p class="eyebrow">Adventski vodič · Stanica ${index + 1}</p><h2>${esc(city.name)}</h2><p class="hand">${esc(city.tagline)}</p><p>${esc(city.body)}</p>${list}${note}`;
+  return `<p class="eyebrow">Adventski vodič · Stanica ${index + 1}</p><h2>${esc(city.name)}</h2><p class="hand">${esc(city.tagline)}</p><p>${esc(city.body)}</p>${list}`;
 }
 
-export function initGuide({ stories, cities, isDemo }, onStoryClick) {
+export function initGuide({ stories, cities }, onStoryClick) {
   const activities = stories.filter((s) => s.category === WINTER);
   const byCity = (id) => activities.filter((s) => s.city === id);
   let filter = ALL_CITIES;
@@ -70,7 +69,7 @@ export function initGuide({ stories, cities, isDemo }, onStoryClick) {
     const city = cities[i];
     if (!city) return;
     setFilter(city.id);
-    showDialog(cityDialogHtml(city, i, byCity(city.id), isDemo));
+    showDialog(cityDialogHtml(city, i, byCity(city.id)));
   }
 
   $("#stations").addEventListener("click", (e) => {

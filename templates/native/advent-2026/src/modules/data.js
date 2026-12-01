@@ -1,5 +1,5 @@
 const NO_CHAT = { enabled: false, endpoint: "", postId: 0 };
-const EMPTY = { categories: ["Sve kuglice"], stories: [], cities: [], isDemo: true, chat: NO_CHAT };
+const EMPTY = { categories: ["Sve kuglice"], stories: [], cities: [], chat: NO_CHAT };
 
 function parseChat(chat) {
   if (!chat || chat.enabled !== true || typeof chat.endpoint !== "string" || !chat.endpoint) return NO_CHAT;
@@ -26,7 +26,6 @@ export function loadData() {
       categories: Array.isArray(data.categories) ? data.categories : EMPTY.categories,
       stories: withCityNames(Array.isArray(data.stories) ? data.stories : [], cities),
       cities,
-      isDemo: data.is_demo !== false,
       chat: parseChat(data.chat),
     };
   } catch (error) {
