@@ -188,7 +188,6 @@ return [
     'categories' => $advent_categories,
     'stories'    => $acf_stories ?? array_values(array_filter($advent_stories, fn($s) => !empty($s['published']))),
     'cities'     => $advent_cities,
-    'is_demo'    => $acf_stories === null,
     'chat'       => [
         'enabled'  => $advent_chat_enabled,
         'endpoint' => $advent_chat_enabled ? rest_url('advent/v1/borko') : '',

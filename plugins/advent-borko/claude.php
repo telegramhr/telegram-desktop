@@ -24,14 +24,15 @@ const ADVENT_BORKO_MAX_RECOMMENDATIONS = 3;
 const ADVENT_BORKO_API_TIMEOUT = 25;        // sekundi po pozivu
 
 if (!function_exists('advent_borko_api_key')) {
-    /** Isti redoslijed kao LiveSummary/AltText u telegram-pluginu. */
+    /**
+     * Zaseban ključ samo za Borka (konstanta u wp-configu ili env varijabla), da potrošnja i limiti
+     * chata ne diraju LiveSummary/AltText. Namjerno bez povlačenja zajedničkog ključa: bez ovog ključa chat je ugašen.
+     */
     function advent_borko_api_key(): ?string
     {
-        if (defined('ANTHROPIC_API_KEY') && ANTHROPIC_API_KEY) {
-            return (string) ANTHROPIC_API_KEY;
-        }
-        $key = get_option('telegram_alttext_api_key') ?: get_option('telegram_anthropic_api_key');
-        return $key ? (string) $key : null;
+        $key = defined('ANTHROPIC_API_KEY_BORKO') ? ANTHROPIC_API_KEY_BORKO : getenv('ANTHROPIC_API_KEY_BORKO');
+        $key = is_string($key) ? trim($key) : '';
+        return $key !== '' ? $key : null;
     }
 }
 
