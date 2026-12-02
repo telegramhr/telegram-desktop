@@ -43,14 +43,14 @@ final class Telegram_Sentry {
             return;
         }
 
-        $dsn = '';
+        // SENTRY_DSN in wp-config.php overrides everything. Defining it as ''
+        // switches the plugin off (kill switch).
         if (defined('SENTRY_DSN')) {
-            $dsn = SENTRY_DSN;
+            $dsn = (string) SENTRY_DSN;
+        } else {
+            $dsn = getenv('SENTRY_DSN') ?: self::default_dsn();
         }
-        if (empty($dsn)) {
-            $dsn = getenv('SENTRY_DSN') ?: '';
-        }
-        if (empty($dsn)) {
+        if ($dsn === '') {
             return;
         }
 
@@ -64,6 +64,27 @@ final class Telegram_Sentry {
         }
 
         self::$instance = new self($parsed);
+    }
+
+    /**
+     * Client keys on project 9 (public, like the PWA keys). The dev key is
+     * used on dev.telegram.hr and on local or development installs, the
+     * production key everywhere else.
+     */
+    private const DSN_DEV = 'https://724d4726b5a9d1689eca8116838592b7@sentry.smartcode.rocks/9';
+    private const DSN_PRODUCTION = 'https://2ff91206c6edfc0a760c633f05c259c0@sentry.smartcode.rocks/9';
+
+    private static function default_dsn(): string {
+        $home = defined('WP_HOME') ? (string) WP_HOME : '';
+        if ($home === '' && function_exists('get_option')) {
+            $home = (string) get_option('home');
+        }
+        $type = function_exists('wp_get_environment_type') ? wp_get_environment_type() : 'production';
+
+        if (strpos($home, '//dev.') !== false || in_array($type, ['local', 'development'], true)) {
+            return self::DSN_DEV;
+        }
+        return self::DSN_PRODUCTION;
     }
 
     private static function parse_dsn(string $dsn): ?array {
