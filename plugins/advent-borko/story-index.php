@@ -2,10 +2,11 @@
 /**
  * Borko - indeks Story članaka iz javnih mjesečnih sitemapa (story.hr nema javni API za pretragu).
  *
- * Sitemap daje samo URL, ali je slug opisan ("ante-gelo-progovorio-o-jeleni-percin..."), pa se
- * pretražuju riječi sluga; za najbolje pogotke naslov, opis i slika povlače se sa stranice (og: tagovi).
+ * Sitemap daje samo URL; pretražuju se riječi sluga te naslov, opis i ključne riječi iz story-meta.php.
+ * Za najbolje pogotke tekst članka i slika povlače se sa stranice.
  * Indeksiraju se mjeseci od ADVENT_BORKO_SEARCH_SINCE (archive-search.php) do danas. Svaki mjesec je zasebna
- * opcija (bez autoloada). Dnevni cron osvježava tekući i prošli mjesec, a starije mjesece gradi jednom.
+ * opcija (bez autoloada). Cron svaki sat osvježava tekući i prošli mjesec (starije gradi jednom), uzima
+ * naslove iz news-sitemapa i dopunjuje naslove i opise (advent_borko_story_enrich).
  */
 
 if (!defined('ABSPATH')) {
@@ -14,7 +15,8 @@ if (!defined('ABSPATH')) {
 
 const ADVENT_BORKO_STORY_SITEMAP = 'https://story.hr/sitemaps/articles_%04d_%02d.xml';
 const ADVENT_BORKO_STORY_OPTION = 'advent_borko_story_idx_%04d_%02d';
-const ADVENT_BORKO_STORY_EVENT = 'advent_borko_story_index_refresh';
+const ADVENT_BORKO_STORY_EVENT = 'advent_borko_story_index_hourly';
+const ADVENT_BORKO_STORY_OLD_EVENT = 'advent_borko_story_index_refresh'; // bivši dnevni event, gasi se
 const ADVENT_BORKO_STORY_PREFIX = 'st-';
 const ADVENT_BORKO_STORY_FETCH_LIMIT = 4;   // koliko najboljih pogodaka obogatiti naslovom i opisom
 const ADVENT_BORKO_STORY_STEM = 4;          // najkraći prefiks riječi za hrvatske padeže (medenjaci/medenjake)
@@ -66,12 +68,17 @@ if (!function_exists('advent_borko_story_index_refresh')) {
                 advent_borko_story_build_month($year, $month);
             }
         }
+        advent_borko_story_apply_news();
+        advent_borko_story_enrich();
     }
 }
 add_action(ADVENT_BORKO_STORY_EVENT, 'advent_borko_story_index_refresh');
 add_action('init', static function (): void {
+    if (wp_next_scheduled(ADVENT_BORKO_STORY_OLD_EVENT)) {
+        wp_clear_scheduled_hook(ADVENT_BORKO_STORY_OLD_EVENT);
+    }
     if (!wp_next_scheduled(ADVENT_BORKO_STORY_EVENT)) {
-        wp_schedule_event(time(), 'daily', ADVENT_BORKO_STORY_EVENT);
+        wp_schedule_event(time(), 'hourly', ADVENT_BORKO_STORY_EVENT);
     }
 });
 
@@ -94,8 +101,7 @@ if (!function_exists('advent_borko_search_stems')) {
 if (!function_exists('advent_borko_story_slug_words')) {
     function advent_borko_story_slug_words(string $url): string
     {
-        $slug = basename((string) parse_url($url, PHP_URL_PATH), '.html');
-        return ' ' . strtolower(remove_accents(str_replace('-', ' ', $slug)));
+        return advent_borko_story_normalize(basename((string) parse_url($url, PHP_URL_PATH), '.html'));
     }
 }
 
@@ -112,19 +118,23 @@ if (!function_exists('advent_borko_story_find')) {
         $scored = [];
         foreach (advent_borko_story_months() as [$year, $month]) {
             $entries = get_option(sprintf(ADVENT_BORKO_STORY_OPTION, $year, $month));
+            $meta = advent_borko_story_meta($year, $month);
             foreach (is_array($entries) ? $entries : [] as $id => $url) {
-                $words = advent_borko_story_slug_words($url);
+                $slug = advent_borko_story_slug_words($url);
+                $words = $slug . ($meta[$id]['s'] ?? '');
                 $score = 0;
+                $in_slug = 0;
                 foreach ($stems as $stem) {
                     $score += str_contains($words, ' ' . $stem) ? 1 : 0;
+                    $in_slug += str_contains($slug, ' ' . $stem) ? 1 : 0;
                 }
                 if ($score >= $min_score) {
-                    $scored[(string) $id] = ['score' => $score, 'url' => $url];
+                    $scored[(string) $id] = ['score' => $score, 'in_slug' => $in_slug, 'url' => $url];
                 }
             }
         }
-        // Više pogođenih riječi pa noviji članak (veći id).
-        uksort($scored, static fn($a, $b) => [$scored[$b]['score'], (int) $b] <=> [$scored[$a]['score'], (int) $a]);
+        // Više pogođenih riječi, pa više njih u slugu (tema članka), pa noviji članak (veći id).
+        uksort($scored, static fn($a, $b) => [$scored[$b]['score'], $scored[$b]['in_slug'], (int) $b] <=> [$scored[$a]['score'], $scored[$a]['in_slug'], (int) $a]);
         return array_map(static fn(array $hit): string => $hit['url'], array_slice($scored, 0, $limit, true));
     }
 }
