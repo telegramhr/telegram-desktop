@@ -14,13 +14,35 @@ const ADVENT_BORKO_SEARCH_CACHE_TTL = HOUR_IN_SECONDS;
 const ADVENT_BORKO_ARCHIVE_PREFIX = 'tg-';
 const ADVENT_BORKO_SEARCH_TOOL = 'pretrazi_portale';
 const ADVENT_BORKO_SEARCH_TEXT_CHARS = 800; // tekst po rezultatu pretrage, da Borko može odgovoriti iz članka
+// Svi javni tipovi članaka portala (PortalPlugin/PostTypes.php); advent landinzi (native s "Borko - advent") se isključuju.
+const ADVENT_BORKO_SEARCH_POST_TYPES = ['post', 'partneri', 'native', 'shop-guide', 'price', 'specijal', 'fotogalerije', 'video', 'opportunities'];
+
+if (!function_exists('advent_borko_landing_ids')) {
+    /** @return list<int> native postovi s uključenim "Borko - advent" (sam landing nije članak za preporuku) */
+    function advent_borko_landing_ids(): array
+    {
+        static $ids = null; // jedan upit po requestu (zove se za svaki rezultat pretrage)
+        return $ids ??= array_map('intval', get_posts([
+            'post_type'        => 'native',
+            'post_status'      => 'any',
+            'posts_per_page'   => 50,
+            'fields'           => 'ids',
+            'no_found_rows'    => true,
+            'suppress_filters' => true,
+            'meta_query'       => [['key' => 'advent_borko', 'value' => '1']],
+        ]));
+    }
+}
 
 if (!function_exists('advent_borko_post_item')) {
     /** Članak iz arhive u istom obliku kao kurirani (za prikaz u chatu), ili null ako nije objavljen. */
     function advent_borko_post_item(int $post_id): ?array
     {
         $post = get_post($post_id);
-        if (!$post || $post->post_type !== 'post' || $post->post_status !== 'publish' || post_password_required($post)) {
+        if (!$post || !in_array($post->post_type, ADVENT_BORKO_SEARCH_POST_TYPES, true) || $post->post_status !== 'publish' || post_password_required($post)) {
+            return null;
+        }
+        if ($post->post_type === 'native' && in_array($post->ID, advent_borko_landing_ids(), true)) {
             return null;
         }
         $url = (string) get_permalink($post);
@@ -48,7 +70,7 @@ if (!function_exists('advent_borko_search_archive')) {
         }
         $query = mb_substr($query, 0, 80);
 
-        $cache_key = 'advent_borko_search_' . md5(ADVENT_BORKO_SEARCH_SINCE . '|' . mb_strtolower($query));
+        $cache_key = 'advent_borko_search_' . md5(ADVENT_BORKO_SEARCH_SINCE . '|' . implode(',', ADVENT_BORKO_SEARCH_POST_TYPES) . '|' . mb_strtolower($query));
         $cached = get_transient($cache_key);
         if (is_array($cached)) {
             return $cached;
@@ -56,13 +78,14 @@ if (!function_exists('advent_borko_search_archive')) {
 
         $ids = (new WP_Query([
             's'                   => $query,
-            'post_type'           => 'post',
+            'post_type'           => ADVENT_BORKO_SEARCH_POST_TYPES,
             'post_status'         => 'publish',
             'posts_per_page'      => ADVENT_BORKO_SEARCH_LIMIT,
             'fields'              => 'ids',
             'no_found_rows'       => true,
             'ignore_sticky_posts' => true,
             'has_password'        => false,
+            'post__not_in'        => advent_borko_landing_ids(),
             'date_query'          => [['after' => ADVENT_BORKO_SEARCH_SINCE, 'inclusive' => true]],
             'ep_integrate'        => true,
         ]))->posts;
