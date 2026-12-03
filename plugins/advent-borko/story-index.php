@@ -5,8 +5,8 @@
  * Sitemap daje samo URL; pretražuju se riječi sluga te naslov, opis i ključne riječi iz story-meta.php.
  * Za najbolje pogotke tekst članka i slika povlače se sa stranice.
  * Indeksiraju se mjeseci od ADVENT_BORKO_SEARCH_SINCE (archive-search.php) do danas. Svaki mjesec je zasebna
- * opcija (bez autoloada). Cron svaki sat osvježava tekući i prošli mjesec (starije gradi jednom), uzima
- * naslove iz news-sitemapa i dopunjuje naslove i opise (advent_borko_story_enrich).
+ * opcija (bez autoloada). Cron svaki sat osvježava tekući i prošli mjesec (starije gradi jednom) i uzima
+ * naslove iz news-sitemapa; naslove i opise dopunjuje zaseban cron svakih 5 minuta (story-meta.php).
  */
 
 if (!defined('ABSPATH')) {
@@ -69,7 +69,6 @@ if (!function_exists('advent_borko_story_index_refresh')) {
             }
         }
         advent_borko_story_apply_news();
-        advent_borko_story_enrich();
     }
 }
 add_action(ADVENT_BORKO_STORY_EVENT, 'advent_borko_story_index_refresh');
@@ -90,8 +89,11 @@ if (!function_exists('advent_borko_search_stems')) {
         $stems = [];
         foreach ($words as $word) {
             if (strlen($word) >= 3 && !in_array($word, ADVENT_BORKO_STOPWORDS, true)) {
-                // Odbaci padežni nastavak (špica → špic: špicu, špice), ali zadrži barem ADVENT_BORKO_STORY_STEM slova.
-                $stems[] = substr($word, 0, max(min(ADVENT_BORKO_STORY_STEM, strlen($word)), strlen($word) - 2));
+                // Odbaci padežni nastavak (medenjaci → medenja, zagreb → zagre, djeca → djec), ali zadrži barem
+                // ADVENT_BORKO_STORY_STEM slova. Kraće riječi gube samo jedno slovo, da "kolaci" ne postane "kola" (Kolar).
+                $length = strlen($word);
+                $cut = $length >= 7 ? 2 : ($length >= 5 ? 1 : 0);
+                $stems[] = substr($word, 0, max(min(ADVENT_BORKO_STORY_STEM, $length), $length - $cut));
             }
         }
         return array_values(array_unique($stems));
