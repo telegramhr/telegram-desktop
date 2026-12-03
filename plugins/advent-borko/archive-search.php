@@ -1,7 +1,7 @@
 <?php
 /**
  * Borko - pretraga portala (alat koji model poziva kad kurirani članci nisu dovoljni).
- * Telegram/Super1: WP_Query po korijenima riječi preko MySQL-a (advent_borko_search_archive). Story: story-index.php.
+ * Telegram/Super1: WP_Query po korijenima riječi preko MySQL-a (advent_borko_search_archive). Story: story-search.php.
  */
 
 if (!defined('ABSPATH')) {
@@ -83,7 +83,7 @@ if (!function_exists('advent_borko_search_variants')) {
 
 if (!function_exists('advent_borko_search_archive')) {
     /**
-     * Pretraga Telegrama i Super1 po korijenima riječi (advent_borko_search_stems, story-index.php):
+     * Pretraga Telegrama i Super1 po korijenima riječi (advent_borko_search_stems, story-search.php):
      * "zagr" pogađa Zagreb/Zagrebu/zagrebačke, "djec" djeca/djecu/djecom. Ide preko MySQL-a (LIKE), ne
      * ElasticPressa, jer ElasticPress traži točan oblik riječi. Kolacija baze ne razlikuje dijakritiku,
      * pa "bozi" pogađa i "Božić". Pretražuju se samo članci od ADVENT_BORKO_SEARCH_SINCE.

@@ -21,7 +21,10 @@ const ADVENT_BORKO_EFFORT = 'low';          // chat: kratki odgovori, mala laten
 const ADVENT_BORKO_MAX_TOKENS = 4096;
 const ADVENT_BORKO_MAX_TOOL_ROUNDS = 2;     // najviše dvije pretrage arhive po pitanju
 const ADVENT_BORKO_MAX_RECOMMENDATIONS = 3;
-const ADVENT_BORKO_API_TIMEOUT = 25;        // sekundi po pozivu
+const ADVENT_BORKO_API_TIMEOUT = 25;        // sekundi po pozivu (najviše)
+const ADVENT_BORKO_DEADLINE = 40;           // sekundi za cijelo pitanje; frontend odustaje nakon 45 (chat-api.js TIMEOUT_MS)
+const ADVENT_BORKO_TOOL_MIN_SECONDS = 20;   // nova pretraga samo ako je ostalo toliko vremena (pretraga ~10 s + odgovor)
+const ADVENT_BORKO_MIN_CALL_SECONDS = 5;    // manje od toga nije dovoljno za odgovor modela
 
 if (!function_exists('advent_borko_api_key')) {
     /**
@@ -117,7 +120,7 @@ if (!function_exists('advent_borko_output_format')) {
 }
 
 if (!function_exists('advent_borko_call')) {
-    function advent_borko_call(Client $client, array $system, array $messages, bool $allow_tools)
+    function advent_borko_call(Client $client, array $system, array $messages, bool $allow_tools, float $timeout)
     {
         return $client->messages->create(
             maxTokens: ADVENT_BORKO_MAX_TOKENS,
@@ -128,7 +131,8 @@ if (!function_exists('advent_borko_call')) {
             // Alat ostaje definiran i u zadnjem krugu (povijest sadrži tool_use), ali se ne smije pozvati.
             toolChoice: $allow_tools ? ['type' => 'auto'] : ['type' => 'none'],
             tools: [advent_borko_search_tool()],
-            requestOptions: ['timeout' => ADVENT_BORKO_API_TIMEOUT, 'maxRetries' => 1],
+            // Bez ponovnih pokušaja: ponovljeni poziv ne bi stao u ADVENT_BORKO_DEADLINE.
+            requestOptions: ['timeout' => $timeout, 'maxRetries' => 0],
         );
     }
 }
@@ -221,10 +225,18 @@ if (!function_exists('advent_borko_reply')) {
         $messages = $history;
         $client = new Client(apiKey: advent_borko_api_key());
 
+        $deadline = microtime(true) + ADVENT_BORKO_DEADLINE;
         try {
             for ($round = 0; ; $round++) {
-                $response = advent_borko_call($client, $system, $messages, $round < ADVENT_BORKO_MAX_TOOL_ROUNDS);
-                if ($response->stopReason !== 'tool_use') {
+                $remaining = $deadline - microtime(true);
+                if ($remaining < ADVENT_BORKO_MIN_CALL_SECONDS) {
+                    error_log('[advent-borko] Isteklo vrijeme za odgovor nakon ' . $round . ' poziva.');
+                    return new WP_Error('borko_timeout', 'Borko predugo razmišlja. Pokušaj ponovno.', ['status' => 504]);
+                }
+                // Zadnji krug (ili premalo vremena za još jednu pretragu): model mora odgovoriti bez alata.
+                $allow_tools = $round < ADVENT_BORKO_MAX_TOOL_ROUNDS && $remaining > ADVENT_BORKO_TOOL_MIN_SECONDS;
+                $response = advent_borko_call($client, $system, $messages, $allow_tools, min((float) ADVENT_BORKO_API_TIMEOUT, $remaining));
+                if ($response->stopReason !== 'tool_use' || !$allow_tools) {
                     break;
                 }
                 $messages[] = ['role' => 'assistant', 'content' => $response->content];
@@ -241,6 +253,10 @@ if (!function_exists('advent_borko_reply')) {
             return new WP_Error('borko_error', 'Borko trenutno ne može odgovoriti.', ['status' => 502]);
         } catch (APIConnectionException $e) {
             error_log('[advent-borko] Veza s Anthropic API-jem nije uspjela: ' . $e->getMessage());
+            return new WP_Error('borko_error', 'Borko trenutno ne može odgovoriti.', ['status' => 502]);
+        } catch (\Throwable $e) {
+            // Sve ostalo (SDK, pretraga portala, neočekivani podaci): posjetitelj dobije poruku, nikad PHP grešku.
+            error_log('[advent-borko] Neočekivana greška ' . get_class($e) . ': ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
             return new WP_Error('borko_error', 'Borko trenutno ne može odgovoriti.', ['status' => 502]);
         }
 

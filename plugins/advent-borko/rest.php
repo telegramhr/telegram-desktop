@@ -115,7 +115,13 @@ if (!function_exists('advent_borko_rest_handle')) {
             return advent_borko_rest_response(null, new WP_Error('borko_busy', 'Borko je za danas odgovorio na sva pitanja. Vrati se sutra!', ['status' => 503]));
         }
 
-        $result = advent_borko_reply($post_id, $history);
+        try {
+            $result = advent_borko_reply($post_id, $history);
+        } catch (\Throwable $e) {
+            // Javni endpoint nikad ne vraća PHP grešku: zadnja mreža ispod advent_borko_reply.
+            error_log('[advent-borko] Neočekivana greška ' . get_class($e) . ': ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
+            $result = new WP_Error('borko_error', 'Borko trenutno ne može odgovoriti.', ['status' => 502]);
+        }
         return is_wp_error($result) ? advent_borko_rest_response(null, $result) : advent_borko_rest_response($result);
     }
 }
