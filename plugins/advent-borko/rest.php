@@ -115,6 +115,7 @@ if (!function_exists('advent_borko_rest_handle')) {
             return advent_borko_rest_response(null, new WP_Error('borko_busy', 'Borko je za danas odgovorio na sva pitanja. Vrati se sutra!', ['status' => 503]));
         }
 
+        advent_borko_story_upkeep_after_response(); // Story indeks bez crona (story-upkeep.php)
         $result = advent_borko_reply($post_id, $history);
         return is_wp_error($result) ? advent_borko_rest_response(null, $result) : advent_borko_rest_response($result);
     }

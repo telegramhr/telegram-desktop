@@ -6,7 +6,7 @@
  * adventu), pa se uz svaki članak sprema normalizirani tekst za pretragu:
  *  - odmah iz news-sitemapa (naslov i ključne riječi zadnjih dana, bez dohvaćanja stranica),
  *  - zatim iz og:title i og:description stranice članka (dohvaća se samo <head>, ADVENT_BORKO_STORY_ENRICH_BATCH
- *    članaka svakih 5 minuta, najnoviji prvi; cijeli indeks od ~1000 članaka napuni se za ~2 sata).
+ *    članaka nakon svakog Borkovog odgovora, najnoviji prvi; story-upkeep.php).
  * Podaci su u zasebnoj opciji po mjesecu (bez autoloada): [story id => ['s' => tekst, 'full' => bool, 'fail' => int]].
  */
 
@@ -16,11 +16,9 @@ if (!defined('ABSPATH')) {
 
 const ADVENT_BORKO_STORY_META_OPTION = 'advent_borko_story_meta_%04d_%02d';
 const ADVENT_BORKO_STORY_NEWS_SITEMAP = 'https://story.hr/sitemaps/news-sitemap.xml';
-const ADVENT_BORKO_STORY_ENRICH_BATCH = 40;      // stranica po pokretanju crona (~1 s po stranici)
-const ADVENT_BORKO_STORY_ENRICH_SECONDS = 30;    // vremenski limit jednog pokretanja
+const ADVENT_BORKO_STORY_ENRICH_BATCH = 40;      // stranica po zahtjevu, nakon poslanog odgovora (~0,4 s po stranici)
+const ADVENT_BORKO_STORY_ENRICH_SECONDS = 30;    // vremenski limit jedne dopune
 const ADVENT_BORKO_STORY_HEAD_BYTES = 65536;     // og: tagovi su u <head> (~20 KB), ne treba cijela stranica
-const ADVENT_BORKO_STORY_ENRICH_EVENT = 'advent_borko_story_enrich';
-const ADVENT_BORKO_STORY_ENRICH_SCHEDULE = 'advent_borko_five_minutes';
 const ADVENT_BORKO_STORY_MAX_FAILS = 3;          // nakon toliko neuspjelih dohvata članak ostaje samo sa slugom
 
 if (!function_exists('advent_borko_story_normalize')) {
@@ -174,16 +172,3 @@ if (!function_exists('advent_borko_story_enrich')) {
     }
 }
 
-add_filter('cron_schedules', static function (array $schedules): array {
-    $schedules[ADVENT_BORKO_STORY_ENRICH_SCHEDULE] = ['interval' => 5 * MINUTE_IN_SECONDS, 'display' => 'Borko: svakih 5 minuta'];
-    return $schedules;
-});
-// Bez argumenata (cron bi inače predao svoje): dopuna s ADVENT_BORKO_STORY_ENRICH_BATCH; kad je indeks pun, samo prođe kroz opcije.
-add_action(ADVENT_BORKO_STORY_ENRICH_EVENT, static function (): void {
-    advent_borko_story_enrich();
-});
-add_action('init', static function (): void {
-    if (!wp_next_scheduled(ADVENT_BORKO_STORY_ENRICH_EVENT)) {
-        wp_schedule_event(time(), ADVENT_BORKO_STORY_ENRICH_SCHEDULE, ADVENT_BORKO_STORY_ENRICH_EVENT);
-    }
-});

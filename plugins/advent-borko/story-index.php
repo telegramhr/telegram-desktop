@@ -5,8 +5,8 @@
  * Sitemap daje samo URL; pretražuju se riječi sluga te naslov, opis i ključne riječi iz story-meta.php.
  * Za najbolje pogotke tekst članka i slika povlače se sa stranice.
  * Indeksiraju se mjeseci od ADVENT_BORKO_SEARCH_SINCE (archive-search.php) do danas. Svaki mjesec je zasebna
- * opcija (bez autoloada). Cron svaki sat osvježava tekući i prošli mjesec (starije gradi jednom) i uzima
- * naslove iz news-sitemapa; naslove i opise dopunjuje zaseban cron svakih 5 minuta (story-meta.php).
+ * opcija (bez autoloada). Bez crona: indeks se održava kroz Borkove zahtjeve (story-upkeep.php) - tekući i
+ * prošli mjesec osvježavaju se kad su stariji od sat vremena, starije mjesece gradi se jednom.
  */
 
 if (!defined('ABSPATH')) {
@@ -15,8 +15,6 @@ if (!defined('ABSPATH')) {
 
 const ADVENT_BORKO_STORY_SITEMAP = 'https://story.hr/sitemaps/articles_%04d_%02d.xml';
 const ADVENT_BORKO_STORY_OPTION = 'advent_borko_story_idx_%04d_%02d';
-const ADVENT_BORKO_STORY_EVENT = 'advent_borko_story_index_hourly';
-const ADVENT_BORKO_STORY_OLD_EVENT = 'advent_borko_story_index_refresh'; // bivši dnevni event, gasi se
 const ADVENT_BORKO_STORY_PREFIX = 'st-';
 const ADVENT_BORKO_STORY_FETCH_LIMIT = 4;   // koliko najboljih pogodaka obogatiti naslovom i opisom
 const ADVENT_BORKO_STORY_STEM = 4;          // najkraći prefiks riječi za hrvatske padeže (medenjaci/medenjake)
@@ -71,15 +69,6 @@ if (!function_exists('advent_borko_story_index_refresh')) {
         advent_borko_story_apply_news();
     }
 }
-add_action(ADVENT_BORKO_STORY_EVENT, 'advent_borko_story_index_refresh');
-add_action('init', static function (): void {
-    if (wp_next_scheduled(ADVENT_BORKO_STORY_OLD_EVENT)) {
-        wp_clear_scheduled_hook(ADVENT_BORKO_STORY_OLD_EVENT);
-    }
-    if (!wp_next_scheduled(ADVENT_BORKO_STORY_EVENT)) {
-        wp_schedule_event(time(), 'hourly', ADVENT_BORKO_STORY_EVENT);
-    }
-});
 
 if (!function_exists('advent_borko_search_stems')) {
     /** Upit => prefiksi riječi bez dijakritike (isti oblik kao slug). */
@@ -176,6 +165,7 @@ if (!function_exists('advent_borko_search_story')) {
     /** @return list<array> */
     function advent_borko_search_story(string $query): array
     {
+        advent_borko_story_ensure_index();
         $items = [];
         foreach (advent_borko_story_find($query, ADVENT_BORKO_STORY_FETCH_LIMIT) as $id => $url) {
             $item = advent_borko_story_item($id, $url);
