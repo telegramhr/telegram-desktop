@@ -2,8 +2,8 @@
 /**
  * Borko - baza znanja: tekst kuriranih članaka (ACF tabovi "Borko - advent") za AI razgovor.
  *
- * Telegram i Super1 čitaju se iz lokalne baze (url_to_postid), a Story (i Telegram kad ga lokalna baza
- * nema, npr. na devu) sa stranice: JSON-LD articleBody, pa odlomci tijela članka, pa og:description. Gradi se u pozadini nakon spremanja native posta i sprema u post meta,
+ * Telegram i Super1 čitaju se iz lokalne baze (url_to_postid), Story iz njegovog headless JSON-a, a Telegram kad
+ * ga lokalna baza nema (npr. na devu) sa stranice (advent_borko_remote_text). Gradi se u pozadini nakon spremanja native posta i sprema u post meta,
  * da razgovor nikad ne čeka na dohvat članaka.
  */
 
@@ -96,21 +96,25 @@ if (!function_exists('advent_borko_dom_body')) {
     }
 }
 
-if (!function_exists('advent_borko_remote_page')) {
+if (!function_exists('advent_borko_remote_text')) {
     /**
-     * Jedan dohvat stranice članka (Story, ili Telegram kad ga lokalna baza nema): og: podaci i tekst.
+     * Tekst članka s udaljenog portala. Prazan string kad dohvat ne uspije.
+     * Story: headless JSON (story-search.php), bez HTML-a. Ostalo (Telegram kad ga lokalna baza nema, npr. na
+     * devu): stranica, pa JSON-LD articleBody, odlomci tijela članka ili og:description.
      * Cache jedan dan; neuspjeh se pamti sat vremena da neispravan link ne usporava svaki upit.
-     * @return array{title:string, description:string, image:string, text:string}|null
      */
-    function advent_borko_remote_page(string $url): ?array
+    function advent_borko_remote_text(string $url): string
     {
-        if (!function_exists('tg_advent_borko_host_allowed') || !tg_advent_borko_host_allowed($url)) {
-            return null;
+        if (advent_borko_story_headless_url($url) !== null) {
+            return advent_borko_story_texts([$url])[$url] ?? '';
         }
-        $cache_key = 'advent_borko_page_' . md5($url);
+        if (!function_exists('tg_advent_borko_host_allowed') || !tg_advent_borko_host_allowed($url)) {
+            return '';
+        }
+        $cache_key = 'advent_borko_page_text_' . md5($url);
         $cached = get_transient($cache_key);
-        if (is_array($cached)) {
-            return $cached ?: null;
+        if (is_string($cached)) {
+            return $cached;
         }
 
         $response = wp_safe_remote_get($url, [
@@ -122,29 +126,16 @@ if (!function_exists('advent_borko_remote_page')) {
         if (is_wp_error($response) || (int) wp_remote_retrieve_response_code($response) !== 200) {
             $reason = is_wp_error($response) ? $response->get_error_message() : 'HTTP ' . wp_remote_retrieve_response_code($response);
             error_log('[advent-borko] Članak nije dohvaćen (' . $url . '): ' . $reason);
-            set_transient($cache_key, [], HOUR_IN_SECONDS);
-            return null;
+            set_transient($cache_key, '', HOUR_IN_SECONDS);
+            return '';
         }
 
         $html = (string) wp_remote_retrieve_body($response);
-        $meta = tg_advent_borko_parse_meta($html);
-        $text = advent_borko_jsonld_body($html) ?: advent_borko_dom_body($html) ?: $meta['description'];
-        $page = [
-            'title'       => $meta['title'],
-            'description' => $meta['description'],
-            'image'       => $meta['image'],
-            'text'        => advent_borko_clean_text($text),
-        ];
-        set_transient($cache_key, $page, ADVENT_BORKO_TEXT_CACHE_TTL);
-        return $page;
-    }
-}
-
-if (!function_exists('advent_borko_remote_text')) {
-    /** Tekst članka s udaljenog portala. Prazan string kad dohvat ne uspije. */
-    function advent_borko_remote_text(string $url): string
-    {
-        return advent_borko_remote_page($url)['text'] ?? '';
+        // og:description (drugo parsiranje HTML-a) samo kad stranica nema tijelo članka.
+        $text = advent_borko_jsonld_body($html) ?: advent_borko_dom_body($html) ?: tg_advent_borko_parse_meta($html)['description'];
+        $text = advent_borko_clean_text($text);
+        set_transient($cache_key, $text, $text === '' ? HOUR_IN_SECONDS : ADVENT_BORKO_TEXT_CACHE_TTL);
+        return $text;
     }
 }
 

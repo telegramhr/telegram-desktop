@@ -18,6 +18,8 @@ const ADVENT_BORKO_STORY_PREFIX = 'st-';
 const ADVENT_BORKO_STORY_FETCH_LIMIT = 4;      // koliko najboljih pogodaka ide modelu (s tekstom članka)
 const ADVENT_BORKO_STORY_MAX_WORDS = 4;        // riječi upita koje se traže zasebno (paralelno)
 const ADVENT_BORKO_STORY_TIMEOUT = 6;
+const ADVENT_BORKO_STORY_TEXT_TIMEOUT = 4;     // dohvat teksta članaka (paralelno, headless JSON)
+const ADVENT_BORKO_STORY_TEXT_MAX_BYTES = 2097152; // headless JSON članka je ~150-300 KB
 const ADVENT_BORKO_STORY_SEARCH_TTL = HOUR_IN_SECONDS;
 const ADVENT_BORKO_STORY_DOC_TTL = DAY_IN_SECONDS;
 const ADVENT_BORKO_STORY_STEM = 4;             // najkraći prefiks riječi za hrvatske padeže (medenjaci/medenjake)
@@ -65,22 +67,123 @@ if (!function_exists('advent_borko_story_doc_item')) {
     /** Dokument iz Story pretrage u obliku članka za chat, ili null (nije članak, stariji od granice, bez URL-a). */
     function advent_borko_story_doc_item(array $doc): ?array
     {
-        $url = (string) ($doc['WebUrl'] ?? '');
-        $date = substr((string) ($doc['PublishedDate'] ?? ''), 0, 10);
-        if ($url === '' || !tg_advent_borko_host_allowed($url) || ($doc['DocumentTypeAlias'] ?? '') === 'BrandTicker'
-            || $date === '' || $date < ADVENT_BORKO_SEARCH_SINCE) {
+        // Vanjski JSON: svako polje može nedostajati ili biti krivog tipa, pa se ništa ne čita bez provjere.
+        $str = static fn($value): string => is_scalar($value) ? (string) $value : '';
+        $doc_id = (int) $str($doc['DocumentId'] ?? '');
+        $url = $str($doc['WebUrl'] ?? '');
+        $title = html_entity_decode($str($doc['Title'] ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $date = substr($str($doc['PublishedDate'] ?? ''), 0, 10);
+        if ($doc_id <= 0 || $url === '' || $title === '' || !tg_advent_borko_host_allowed($url)
+            || $str($doc['DocumentTypeAlias'] ?? '') === 'BrandTicker' || $date === '' || $date < ADVENT_BORKO_SEARCH_SINCE) {
             return null;
         }
+        $image = is_array($doc['PosterPhoto'] ?? null) ? $str($doc['PosterPhoto']['ImageUrl'] ?? '') : '';
         return [
-            'id'       => ADVENT_BORKO_STORY_PREFIX . (int) $doc['DocumentId'],
-            'title'    => html_entity_decode((string) ($doc['Title'] ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+            'id'       => ADVENT_BORKO_STORY_PREFIX . $doc_id,
+            'title'    => $title,
             'portal'   => 'Story',
             'category' => '',
-            'excerpt'  => advent_borko_clean_text((string) ($doc['ShortDescription'] ?? ''), 280),
-            'image'    => (string) ($doc['PosterPhoto']['ImageUrl'] ?? ''),
+            'excerpt'  => advent_borko_clean_text($str($doc['ShortDescription'] ?? ''), 280),
+            'image'    => preg_match('#^https://#i', $image) ? $image : '',
             'url'      => $url,
             'date'     => $date,
         ];
+    }
+}
+
+if (!function_exists('advent_borko_story_headless_url')) {
+    /** Story članak => njegov headless JSON (isti put s prefiksom /headless), ili null ako URL nije Story članak. */
+    function advent_borko_story_headless_url(string $url): ?string
+    {
+        $host = strtolower((string) parse_url($url, PHP_URL_HOST));
+        $path = (string) parse_url($url, PHP_URL_PATH);
+        if (!in_array($host, ['story.hr', 'www.story.hr'], true) || !preg_match('#^/[A-Za-z0-9/_-]*/a\d+/[A-Za-z0-9_-]+\.html$#', $path)) {
+            return null;
+        }
+        return 'https://story.hr/headless' . $path;
+    }
+}
+
+if (!function_exists('advent_borko_story_body')) {
+    /**
+     * Tekst članka iz headless JSON-a: odlomci (TextEditor) dokumenta s traženim id-em. Stranica sadrži i
+     * povezane članke, pa se dokument traži po id-u, a ne uzima prvi.
+     */
+    function advent_borko_story_body($node, int $doc_id): ?string
+    {
+        if (!is_array($node)) {
+            return null;
+        }
+        if (is_array($node['DocumentElements'] ?? null) && (int) ($node['DocumentId'] ?? 0) === $doc_id) {
+            $parts = is_string($node['Lead'] ?? null) ? [$node['Lead']] : [];
+            foreach ($node['DocumentElements'] as $element) {
+                if (is_array($element) && ($element['Type'] ?? '') === 'TextEditor' && is_string($element['Text'] ?? null)) {
+                    $parts[] = $element['Text'];
+                }
+            }
+            return implode("\n", $parts);
+        }
+        foreach ($node as $child) {
+            if (is_array($child) && ($found = advent_borko_story_body($child, $doc_id)) !== null) {
+                return $found;
+            }
+        }
+        return null;
+    }
+}
+
+if (!function_exists('advent_borko_story_texts')) {
+    /**
+     * Tekst Story članaka, svi dohvaćeni paralelno iz headless JSON-a (bez parsiranja HTML-a).
+     * Cache jedan dan; neuspjeh se pamti sat vremena da neispravan članak ne usporava svako pitanje.
+     *
+     * @param list<string> $urls
+     * @return array<string,string> URL => tekst ('' kad se ne može dohvatiti)
+     */
+    function advent_borko_story_texts(array $urls): array
+    {
+        $texts = [];
+        $requests = [];
+        foreach (array_unique($urls) as $url) {
+            $cached = get_transient('advent_borko_story_text_' . md5($url));
+            $texts[$url] = is_string($cached) ? $cached : '';
+            $headless = is_string($cached) ? null : advent_borko_story_headless_url($url);
+            if ($headless !== null) {
+                $requests[$url] = ['url' => $headless, 'type' => \WpOrg\Requests\Requests::GET];
+            }
+        }
+        if (!$requests) {
+            return $texts;
+        }
+
+        try {
+            $responses = \WpOrg\Requests\Requests::request_multiple($requests, [
+                'timeout'   => ADVENT_BORKO_STORY_TEXT_TIMEOUT,
+                'useragent' => 'Mozilla/5.0 (compatible; TelegramAdventBorko/1.0)',
+                'verify'    => ABSPATH . WPINC . '/certificates/ca-bundle.crt',
+                'redirects' => 3,
+                'max_bytes' => ADVENT_BORKO_STORY_TEXT_MAX_BYTES,
+            ]);
+        } catch (\Throwable $e) {
+            error_log('[advent-borko] Story tekstovi nisu dohvaćeni: ' . $e->getMessage());
+            return $texts; // bez cachea: idući pokušaj može uspjeti
+        }
+
+        foreach ($responses as $url => $response) {
+            $text = '';
+            if ($response instanceof \WpOrg\Requests\Response && $response->status_code === 200) {
+                preg_match('#/a(\d+)/#', (string) parse_url($url, PHP_URL_PATH), $m);
+                $body = advent_borko_story_body(json_decode((string) $response->body, true), (int) ($m[1] ?? 0));
+                // Prijelom reda i kraj odlomka postaju razmak, da se riječi ne slijepe nakon micanja tagova.
+                $text = advent_borko_clean_text((string) preg_replace('#<br\s*/?>|</(?:p|h\d|li)>#i', ' ', (string) $body));
+            } else {
+                $reason = $response instanceof \Exception ? $response->getMessage() : 'HTTP ' . ($response->status_code ?? '?');
+                error_log('[advent-borko] Story članak nije dohvaćen (' . $url . '): ' . $reason);
+            }
+            $texts[$url] = $text;
+            set_transient('advent_borko_story_text_' . md5($url), $text, $text === '' ? HOUR_IN_SECONDS : ADVENT_BORKO_STORY_DOC_TTL);
+        }
+        return $texts;
     }
 }
 
@@ -97,12 +200,18 @@ if (!function_exists('advent_borko_story_fetch')) {
         foreach ($queries as $i => $query) {
             $requests[$i] = ['url' => sprintf(ADVENT_BORKO_STORY_SEARCH_URL, rawurlencode($query)), 'type' => \WpOrg\Requests\Requests::GET];
         }
-        $responses = \WpOrg\Requests\Requests::request_multiple($requests, [
-            'timeout'   => ADVENT_BORKO_STORY_TIMEOUT,
-            'useragent' => 'Mozilla/5.0 (compatible; TelegramAdventBorko/1.0)',
-            'verify'    => ABSPATH . WPINC . '/certificates/ca-bundle.crt', // kao wp_remote_get
-        ]);
         $items = array_fill_keys(array_keys($queries), []);
+        try {
+            $responses = \WpOrg\Requests\Requests::request_multiple($requests, [
+                'timeout'   => ADVENT_BORKO_STORY_TIMEOUT,
+                'useragent' => 'Mozilla/5.0 (compatible; TelegramAdventBorko/1.0)',
+                'verify'    => ABSPATH . WPINC . '/certificates/ca-bundle.crt', // kao wp_remote_get
+                'redirects' => 3,
+            ]);
+        } catch (\Throwable $e) {
+            error_log('[advent-borko] Story pretraga nije uspjela: ' . $e->getMessage());
+            return $items;
+        }
         foreach ($responses as $i => $response) {
             // HTTP 500 je Storyjev odgovor kad fraza nema pogodaka; to nije greška za log.
             if (!$response instanceof \WpOrg\Requests\Response || !in_array($response->status_code, [200, 500], true)) {
@@ -111,7 +220,8 @@ if (!function_exists('advent_borko_story_fetch')) {
                 continue;
             }
             $data = json_decode((string) $response->body, true);
-            foreach ($data['Elements'][0]['Documents'] ?? [] as $doc) {
+            $documents = is_array($data) ? ($data['Elements'][0]['Documents'] ?? null) : null;
+            foreach (is_array($documents) ? $documents : [] as $doc) {
                 $item = is_array($doc) ? advent_borko_story_doc_item($doc) : null;
                 if ($item) {
                     $items[$i][] = $item;
@@ -165,7 +275,8 @@ if (!function_exists('advent_borko_search_story')) {
             set_transient($cache_key, $items, ADVENT_BORKO_STORY_SEARCH_TTL);
         }
 
-        return array_map(static fn(array $item): array => $item + ['text' => advent_borko_remote_text($item['url'])], $items);
+        $texts = advent_borko_story_texts(array_column($items, 'url'));
+        return array_map(static fn(array $item): array => $item + ['text' => $texts[$item['url']] ?? ''], $items);
     }
 }
 
