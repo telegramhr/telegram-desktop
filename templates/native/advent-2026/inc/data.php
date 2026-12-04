@@ -142,8 +142,8 @@ $advent_cities = [
         'name'    => ADVENT_BORKO_CITIES['zagrebacka_zupanija'],
         'x'       => 46.7,
         'y'       => 24,
-        'tagline' => 'Samobor i okolica: kremšnite, šetnje i zimski izleti',
-        'body'    => 'Na pola sata od Zagreba čekaju te samoborski trg, topla kremšnita i šetnje po brdima. Zagrebačka županija dobra je ideja za kratki zimski izlet izvan grada.',
+        'tagline' => 'Savršen izlet do kojeg vas dijeli kratka vožnja',
+        'body'    => 'Krenite na put zagrebačkom županijom i otkrijte pravu blagdansku idilu',
     ],
     [
         'id'      => 'osijek',
