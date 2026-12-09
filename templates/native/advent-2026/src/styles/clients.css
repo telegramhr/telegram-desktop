@@ -1,0 +1,109 @@
+/* ClientLogos: logotipi sponzora na dnu landinga (template-parts/client-logos.php, src/modules/client-logos.js) */
+.unlock-december {
+  .client-logos {
+    --logo-box-w: 200px;
+    --logo-box-h: 60px;
+    --logo-gap-x: 40px;
+    --logo-gap-y: 28px;
+    --marquee-fade: 48px;
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 40px 30px 56px;
+    border-top: 1px solid #766a5044;
+    text-align: center;
+  }
+  .client-logos .eyebrow {
+    margin: 0 0 20px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+  }
+  .client-logos-track {
+    overflow: hidden;
+  }
+  .client-logos-list {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: var(--logo-gap-y) var(--logo-gap-x);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Ista visina za svaki logo; širina prati logo (najviše --logo-box-w), bez izobličenja (contain). */
+  .client-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: var(--logo-box-w);
+    height: var(--logo-box-h);
+    flex: none;
+    /* Podloga za mix-blend-mode: animirani marquee je izolirana grupa pa logo ne vidi pozadinu stranice. */
+    background: var(--paper);
+  }
+  .client-logo img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* Bijela podloga logotipa (npr. Valamar) stapa se s papirnatom pozadinom. */
+    mix-blend-mode: multiply;
+  }
+
+  /* Marquee: logotipi ne stanu u jedan red. Dvije iste liste, pomak za -50% = jedna lista, pa je petlja bez šava. */
+  .client-logos.is-marquee .client-logos-track {
+    mask-image: linear-gradient(90deg, transparent, #000 var(--marquee-fade), #000 calc(100% - var(--marquee-fade)), transparent);
+  }
+  .client-logos-marquee {
+    display: flex;
+  }
+  .client-logos.is-marquee .client-logos-marquee {
+    width: max-content;
+    animation: client-logos-scroll var(--marquee-duration, 30s) linear infinite;
+  }
+  .client-logos.is-marquee .client-logos-list {
+    flex: none;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    padding-inline-end: var(--logo-gap-x);
+  }
+  .client-logos.is-marquee .client-logos-track:hover .client-logos-marquee {
+    animation-play-state: paused;
+  }
+
+  @media (max-width: 800px) {
+    .client-logos {
+      --logo-box-w: 160px;
+      --logo-box-h: 50px;
+      --logo-gap-x: 28px;
+      --logo-gap-y: 24px;
+      --marquee-fade: 32px;
+      padding: 32px 20px 40px;
+    }
+    .client-logos .eyebrow {
+      margin-bottom: 16px;
+    }
+  }
+  @media (max-width: 420px) {
+    .client-logos {
+      --logo-box-w: 140px;
+      --logo-box-h: 44px;
+      --logo-gap-x: 20px;
+      --logo-gap-y: 20px;
+    }
+  }
+  /* JS ionako ne uključuje marquee uz reduced motion; ovo je samo osigurač. */
+  @media (prefers-reduced-motion: reduce) {
+    .client-logos.is-marquee .client-logos-marquee {
+      animation: none;
+    }
+  }
+}
+
+@keyframes client-logos-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}

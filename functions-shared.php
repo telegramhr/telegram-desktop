@@ -193,7 +193,7 @@ function telegram_trim($content, $id = 0) {
                 } else {
                     $rel = 'nofollow noopener noreferrer';
                 }
-                if (in_array($id, [3238827, 3229669, 3212085, 3202630, 3197505, 3190766, 3114335, 3118453, 3134726, 3090648, 3102688, 2763218, 2737012, 2727750, 2719271, 2697008, 2633301, 2628482,2616854, 2616789, 2586227, 2440142, 2393151, 2373566, 2384343,2388443, 1733848, 1733874, 1732851, 1768545, 1808006, 1808023, 1808011, 1837766, 1839950, 1850741, 1866509, 1891441, 1898612, 1929302,1957325, 1982562, 1990700, 2014673,2021770, 2049906, 2151405, 2220119, 2245739, 2273990, 2307537, 1624246, 2355120, 2373566, 3083814])) {
+                if (in_array($id, [3296668, 3291328, 3286704, 3238827, 3229669, 3212085, 3202630, 3197505, 3190766, 3114335, 3118453, 3134726, 3090648, 3102688, 2763218, 2737012, 2727750, 2719271, 2697008, 2633301, 2628482,2616854, 2616789, 2586227, 2440142, 2393151, 2373566, 2384343,2388443, 1733848, 1733874, 1732851, 1768545, 1808006, 1808023, 1808011, 1837766, 1839950, 1850741, 1866509, 1891441, 1898612, 1929302,1957325, 1982562, 1990700, 2014673,2021770, 2049906, 2151405, 2220119, 2245739, 2273990, 2307537, 1624246, 2355120, 2373566, 3083814])) {
                     $rel = '';
                 }
                 if (strpos($m[2], 'superprostor.hr')) {
@@ -369,11 +369,15 @@ function super1_unautop_4_img( $content )
                 if ( $photo ) {
                     $content = str_replace('</figure>', '<figcaption class="wp-caption-text"><span>' . $caption . ' </span><div class="photographer">' . $photo . '</div></figcaption></figure>', $m[1]);
                 }
+                elseif ( trim( (string) $caption ) !== '' ) {
+                    $content = str_replace('</figure>', '<figcaption class="wp-caption-text"><span>' . $caption . '</span></figcaption></figure>', $m[1]);
+                }
                 else {
-                    $content = str_replace('</figure>', '<figcaption class="wp-caption-text"></span>' . $caption . '</span></figcaption></figure>', $m[1]);;
+                    $content = $m[1];
                 }
                 return $content;
             }
+            return $m[0];
         },
         $content, -1);
 
@@ -402,11 +406,12 @@ function super1_unautop_4_img( $content )
                 if ( $photo ) {
                     $content = str_replace('</figure>', '<figcaption class="wp-caption-text"><span>' . $caption . '</span> <div class="photographer">' . $photo . '</div></figcaption></figure>', $content);
                 }
-                else {
-                    $content = str_replace('</figure>', '<figcaption class="wp-caption-text"><span>' . $caption . '</span></figcaption></figure>', $content);;
+                elseif ( trim( (string) $caption ) !== '' ) {
+                    $content = str_replace('</figure>', '<figcaption class="wp-caption-text"><span>' . $caption . '</span></figcaption></figure>', $content);
                 }
                 return $content;
             }
+            return $m[0];
         },
         $content, -1);
 
@@ -436,10 +441,13 @@ function super1_unautop_4_img( $content )
                 }
                 else {
                     $content = str_replace('<figcaption>', '<figcaption><span>', $m[1]);
-                    $content = str_replace('</figure>', '<figcaption class="wp-caption-text"><span>' . $caption . '</span></figcaption></figure>', $content);;
+                    if ( trim( (string) $caption ) !== '' ) {
+                        $content = str_replace('</figure>', '<figcaption class="wp-caption-text"><span>' . $caption . '</span></figcaption></figure>', $content);
+                    }
                 }
                 return $content;
             }
+            return $m[0];
         },
         $content, -1);
 
@@ -484,8 +492,12 @@ function super1_unautop_4_img( $content )
                 if ( $photo ) {
                     return '<figure class="wp-block-image wp-caption">' . $link . '<figcaption class="wp-caption-text"><span>' . $caption . ' </span><div class="photographer">' . $photo . '</div></figcaption></figure>';
                 }
+                if ( trim( (string) $caption ) === '' ) {
+                    return '<figure class="wp-block-image">' . $link . '</figure>';
+                }
                 return '<figure class="wp-block-image wp-caption">' . $link . '<figcaption class="wp-caption-text"><span>' . $caption . '</span></figcaption></figure>';
             }
+            return $m[0];
         },
         $content, -1
     );
@@ -955,10 +967,20 @@ function telegram_get_custom_font_stylesheets() {
 
 // 1. Load the font stylesheets inside the TinyMCE iframe.
 add_filter( 'mce_css', function ( $mce_css ) {
-	$sheets = telegram_get_custom_font_stylesheets();
+	// TinyMCE splits content_css on commas, so a comma inside a URL (the
+	// Fontshare weight list "@200,300,...,700") would be cut at the first
+	// weight and only that weight would load in the editor. Encode them.
+	$sheets = array_map(
+		function ( $url ) {
+			return str_replace( ',', '%2C', $url );
+		},
+		telegram_get_custom_font_stylesheets()
+	);
 	if ( ! empty( $mce_css ) ) {
 		array_unshift( $sheets, $mce_css );
 	}
+	// Theme rules for the classic editor content (e.g. Clash Display h2 size).
+	$sheets[] = get_template_directory_uri() . '/assets/css/mce-editor.css?v=1.0';
 
 	return implode( ',', $sheets );
 } );

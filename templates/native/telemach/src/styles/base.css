@@ -1,0 +1,102 @@
+/* Tokeni i osnova. Sve je ograničeno na .tm-xmas da se ne sudara sa stilovima WordPressa. */
+.tm-xmas {
+  --ink: #131d37;
+  --muted: #424959;
+  --red: #b71e3d;
+  --blue: #184599;
+  --navy: #172b4c;
+  --navy-hover: #263f65;
+  --paper: #f5f0e7;
+  --focus: #8cc9ff;
+
+  --card-red: #b61938;
+  --card-blue: #173d79;
+  --card-green: #173f39;
+
+  --font: "DM Sans", Arial, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-hand: "Patrick Hand", "Comic Sans MS", sans-serif;
+
+  --radius-card: 26px;
+  --radius-media: 20px;
+  --radius-button: 12px;
+  --duration: 0.2s;
+
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  /* Papirnata tekstura (--img-paper postavlja content.php) + topli tonovi */
+  background-color: var(--paper);
+  background-image:
+    var(--img-paper, none),
+    radial-gradient(ellipse at 12% 8%, #ece1d080, transparent 58%),
+    radial-gradient(ellipse at 88% 55%, #f1e7d880, transparent 64%);
+  background-size: 220px 220px, 100% 100%, 100% 100%;
+}
+
+.tm-xmas *,
+.tm-xmas *::before,
+.tm-xmas *::after {
+  box-sizing: border-box;
+}
+
+body:has(.tm-xmas) {
+  margin: 0;
+  background-color: #f5f0e7;
+}
+
+.tm-xmas a {
+  color: inherit;
+}
+
+.tm-xmas a:focus-visible,
+.tm-xmas button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 5px;
+}
+
+/* Header s logotipima */
+.tm-header {
+  height: 94px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6%;
+  border-bottom: 1px solid #23334a12;
+}
+
+.tm-logo {
+  text-decoration: none;
+}
+
+.tm-logo img {
+  display: block;
+  width: 155px;
+  height: auto;
+}
+
+/* Telegram logo je izvorno bijel */
+.tm-logo-telegram {
+  filter: brightness(0);
+}
+
+@media (max-width: 700px) {
+  .tm-header {
+    height: 72px;
+    padding: 0 22px;
+  }
+
+  .tm-logo img {
+    max-width: 125px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-xmas *,
+  .tm-xmas *::before,
+  .tm-xmas *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

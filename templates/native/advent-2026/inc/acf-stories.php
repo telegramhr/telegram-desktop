@@ -33,6 +33,8 @@ if (!defined('ADVENT_BORKO_WINTER')) {
     // tab "Zimske aktivnosti" => advent_borko_vodic[<slug grada>]. Unutar grupe je repeater po stavci.
     define('ADVENT_BORKO_GROUP_CATEGORIES', 'advent_borko_kategorije');
     define('ADVENT_BORKO_GROUP_CITIES', 'advent_borko_vodic');
+    // Tab "Sponzori": repeater logotipa (logo + naziv) za sekciju na dnu stranice (inc/client-logos.php).
+    define('ADVENT_BORKO_SPONSORS', 'advent_borko_sponzori');
 }
 
 if (!function_exists('advent_borko_portal')) {

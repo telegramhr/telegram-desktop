@@ -5,6 +5,7 @@ import { createTree } from "./modules/tree.js";
 import { initTrain } from "./modules/train.js";
 import { initGuide } from "./modules/guide.js";
 import { initChat } from "./modules/chat.js";
+import { initClientLogos } from "./modules/client-logos.js";
 
 window.addEventListener("DOMContentLoaded", () => {
   const data = loadData();
@@ -17,4 +18,5 @@ window.addEventListener("DOMContentLoaded", () => {
   initGuide(data, openStory);
   initTrain();
   initChat(data);
+  initClientLogos();
 });

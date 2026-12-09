@@ -142,8 +142,8 @@ $advent_cities = [
         'name'    => ADVENT_BORKO_CITIES['zagrebacka_zupanija'],
         'x'       => 46.7,
         'y'       => 24,
-        'tagline' => 'Samobor i okolica: kremšnite, šetnje i zimski izleti',
-        'body'    => 'Na pola sata od Zagreba čekaju te samoborski trg, topla kremšnita i šetnje po brdima. Zagrebačka županija dobra je ideja za kratki zimski izlet izvan grada.',
+        'tagline' => 'Savršen izlet do kojeg vas dijeli kratka vožnja',
+        'body'    => 'Krenite na put zagrebačkom županijom i otkrijte pravu blagdansku idilu',
     ],
     [
         'id'      => 'osijek',
@@ -188,7 +188,6 @@ return [
     'categories' => $advent_categories,
     'stories'    => $acf_stories ?? array_values(array_filter($advent_stories, fn($s) => !empty($s['published']))),
     'cities'     => $advent_cities,
-    'is_demo'    => $acf_stories === null,
     'chat'       => [
         'enabled'  => $advent_chat_enabled,
         'endpoint' => $advent_chat_enabled ? rest_url('advent/v1/borko') : '',
