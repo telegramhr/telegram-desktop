@@ -10,7 +10,7 @@ $scene_img  = static fn(string $name): string => esc_url($assets . '/scenes/' . 
 <section class="tm-scenario tm-theme-<?php echo esc_attr($story['theme']); ?><?php echo $is_reverse ? ' is-reverse' : ''; ?>">
     <div class="tm-copy">
         <h2><?php echo esc_html($story['title']); ?> <span><?php echo esc_html($story['twist']); ?></span></h2>
-        <button class="tm-cta" type="button" data-story="<?php echo esc_attr($story['id']); ?>">Otkrij više</button>
+        <a class="tm-cta" href="<?php echo esc_url($story['link']); ?>" target="_blank" rel="noopener">Otkrij više</a>
     </div>
     <div class="tm-reveal" role="group" aria-label="<?php echo esc_attr($story['group_label']); ?>">
         <img class="tm-art" src="<?php echo $scene_img($story['before']['img']); ?>" alt="<?php echo esc_attr($story['before']['alt']); ?>" width="1536" height="1024" <?php echo $is_first ? 'fetchpriority="high"' : 'loading="lazy"'; ?> decoding="async">
