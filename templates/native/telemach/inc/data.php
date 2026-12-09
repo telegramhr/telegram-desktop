@@ -68,6 +68,7 @@ return [
 
     'links' => [
         'telegram' => 'https://www.telegram.hr/',
-        'telemach' => 'https://telemach.hr/',
+        'telemach'       => 'https://telemach.hr/?' . $utm . '&utm_term=logo',
+        'telemach_modal' => 'https://telemach.hr/?' . $utm . '&utm_term=modal',
     ],
 ];
