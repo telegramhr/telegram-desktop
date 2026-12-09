@@ -51,6 +51,12 @@
   margin-top: 8px;
 }
 
+.tm-xmas a.tm-cta {
+  display: inline-block;
+  color: var(--ink);
+  text-decoration: none;
+}
+
 .tm-cta {
   font-family: var(--font);
   font-size: 16px;

@@ -7,6 +7,9 @@
 
 $utm = 'utm_source=telegram.hr&utm_medium=native&utm_campaign=2026_xmas';
 
+/* Partnerski članci uz scene; utm_term razlikuje iz koje je scene došao klik. */
+$article = static fn(string $slug, string $term): string => 'https://www.telegram.hr/partneri/' . $slug . '/?' . $utm . '&utm_term=clanak_' . $term;
+
 return [
     'hero' => [
         'title'    => 'Ove godine uživaj u blagdanima',
@@ -21,7 +24,7 @@ return [
             'title'        => 'Ove godine ću pojesti samo jedan...',
             'twist'        => 'pladanj kolača',
             'text'         => 'Plan je bio uzeti jedan. A onda je stigao pladanj. Neka za blagdanskim stolom bude mjesta i za ono što nismo planirali.',
-            'link'         => '',
+            'link'         => $article('ove-godine-necu-pretjerivati-s-hranom-super-kome-onda-ide-treca-zdjela-francuske', 'kolaci'),
             'group_label'  => 'Jedan kolač ili cijeli pladanj',
             'slider_label' => 'Otkrivanje prizora s kolačima',
             'before'       => ['img' => 'kolaci-prije', 'alt' => 'Žena uzima zvjezdasti keks s punog pladnja za božićnim stolom'],
@@ -33,7 +36,7 @@ return [
             'title'        => 'Lista poklona je spremna...',
             'twist'        => 'za kupovinu u zadnji čas',
             'text'         => 'Sve je zapisano. Samo još treba krenuti. I ove godine potraga za poklonima ima svoj mali zaplet.',
-            'link'         => '',
+            'link'         => $article('ma-ima-jos-vremena-kratka-povijest-recenice-koja-nas-svake-godine-dovede-u-trgovinu-na-badnjak', 'pokloni'),
             'group_label'  => 'Kupovina poklona u zadnji čas',
             'slider_label' => 'Otkrivanje kupovine u zadnji čas',
             'before'       => ['img' => 'pokloni-prije', 'alt' => 'Veseli muškarac po danu drži papir okrenut prema sebi, a ploča na centru je prazna'],
@@ -45,7 +48,7 @@ return [
             'title'        => 'Ove godine bez živciranja...',
             'twist'        => 'prva dva dana prosinca',
             'text'         => 'Bor je okićen, gosti stižu, a popis obveza još raste. Blagdani ne moraju biti savršeni da bi nam bilo lijepo.',
-            'link'         => '',
+            'link'         => $article('ove-godine-necu-se-zivcirati-oko-bozica-evo-kako-da-nam-to-konacno-i-uspije', 'bor'),
             'group_label'  => 'Od kićenja bora do pripreme za goste',
             'slider_label' => 'Otkrivanje blagdanskih priprema',
             'before'       => ['img' => 'bor-prije', 'alt' => 'Par veselo kiti bor po danu'],
@@ -68,7 +71,6 @@ return [
 
     'links' => [
         'telegram' => 'https://www.telegram.hr/',
-        'telemach'       => 'https://telemach.hr/?' . $utm . '&utm_term=logo',
-        'telemach_modal' => 'https://telemach.hr/?' . $utm . '&utm_term=modal',
+        'telemach' => 'https://telemach.hr/?' . $utm . '&utm_term=logo',
     ],
 ];
