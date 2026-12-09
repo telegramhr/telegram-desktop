@@ -1,5 +1,6 @@
 import { $, isSafeUrl } from "./dom.js";
 import { askBorko, BorkoError } from "./chat-api.js";
+import { trackArticleClick } from "./track.js";
 
 const RATE_LIMITED = 429;
 const UNAVAILABLE = "Ups! Borko je trenutno na kratkoj pauzi i ne može odgovarati. Uskoro sam opet tu za tebe, pokušaj ponovno malo kasnije. 🎄";
@@ -48,6 +49,7 @@ export function initChat({ chat: chatConfig }) {
     const title = document.createElement("span");
     title.textContent = `${item.title} ↗`;
     a.append(portal, title);
+    a.addEventListener("click", () => trackArticleClick(a.href));
     target.append(a);
   }
 

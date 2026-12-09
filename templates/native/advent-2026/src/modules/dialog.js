@@ -1,4 +1,5 @@
 import { $, esc, isSafeUrl } from "./dom.js";
+import { trackArticleClick } from "./track.js";
 
 export function showDialog(html) {
   $("#detailBody").innerHTML = html;
@@ -38,4 +39,8 @@ export function initDialog() {
     if (outside) dialog.close();
   });
   $("#about")?.addEventListener("click", showAbout);
+  $("#detailBody").addEventListener("click", (e) => {
+    const a = e.target.closest("a.article-link");
+    if (a) trackArticleClick(a.href);
+  });
 }
