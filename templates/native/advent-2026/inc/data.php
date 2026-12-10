@@ -157,8 +157,8 @@ $advent_cities = [
         // Station by the Arena, between Zagreb and Rijeka.
         'id'      => 'pula',
         'name'    => ADVENT_BORKO_CITIES['pula'],
-        'x'       => 14,
-        'y'       => 45,
+        'x'       => 8,
+        'y'       => 39,
         'tagline' => 'Od Arene do blagdanske šetnje uz more',
         'body'    => 'Kreni od Arene, prošeći ulicama stare gradske jezgre i zastani na nešto toplo. Borkov prijedlog: uhvati malo dnevnog svjetla za šetnju uz more, a večer sačuvaj za gradske lampice.',
     ],
