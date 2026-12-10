@@ -154,6 +154,15 @@ $advent_cities = [
         'body'    => 'Spoji šetnju Tvrđom s otkrivanjem slavonskih okusa. Za obiteljski izlet odaberi kraću rutu i dovoljno vremena za predah.',
     ],
     [
+        // Station by the Arena, between Zagreb and Rijeka.
+        'id'      => 'pula',
+        'name'    => ADVENT_BORKO_CITIES['pula'],
+        'x'       => 14,
+        'y'       => 45,
+        'tagline' => 'Od Arene do blagdanske šetnje uz more',
+        'body'    => 'Kreni od Arene, prošeći ulicama stare gradske jezgre i zastani na nešto toplo. Borkov prijedlog: uhvati malo dnevnog svjetla za šetnju uz more, a večer sačuvaj za gradske lampice.',
+    ],
+    [
         'id'      => 'rijeka',
         'name'    => ADVENT_BORKO_CITIES['rijeka'],
         'x'       => 19,
@@ -162,21 +171,21 @@ $advent_cities = [
         'body'    => 'Dan započni šetnjom uz more, a večer sačuvaj za blagdanski ugođaj grada. U raspored stane i izlet do Trsata.',
     ],
     [
-        // Station below the advent market stall between Rijeka and Split.
-        'id'      => 'pula',
-        'name'    => ADVENT_BORKO_CITIES['pula'],
-        'x'       => 21.2,
-        'y'       => 73.5,
-        'tagline' => 'Advent u sjeni Arene',
-        'body'    => 'Prošeći od Arene do Foruma, zastani na blagdanskim kućicama i završi dan uz more. Zimska Pula ima mirniji, opušteniji ritam.',
-    ],
-    [
         'id'      => 'split',
         'name'    => ADVENT_BORKO_CITIES['split'],
         'x'       => 39,
         'y'       => 86,
         'tagline' => 'Blagdani u mediteranskom ritmu',
         'body'    => 'Prođi starom gradskom jezgrom i pronađi mjesto za kavu na zubatom suncu. Zimski Split otkriva se polako.',
+    ],
+    [
+        // Station below Biokovo, between Split and Dubrovnik.
+        'id'      => 'makarska',
+        'name'    => ADVENT_BORKO_CITIES['makarska'],
+        'x'       => 59,
+        'y'       => 86,
+        'tagline' => 'Blagdanski đir između mora i Biokova',
+        'body'    => 'Prošeći rivom, zaviri na Kačićev trg i pronađi mjesto za kavu na zimskom suncu. Borkov prijedlog: ostavi vremena za predah uz more, bez žurbe na sljedeću lokaciju.',
     ],
     [
         'id'      => 'dubrovnik',
