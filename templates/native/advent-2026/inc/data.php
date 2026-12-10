@@ -162,6 +162,15 @@ $advent_cities = [
         'body'    => 'Dan započni šetnjom uz more, a večer sačuvaj za blagdanski ugođaj grada. U raspored stane i izlet do Trsata.',
     ],
     [
+        // Station below the advent market stall between Rijeka and Split.
+        'id'      => 'pula',
+        'name'    => ADVENT_BORKO_CITIES['pula'],
+        'x'       => 21.2,
+        'y'       => 73.5,
+        'tagline' => 'Advent u sjeni Arene',
+        'body'    => 'Prošeći od Arene do Foruma, zastani na blagdanskim kućicama i završi dan uz more. Zimska Pula ima mirniji, opušteniji ritam.',
+    ],
+    [
         'id'      => 'split',
         'name'    => ADVENT_BORKO_CITIES['split'],
         'x'       => 39,
