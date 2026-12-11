@@ -522,6 +522,13 @@
     font-size: 13px;
     color: #4a4235;
   }
+  .bubble .chat-source {
+    display: block;
+    margin-top: 8px;
+    font-size: 11px;
+    color: #867b68;
+    text-decoration: underline;
+  }
   .bubble.typing {
     color: #867b68;
     font-style: italic;

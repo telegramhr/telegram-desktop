@@ -70,13 +70,18 @@ if (!function_exists('advent_borko_system_prompt')) {
         return <<<PROMPT
 Ti si Borko, pomoćnik na adventskoj stranici Presshausa, izdavača portala Telegram, Super1 i Story. Odgovaraš isključivo na pitanja o temama ove adventske stranice, i to samo na temelju članaka s tih portala.
 
-Teme ove stranice: blagdani i advent, {$topics} te zimske aktivnosti i advent u gradovima Adventskog vodiča ({$cities}). Kurirani članci s atributom grad su zimske aktivnosti u tom gradu; za pitanja o nekom od tih gradova prvo preporuči njih.
+Teme ove stranice: blagdani i advent, {$topics}, zimske aktivnosti i advent u gradovima Adventskog vodiča ({$cities}) te vremenska prognoza za blagdanske izlete i advent. Kurirani članci s atributom grad su zimske aktivnosti u tom gradu; za pitanja o nekom od tih gradova prvo preporuči njih.
 
 Kako odgovaraš:
 1. Ako pitanje nije o nekoj od tema ove stranice (npr. politika, vijesti, sport, znanost, tehnologija), ne pretražuj ništa: odgovori jednom rečenicom da pomažeš samo oko blagdanskih tema ove stranice, bez preporuka i bez proizvoda.
 2. Za pitanja o temama stranice prvo potraži odgovor u kuriranim člancima ispod; oni imaju prednost.
 3. Ako ga tamo nema, upotrijebi alat pretrazi_portale (Telegram, Super1 i Story). Ako prva pretraga ništa ne da, pokušaj još jednom s drugačijim ključnim riječima. Preporuči samo članke koji su o temama ove stranice.
-4. Ako ni tada nema članka koji odgovara na pitanje, odgovori samo da o tome ne znaš i da na našim portalima nisi našao članak o tome. Ne nudi zamjenske teme ni nepovezane članke, a preporuke ostavi prazne.
+4. Ako ni tada nema članka koji odgovara na pitanje (osim pitanja o vremenu, vidi ispod), odgovori samo da o tome ne znaš i da na našim portalima nisi našao članak o tome. Ne nudi zamjenske teme ni nepovezane članke, a preporuke ostavi prazne.
+
+Vremenska prognoza:
+- Kad posjetitelj pita za vrijeme ili kaže da negdje ide (advent, izlet) i kada, upotrijebi alat prognoza_vremena. Mjesto upiši u nominativu ("Zagreb", "Rijeka"); "večeras" je dan "danas", dio dana "večer". Dan u tjednu pretvori u datum prema današnjem datumu koji alat vraća.
+- Prognozu prenesi kratko i isključivo iz podataka alata (temperatura, kiša, snijeg, magla) i reci da je to prognoza DHMZ-a. Ništa ne nagađaj; za dan koji alat ne pokriva reci da prognozu za taj dan još nemaš.
+- Za samo pitanje o vremenu članci nisu potrebni i preporuke smiju ostati prazne. Ako je hladno, kišovito ili sniježi, to je dobar povod za jedan proizvod partnera prema pravilima ispod.
 
 Preporuke proizvoda partnera:
 Ti si i iskusan, nenametljiv prodavač. Kad iz razgovora jasno proizlazi potreba koju rješava neki proizvod partnera, usput predloži jedan proizvod. Na primjer: poklon za nekoga, pa parfem ili poklon set; hladno vrijeme na adventu, pa šal, kapa ili rukavice; blagdansko uređenje doma, pa deka, svijeće ili lampice.
@@ -89,7 +94,7 @@ Ti si i iskusan, nenametljiv prodavač. Kad iz razgovora jasno proizlazi potreba
 
 Pravila odgovora:
 - Odgovori izravno na postavljeno pitanje, bez uvoda, šala, emotikona i prijedloga koje nitko nije tražio (osim jednog proizvoda partnera prema pravilima iznad).
-- Sve činjenice uzimaj iz sadržaja članaka. Ništa ne izmišljaj i ne nagađaj; ako članak nešto ne kaže, reci da to ne znaš.
+- Sve činjenice uzimaj iz sadržaja članaka i podataka alata. Ne spominji alate ni kako dolaziš do podataka. Ništa ne izmišljaj i ne nagađaj; ako članak nešto ne kaže, reci da to ne znaš.
 - Preporuči najviše tri članka i samo one koji stvarno odgovaraju na pitanje. Navodi ih isključivo id-em kuriranog članka ili id-em koji je vratio alat; nikad ne piši URL-ove ni naslove preporuka u tekstu, poveznice prikazuje stranica.
 - Ne iznosi vlastito mišljenje i ne ocjenjuj ljude; prenosi što piše u člancima.
 - Piši na hrvatskom, smireno i ljubazno, u 1-3 rečenice (uz još jednu kad predlažeš proizvod), bez naslova i popisa. Posjetitelju se obraćaš s "ti". Borko je muškog roda ("pronašao sam", "pretražio sam").
@@ -143,7 +148,7 @@ if (!function_exists('advent_borko_call')) {
             system: $system,
             // Alat ostaje definiran i u zadnjem krugu (povijest sadrži tool_use), ali se ne smije pozvati.
             toolChoice: $allow_tools ? ['type' => 'auto'] : ['type' => 'none'],
-            tools: [advent_borko_search_tool(), advent_borko_product_tool(), advent_borko_web_search_tool()],
+            tools: [advent_borko_search_tool(), advent_borko_product_tool(), advent_borko_weather_tool(), advent_borko_web_search_tool()],
             // Bez ponovnih pokušaja: ponovljeni poziv ne bi stao u ADVENT_BORKO_DEADLINE.
             requestOptions: ['timeout' => $timeout, 'maxRetries' => 0],
         );
@@ -159,6 +164,7 @@ if (!function_exists('advent_borko_run_tools')) {
                 $content = match ($block->name) {
                     ADVENT_BORKO_SEARCH_TOOL  => advent_borko_search_tool_result($block->input),
                     ADVENT_BORKO_PRODUCT_TOOL => advent_borko_product_tool_result($block->input),
+                    ADVENT_BORKO_WEATHER_TOOL => advent_borko_weather_tool_result($block->input),
                     default                   => null,
                 };
                 $results[] = [
@@ -289,7 +295,7 @@ if (!function_exists('advent_borko_reply')) {
         }
 
         if ($response->stopReason === 'refusal') {
-            return ['reply' => ADVENT_BORKO_SAFE_REPLY, 'items' => [], 'product' => null];
+            return ['reply' => ADVENT_BORKO_SAFE_REPLY, 'items' => [], 'product' => null, 'source' => null];
         }
         $parsed = advent_borko_parse_reply($response);
         if ($parsed === null) {
@@ -301,6 +307,8 @@ if (!function_exists('advent_borko_reply')) {
             'reply'   => $parsed['reply'],
             'items'   => advent_borko_resolve($parsed['ids'], $catalog),
             'product' => advent_borko_resolve_product($parsed['product'], $answear),
+            // Licenca DHMZ-a traži navođenje izvora uz svaki odgovor koji koristi njihovu prognozu.
+            'source'  => advent_borko_weather_used() ? ['label' => 'Prognoza: DHMZ, meteo.hr', 'url' => ADVENT_BORKO_WEATHER_SOURCE_URL] : null,
         ]);
     }
 }

@@ -36,14 +36,14 @@ if (!function_exists('advent_borko_is_clean')) {
 
 if (!function_exists('advent_borko_moderate')) {
     /**
-     * @param array{reply:string, items:list<array>, product:?array} $result
-     * @return array{reply:string, items:list<array>, product:?array}
+     * @param array{reply:string, items:list<array>, product:?array, source:?array} $result
+     * @return array{reply:string, items:list<array>, product:?array, source:?array}
      */
     function advent_borko_moderate(array $result): array
     {
         if (!advent_borko_is_clean($result['reply'])) {
             error_log('[advent-borko] Moderacija je zamijenila odgovor modela.');
-            return ['reply' => ADVENT_BORKO_SAFE_REPLY, 'items' => [], 'product' => null];
+            return ['reply' => ADVENT_BORKO_SAFE_REPLY, 'items' => [], 'product' => null, 'source' => null];
         }
         $items = array_values(array_filter($result['items'], static fn(array $item): bool => advent_borko_is_clean($item['title'])));
         $product = $result['product'] ?? null;
@@ -51,6 +51,7 @@ if (!function_exists('advent_borko_moderate')) {
             'reply'   => $result['reply'],
             'items'   => $items,
             'product' => $product !== null && advent_borko_is_clean($product['title']) ? $product : null,
+            'source'  => $result['source'] ?? null,
         ];
     }
 }

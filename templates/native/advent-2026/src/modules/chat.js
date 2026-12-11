@@ -85,6 +85,18 @@ export function initChat({ chat: chatConfig }) {
     target.append(a);
   }
 
+  /** Izvor podataka u odgovoru (DHMZ prognoza: licenca traži navođenje izvora). */
+  function sourceLine(target, source) {
+    if (!source || typeof source.label !== "string" || !isSafeUrl(source.url)) return;
+    const a = document.createElement("a");
+    a.className = "chat-source";
+    a.href = source.url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = source.label;
+    target.append(a);
+  }
+
   function setBusy(value) {
     busy = value;
     chat.setAttribute("aria-busy", String(value));
@@ -97,11 +109,12 @@ export function initChat({ chat: chatConfig }) {
     const typing = bubble("Borko razmišlja…", "typing");
     setBusy(true);
     try {
-      const { reply, items, product } = await askBorko(chatConfig, history);
+      const { reply, items, product, source } = await askBorko(chatConfig, history);
       typing.remove();
       const b = bubble(reply);
       items.forEach((item) => articleLink(b, item));
       productLink(b, product);
+      sourceLine(b, source);
       history = [...history, { role: "assistant", content: reply }];
     } catch (error) {
       typing.remove();
