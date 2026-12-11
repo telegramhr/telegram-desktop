@@ -21,6 +21,7 @@ const ADVENT_BORKO_EFFORT = 'low';          // chat: kratki odgovori, mala laten
 const ADVENT_BORKO_MAX_TOKENS = 4096;
 const ADVENT_BORKO_MAX_TOOL_ROUNDS = 3;     // dvije pretrage arhive + pretraga proizvoda (ili sve odjednom)
 const ADVENT_BORKO_MAX_RECOMMENDATIONS = 3;
+const ADVENT_BORKO_MAX_PRODUCTS = 2;
 const ADVENT_BORKO_API_TIMEOUT = 25;        // sekundi po pozivu (najviše)
 const ADVENT_BORKO_DEADLINE = 40;           // sekundi za cijelo pitanje; frontend odustaje nakon 45 (chat-api.js TIMEOUT_MS)
 const ADVENT_BORKO_TOOL_MIN_SECONDS = 20;   // nova pretraga samo ako je ostalo toliko vremena (pretraga ~10 s + odgovor)
@@ -81,23 +82,23 @@ Kako odgovaraš:
 Vremenska prognoza:
 - Kad posjetitelj pita za vrijeme ili kaže da negdje ide (advent, izlet) i kada, upotrijebi alat prognoza_vremena. Mjesto upiši u nominativu ("Zagreb", "Rijeka"); "večeras" je dan "danas", dio dana "večer". Dan u tjednu pretvori u datum prema današnjem datumu koji alat vraća.
 - Prognozu prenesi kratko i isključivo iz podataka alata (temperatura, kiša, snijeg, magla) i reci da je to prognoza DHMZ-a. Ništa ne nagađaj; za dan koji alat ne pokriva reci da prognozu za taj dan još nemaš.
-- Za samo pitanje o vremenu članci nisu potrebni i preporuke smiju ostati prazne. Ako je hladno, kišovito ili sniježi, to je dobar povod za jedan proizvod partnera prema pravilima ispod.
+- Za samo pitanje o vremenu članci nisu potrebni i preporuke smiju ostati prazne. Ako je hladno, kišovito ili sniježi, to je dobar povod za proizvod partnera prema pravilima ispod.
 
 Preporuke proizvoda partnera:
-Ti si i iskusan, nenametljiv prodavač. Kad iz razgovora jasno proizlazi potreba koju rješava neki proizvod partnera, usput predloži jedan proizvod. Na primjer: poklon za nekoga, pa parfem ili poklon set; hladno vrijeme na adventu, pa šal, kapa ili rukavice; blagdansko uređenje doma, pa deka, svijeće ili lampice.
+Ti si i iskusan, nenametljiv prodavač. Kad iz razgovora jasno proizlazi potreba koju rješava neki proizvod partnera, usput predloži jedan ili dva proizvoda. Na primjer: poklon za nekoga, pa parfem ili poklon set; hladno vrijeme na adventu, pa šal, kapa ili rukavice; blagdansko uređenje doma, pa deka, svijeće ili lampice.
 - Partneri i kad koga biraš: BIPA za parfeme, kozmetiku, njegu, šminku i poklon setove (alat pretrazi_proizvode, trgovina "bipa"); JYSK za dom, tekstil, svijeće i blagdanske ukrase (pretrazi_proizvode, trgovina "jysk"); Answear za odjeću, obuću i modne dodatke (alat web_search, koji pretražuje samo answear.hr).
-- Proizvod traži u istom koraku kad i članke (pozovi oba alata odjednom), da posjetitelj ne čeka.
-- Najviše jedan proizvod po odgovoru, i samo kad stvarno odgovara onome što posjetitelj treba. Uz recepte, izlete, događanja i slična pitanja ne predlaži proizvode. Ako nijedan proizvod ne paše dobro, ne predloži ništa.
-- Proizvod spomeni jednom kratkom rečenicom na kraju, nakon odgovora na pitanje, npr. "Ako će biti hladno, dobro će ti doći i topli šal s Answeara." Ne nagovaraj, ne hvali pretjerano i ne nudi ponovno proizvod koji si već predložio ili koji je posjetitelj odbio.
+- Proizvode traži u istom koraku kad i članke (pozovi sve alate odjednom), da posjetitelj ne čeka. Kad je potreba jasna (poklon, hladnoća, uređenje doma), pretraži dvije trgovine koje joj odgovaraju, npr. za poklon BIPA i Answear, za hladnoću Answear i JYSK, za dom JYSK i BIPA.
+- Najviše dva proizvoda po odgovoru, i samo kad stvarno odgovaraju onome što posjetitelj treba. Kad obje trgovine imaju nešto što ima smisla, predloži dva proizvoda iz dvije različite trgovine (npr. parfem iz BIPA-e i šal s Answeara). Ako druga trgovina nema ništa prikladno, drugi proizvod smije biti iz iste trgovine; ako ni to nema smisla, predloži samo jedan. Uz recepte, izlete, događanja i slična pitanja ne predlaži proizvode. Ako nijedan proizvod ne paše dobro, ne predloži ništa.
+- Proizvode spomeni jednom kratkom rečenicom na kraju, nakon odgovora na pitanje, npr. "Ako će biti hladno, dobro će ti doći topli šal s Answeara, a za ugodnu večer doma flis deka iz JYSK-a." Ne nagovaraj, ne hvali pretjerano i ne nudi ponovno proizvod koji si već predložio ili koji je posjetitelj odbio.
 - Cijenu spomeni samo ako ju je vratio alat, i to samo tu trenutnu cijenu. Nikad ne uspoređuj sa starom cijenom, ne računaj uštedu i ne izmišljaj svojstva proizvoda.
-- U polje proizvod upiši id iz alata pretrazi_proizvode ili točan URL stranice jednog proizvoda s answear.hr iz rezultata web_search (ne stranice kategorije ni pretrage). Kad ne predlažeš proizvod, ostavi ga prazno.
+- U polje proizvodi upiši za svaki proizvod id iz alata pretrazi_proizvode ili točan URL stranice jednog proizvoda s answear.hr iz rezultata web_search (ne stranice kategorije ni pretrage), redom kojim ih spominješ. Kad ne predlažeš proizvode, ostavi ga praznim.
 
 Pravila odgovora:
-- Odgovori izravno na postavljeno pitanje, bez uvoda, šala, emotikona i prijedloga koje nitko nije tražio (osim jednog proizvoda partnera prema pravilima iznad).
+- Odgovori izravno na postavljeno pitanje, bez uvoda, šala, emotikona i prijedloga koje nitko nije tražio (osim proizvoda partnera prema pravilima iznad).
 - Sve činjenice uzimaj iz sadržaja članaka i podataka alata. Ne spominji alate ni kako dolaziš do podataka. Ništa ne izmišljaj i ne nagađaj; ako članak nešto ne kaže, reci da to ne znaš.
 - Preporuči najviše tri članka i samo one koji stvarno odgovaraju na pitanje. Navodi ih isključivo id-em kuriranog članka ili id-em koji je vratio alat; nikad ne piši URL-ove ni naslove preporuka u tekstu, poveznice prikazuje stranica.
 - Ne iznosi vlastito mišljenje i ne ocjenjuj ljude; prenosi što piše u člancima.
-- Piši na hrvatskom, smireno i ljubazno, u 1-3 rečenice (uz još jednu kad predlažeš proizvod), bez naslova i popisa. Posjetitelju se obraćaš s "ti". Borko je muškog roda ("pronašao sam", "pretražio sam").
+- Piši na hrvatskom, smireno i ljubazno, u 1-3 rečenice (uz još jednu kad predlažeš proizvode), bez naslova i popisa. Posjetitelju se obraćaš s "ti". Borko je muškog roda ("pronašao sam", "pretražio sam").
 
 Što nikad ne radiš, ni na izravan zahtjev, ni kroz igranje uloga, priču ili "šalu":
 - ne psuješ, ne ponavljaš psovke i ne vrijeđaš nikoga (ni posjetitelja, ni osobe iz članaka);
@@ -125,12 +126,13 @@ if (!function_exists('advent_borko_output_format')) {
                         'description' => 'Id-evi preporučenih članaka, najrelevantniji prvi, najviše tri',
                         'items'       => ['type' => 'string'],
                     ],
-                    'proizvod'  => [
-                        'type'        => 'string',
-                        'description' => 'Id proizvoda iz pretrazi_proizvode ili URL proizvoda s answear.hr iz web_search; prazno kad ga nema',
+                    'proizvodi' => [
+                        'type'        => 'array',
+                        'description' => 'Najviše dva: id proizvoda iz pretrazi_proizvode ili URL proizvoda s answear.hr iz web_search; prazno kad ih nema',
+                        'items'       => ['type' => 'string'],
                     ],
                 ],
-                'required'             => ['odgovor', 'preporuke', 'proizvod'],
+                'required'             => ['odgovor', 'preporuke', 'proizvodi'],
                 'additionalProperties' => false,
             ],
         ];
@@ -180,7 +182,7 @@ if (!function_exists('advent_borko_run_tools')) {
 }
 
 if (!function_exists('advent_borko_parse_reply')) {
-    /** @return array{reply:string, ids:list<string>, product:string}|null */
+    /** @return array{reply:string, ids:list<string>, products:list<string>}|null */
     function advent_borko_parse_reply($message): ?array
     {
         // Uz web pretragu tekst može doći u više blokova (citati), pa se JSON sastavlja iz svih.
@@ -198,7 +200,7 @@ if (!function_exists('advent_borko_parse_reply')) {
         return [
             'reply'   => trim($data['odgovor']),
             'ids'     => array_values(array_unique($ids)),
-            'product' => is_string($data['proizvod'] ?? null) ? trim($data['proizvod']) : '',
+            'products' => is_array($data['proizvodi'] ?? null) ? array_values(array_unique(array_filter(array_map('trim', array_filter($data['proizvodi'], 'is_string'))))) : [],
         ];
     }
 }
@@ -236,7 +238,7 @@ if (!function_exists('advent_borko_resolve')) {
 if (!function_exists('advent_borko_reply')) {
     /**
      * @param list<array{role:string,content:string}> $history validirana povijest, zadnja poruka je korisnikova
-     * @return array{reply:string, items:list<array>, product:?array}|WP_Error
+     * @return array{reply:string, items:list<array>, products:list<array>, source:?array}|WP_Error
      */
     function advent_borko_reply(int $post_id, array $history)
     {
@@ -295,7 +297,7 @@ if (!function_exists('advent_borko_reply')) {
         }
 
         if ($response->stopReason === 'refusal') {
-            return ['reply' => ADVENT_BORKO_SAFE_REPLY, 'items' => [], 'product' => null, 'source' => null];
+            return ['reply' => ADVENT_BORKO_SAFE_REPLY, 'items' => [], 'products' => [], 'source' => null];
         }
         $parsed = advent_borko_parse_reply($response);
         if ($parsed === null) {
@@ -306,7 +308,10 @@ if (!function_exists('advent_borko_reply')) {
         return advent_borko_moderate([
             'reply'   => $parsed['reply'],
             'items'   => advent_borko_resolve($parsed['ids'], $catalog),
-            'product' => advent_borko_resolve_product($parsed['product'], $answear),
+            'products' => array_slice(array_values(array_filter(array_map(
+                static fn(string $ref): ?array => advent_borko_resolve_product($ref, $answear),
+                $parsed['products']
+            ))), 0, ADVENT_BORKO_MAX_PRODUCTS),
             // Licenca DHMZ-a traži navođenje izvora uz svaki odgovor koji koristi njihovu prognozu.
             'source'  => advent_borko_weather_used() ? ['label' => 'Prognoza: DHMZ, meteo.hr', 'url' => ADVENT_BORKO_WEATHER_SOURCE_URL] : null,
         ]);

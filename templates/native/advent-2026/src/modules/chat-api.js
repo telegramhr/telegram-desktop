@@ -25,7 +25,7 @@ export function trimHistory(history) {
  * @returns {Promise<{
  *   reply: string,
  *   items: { id: string, title: string, portal: string, url: string, image: string }[],
- *   product: { id: string, shop: string, title: string, price: string, image: string, url: string } | null,
+ *   products: { id: string, shop: string, title: string, price: string, image: string, url: string }[],
  *   source: { label: string, url: string } | null
  * }>}
  */
@@ -45,11 +45,11 @@ export async function askBorko(chat, history) {
     if (!response.ok || !body?.success || typeof body.data?.reply !== "string") {
       throw new BorkoError(body?.error?.message || "Borko trenutno ne može odgovoriti.", response.status);
     }
-    const { reply, items, product, source } = body.data;
+    const { reply, items, products, source } = body.data;
     return {
       reply,
       items: Array.isArray(items) ? items : [],
-      product: product && typeof product === "object" ? product : null,
+      products: Array.isArray(products) ? products : [],
       source: source && typeof source === "object" ? source : null,
     };
   } catch (error) {

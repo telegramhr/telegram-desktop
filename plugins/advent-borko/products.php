@@ -4,7 +4,7 @@
  *
  * Tri izvora: BIPA (katalog iz božićnog letka, products-bipa.php), JYSK (popis iz sitemapa, products-jysk.php)
  * i Answear (Anthropicova web pretraga ograničena na answear.hr, alat web_search). Model preporuči najviše
- * jedan proizvod; server ga razrješava na karticu samo ako ga je u ovom razgovoru stvarno dobio od alata,
+ * dva proizvoda (po mogućnosti iz dvije trgovine); server ih razrješava na kartice samo ako ih je u ovom razgovoru stvarno dobio od alata,
  * pa model ne može izmisliti proizvod ni poveznicu.
  */
 

@@ -109,11 +109,11 @@ export function initChat({ chat: chatConfig }) {
     const typing = bubble("Borko razmišlja…", "typing");
     setBusy(true);
     try {
-      const { reply, items, product, source } = await askBorko(chatConfig, history);
+      const { reply, items, products, source } = await askBorko(chatConfig, history);
       typing.remove();
       const b = bubble(reply);
       items.forEach((item) => articleLink(b, item));
-      productLink(b, product);
+      products.forEach((product) => productLink(b, product));
       sourceLine(b, source);
       history = [...history, { role: "assistant", content: reply }];
     } catch (error) {
