@@ -22,7 +22,7 @@ $jsPath   = $distPath . '/main.js';
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,600;1,600&display=swap">
 
     <!-- Prva scena (LCP) -->
-    <link rel="preload" as="image" href="<?php echo $native_path; ?>/assets/scenes/kolaci-prije.webp" fetchpriority="high">
+    <link rel="preload" as="image" href="<?php echo $native_path; ?>/assets/scenes/kolaci-prije.webp?v=<?php echo filemtime(__DIR__ . '/assets/scenes/kolaci-prije.webp'); ?>" fetchpriority="high">
 
     <!-- Styles -->
     <link rel="stylesheet" href="<?php echo $native_path; ?>/dist/style.css?v=<?php echo file_exists($cssPath) ? filemtime($cssPath) : '1'; ?>">
