@@ -5,7 +5,11 @@
  */
 $is_reverse = $index % 2 === 1;
 $is_first   = $index === 0;
-$scene_img  = static fn(string $name): string => esc_url($assets . '/scenes/' . $name . '.webp');
+// Versioned by mtime so a replaced image is not served from cache; must match the preload URL in index.php.
+$scene_img  = static function (string $name) use ($assets): string {
+    $path = dirname(__DIR__) . '/assets/scenes/' . $name . '.webp';
+    return esc_url($assets . '/scenes/' . $name . '.webp?v=' . (file_exists($path) ? filemtime($path) : '1'));
+};
 ?>
 <section class="tm-scenario tm-theme-<?php echo esc_attr($story['theme']); ?><?php echo $is_reverse ? ' is-reverse' : ''; ?>">
     <div class="tm-copy">

@@ -39,7 +39,7 @@ return [
             'link'         => $article('ma-ima-jos-vremena-kratka-povijest-recenice-koja-nas-svake-godine-dovede-u-trgovinu-na-badnjak', 'pokloni'),
             'group_label'  => 'Kupovina poklona u zadnji čas',
             'slider_label' => 'Otkrivanje kupovine u zadnji čas',
-            'before'       => ['img' => 'pokloni-prije', 'alt' => 'Veseli muškarac po danu drži papir okrenut prema sebi, a ploča na centru je prazna'],
+            'before'       => ['img' => 'pokloni-prije', 'alt' => 'Veseli muškarac po danu drži papir okrenut prema sebi, a na ploči centra piše Sretni blagdani'],
             'after'        => ['img' => 'pokloni-poslije', 'alt' => 'Isti muškarac drži papir s kiselim osmijehom, a na ploči centra piše 24.12. 13:08'],
         ],
         [
