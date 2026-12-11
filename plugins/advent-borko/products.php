@@ -84,11 +84,12 @@ if (!function_exists('advent_borko_product_tool')) {
     {
         return [
             'name'        => ADVENT_BORKO_PRODUCT_TOOL,
-            'description' => 'Pretražuje ponudu partnera: "bipa" (parfemi, kozmetika, njega, šminka, poklon setovi, '
-                . 'sitni pokloni; cijene iz božićnog letka) ili "jysk" (dom: deke, jastuci, posteljina, ručnici, '
+            'description' => 'Pretražuje ponudu partnera: "bipa" (božićni letak; kategorije: parfemi, poklon setovi '
+                . '(uglavnom parfemski), njega lica, njega tijela, šminka, kosa, muška njega, dječje) ili "jysk" (dom: deke, jastuci, posteljina, ručnici, '
                 . 'kućni ogrtači, papuče, svijeće, božićni ukrasi, lampice, umjetni bor, stolnjaci, kuhinja). Vraća '
-                . 'proizvode s id-em, nazivom i cijenom kad je poznata. Upit piši kratko, ključnim riječima na hrvatskom '
-                . '(npr. "parfem", "flis deka", "božićne lampice").',
+                . 'proizvode s id-em, nazivom i cijenom kad je poznata. Upit piši kratko, ključnim riječima na hrvatskom, '
+                . 'kao vrstu proizvoda (npr. "krema za tijelo", "njega lica", "flis deka", "božićne lampice"), ne kao "poklon". '
+                . 'Za širi izbor pozovi alat više puta odjednom s različitim upitima.',
             'inputSchema' => [
                 'type'                 => 'object',
                 'properties'           => [
@@ -167,7 +168,7 @@ if (!function_exists('advent_borko_products_for_reply')) {
                 error_log('[advent-borko] Model je preporučio nepoznat proizvod: ' . mb_substr($ref, 0, 200));
                 continue;
             }
-            $cards[$card['url']] = $card;
+            $cards[$card['id']] = $card; // po id-u: sve BIPA kartice dijele isti URL (stranica letka)
         }
         $seen = advent_borko_seen_products() + $answear;
         foreach ($seen as $ref => $title) {
@@ -176,9 +177,9 @@ if (!function_exists('advent_borko_products_for_reply')) {
             }
             if (!in_array($ref, $refs, true) && advent_borko_product_mentioned($title, $reply)) {
                 $card = advent_borko_resolve_product((string) $ref, $answear);
-                if ($card !== null && !isset($cards[$card['url']])) {
+                if ($card !== null && !isset($cards[$card['id']])) {
                     error_log('[advent-borko] Proizvod iz teksta dodan bez polja proizvodi: ' . $ref);
-                    $cards[$card['url']] = $card;
+                    $cards[$card['id']] = $card;
                 }
             }
         }

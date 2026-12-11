@@ -1806,7 +1806,7 @@
    "brand": "Persil",
    "name": "Deterdžent za pranje rublja",
    "type": "Deterdžent za pranje rublja, prašak, gel, 4,95 kg, 4,5 l",
-   "category": "dom i blagdani",
+   "category": "kućanstvo",
    "price": 19.95,
    "note": "sjajna ponuda"
   },
@@ -1816,7 +1816,7 @@
    "brand": "Lenor",
    "name": "Omekšivač za rublje",
    "type": "Omekšivač za rublje, odabrane vrste, 1,239 l",
-   "category": "dom i blagdani",
+   "category": "kućanstvo",
    "price": 3.65
   },
   {
@@ -1825,7 +1825,7 @@
    "brand": "Violeta",
    "name": "Na odabrane Violeta proizvode za čišćenje kućanstva",
    "type": null,
-   "category": "dom i blagdani",
+   "category": "kućanstvo",
    "price": null,
    "offer": "do -30%"
   },
@@ -1835,7 +1835,7 @@
    "brand": "Ariel",
    "name": "Deterdžent za rublje",
    "type": "Deterdžent za rublje, prašak, gel,kapsule, odabrane vrste, 1,65; 2,20kg; 1,35; 1,575, 1,80 l; 26, 30 kom",
-   "category": "dom i blagdani",
+   "category": "kućanstvo",
    "price": 9.75
   },
   {
@@ -1844,7 +1844,7 @@
    "brand": "The Pink Stuff",
    "name": "Na odabrane The Pink Stuff proizvode za čišćenje",
    "type": null,
-   "category": "dom i blagdani",
+   "category": "kućanstvo",
    "price": null,
    "offer": "do -25%"
   },
@@ -1854,7 +1854,7 @@
    "brand": "Perwoll",
    "name": "Specijalni deterdžent za rublje",
    "type": "Specijalni deterdžent za rublje, gel, odabrane vrste, 3L",
-   "category": "dom i blagdani",
+   "category": "kućanstvo",
    "price": 9.95,
    "note": "sjajna ponuda"
   },
@@ -1864,7 +1864,7 @@
    "brand": "Čarli",
    "name": "Na odabrane Čarli deterdžente za ručno pranje posuđa",
    "type": null,
-   "category": "dom i blagdani",
+   "category": "kućanstvo",
    "price": null,
    "offer": "do -25%"
   },
@@ -1874,7 +1874,7 @@
    "brand": "Arf",
    "name": "Tekuće abrazivno sredstvo za čišćenje",
    "type": "Tekuće abrazivno sredstvo za čišćenje, odabrane vrste, 400 ml",
-   "category": "dom i blagdani",
+   "category": "kućanstvo",
    "price": 1.55
   },
   {
@@ -1883,7 +1883,7 @@
    "brand": "Bref",
    "name": "Osvježivač WC školjke",
    "type": "Osvježivač WC školjke, odabrane vrste, 2x50g",
-   "category": "dom i blagdani",
+   "category": "kućanstvo",
    "price": 2.75
   },
   {
@@ -1892,7 +1892,7 @@
    "brand": "Finish",
    "name": "do -35% na odabrana Finish sredstva za strojno pranje posuđa",
    "type": null,
-   "category": "dom i blagdani",
+   "category": "kućanstvo",
    "price": null,
    "offer": "do -35%"
   },
@@ -1902,7 +1902,7 @@
    "brand": "Dash",
    "name": "do -40% na odabrane Dash proizvode",
    "type": null,
-   "category": "dom i blagdani",
+   "category": "kućanstvo",
    "price": null,
    "offer": "do -40%"
   },
@@ -1912,7 +1912,7 @@
    "brand": "Ornel",
    "name": "do -30% na odabrane Ornel omekšivače",
    "type": null,
-   "category": "dom i blagdani",
+   "category": "kućanstvo",
    "price": null,
    "offer": "do -30%"
   },
@@ -1922,7 +1922,7 @@
    "brand": "Silan",
    "name": "Omekšivač za rublje",
    "type": "odabrane vrste, 1,1; 1,408 l",
-   "category": "dom i blagdani",
+   "category": "kućanstvo",
    "price": 2.95,
    "note": "sjajna ponuda"
   },
@@ -1932,7 +1932,7 @@
    "brand": "Chanteclair",
    "name": "do -20% na odabrane Chanteclair proizvode za čišćenje",
    "type": null,
-   "category": "dom i blagdani",
+   "category": "kućanstvo",
    "price": null,
    "offer": "do -20%"
   },
@@ -1942,7 +1942,7 @@
    "brand": "Likvi",
    "name": "do -15% na odabrane Likvi proizvode za pranje posuđa",
    "type": null,
-   "category": "dom i blagdani",
+   "category": "kućanstvo",
    "price": null,
    "offer": "do -15%"
   },
@@ -1952,7 +1952,7 @@
    "brand": "Ecover",
    "name": "do -15% na odabrane Ecover proizvode",
    "type": null,
-   "category": "dom i blagdani",
+   "category": "kućanstvo",
    "price": null,
    "offer": "do -15%"
   },
@@ -1962,7 +1962,7 @@
    "brand": "Somat",
    "name": "Tablete, gel za pranje posuđa",
    "type": "odabrane vrste, 80,88 kom, 2,06 l",
-   "category": "dom i blagdani",
+   "category": "kućanstvo",
    "price": 18.95,
    "note": "sjajna ponuda; velika pakiranja; 1 pranje = 0,24; 0,22; 0,17 €"
   },
@@ -1972,7 +1972,7 @@
    "brand": "Frosch",
    "name": "Tekući deterdžent aloe vera",
    "type": "5 l, 75 pranja",
-   "category": "dom i blagdani",
+   "category": "kućanstvo",
    "price": 19.95,
    "note": "sjajna ponuda; velika pakiranja; 1 pranje = 0,27 €"
   },
@@ -1982,7 +1982,7 @@
    "brand": "Jar",
    "name": "Deterdžent za pranje posuđa lemon&lime",
    "type": "2x660 ml",
-   "category": "dom i blagdani",
+   "category": "kućanstvo",
    "price": 4.45,
    "note": "sjajna ponuda; velika pakiranja"
   },
@@ -1992,7 +1992,7 @@
    "brand": "Blista",
    "name": "Vlažne maramice",
    "type": "2+1, 150 kom",
-   "category": "dom i blagdani",
+   "category": "kućanstvo",
    "price": 2.45,
    "note": "sjajna ponuda; velika pakiranja"
   },
@@ -2002,7 +2002,7 @@
    "brand": "Sanitar",
    "name": "Osvježivač wc školjke flower",
    "type": "3x40 g",
-   "category": "dom i blagdani",
+   "category": "kućanstvo",
    "price": 6.1,
    "note": "1+1 gratis; cijena za 2 kom; velika pakiranja"
   },
@@ -2012,7 +2012,7 @@
    "brand": "KH7",
    "name": "Duo Pack",
    "type": "Odstranjivač mrlja i kamenca, 2x750 ml",
-   "category": "dom i blagdani",
+   "category": "kućanstvo",
    "price": 6.25,
    "note": "sjajna ponuda; super ponuda; velika pakiranja"
   },
@@ -2022,7 +2022,7 @@
    "brand": "Zewa",
    "name": "Exclusive Almond Milk",
    "type": "Toaletni papir, 8/1, 4-slojni",
-   "category": "dom i blagdani",
+   "category": "kućanstvo",
    "price": 3.9
   },
   {
@@ -2031,7 +2031,7 @@
    "brand": "Zewa",
    "name": "Extra Long",
    "type": "Kuhinjske role, 2-slojne",
-   "category": "dom i blagdani",
+   "category": "kućanstvo",
    "price": 3.45,
    "note": "1+1 gratis; cijena za 2 kom"
   },
@@ -2061,7 +2061,7 @@
    "brand": "Vileda",
    "name": "do -30% na odabrane Vileda proizvode za čišćenje",
    "type": null,
-   "category": "dom i blagdani",
+   "category": "kućanstvo",
    "price": null,
    "offer": "do -30%"
   },
@@ -2071,7 +2071,7 @@
    "brand": "Glade",
    "name": "do -25% na odabrane Glade osvježivače prostora",
    "type": null,
-   "category": "dom i blagdani",
+   "category": "kućanstvo",
    "price": null,
    "offer": "do -25%"
   },
@@ -2081,7 +2081,7 @@
    "brand": "Airwick",
    "name": "do -20% na odabrane Airwick osvježivače prostora",
    "type": null,
-   "category": "dom i blagdani",
+   "category": "kućanstvo",
    "price": null,
    "offer": "do -20%"
   },
@@ -2091,7 +2091,7 @@
    "brand": "Vigo",
    "name": "Krpa mikrofibra za prozore",
    "type": "1/1",
-   "category": "dom i blagdani",
+   "category": "kućanstvo",
    "price": 0.95
   },
   {
@@ -2110,7 +2110,7 @@
    "brand": "Violeta",
    "name": "Osvježivač prostora i tkanina",
    "type": "Mystic/Gold, 480 ml",
-   "category": "dom i blagdani",
+   "category": "kućanstvo",
    "price": 3.45,
    "note": "novo"
   },
@@ -2196,7 +2196,7 @@
    "brand": "Ambi Pur",
    "name": "Refill, flower/gold orchid",
    "type": "2x20 ml",
-   "category": "dom i blagdani",
+   "category": "kućanstvo",
    "price": 10.15,
    "card_offer": "-35% uz BIPACard"
   },
@@ -2216,7 +2216,7 @@
    "brand": "Bioshout",
    "name": "Sprej za odstranjivanje mrlja",
    "type": "500 ml",
-   "category": "dom i blagdani",
+   "category": "kućanstvo",
    "price": 6.45,
    "card_offer": "-20% uz BIPACard"
   },
@@ -2226,7 +2226,7 @@
    "brand": "Frosch",
    "name": "Za čišćenje i odmašćivanje, aktiv soda",
    "type": "500 ml",
-   "category": "dom i blagdani",
+   "category": "kućanstvo",
    "price": 3.25,
    "card_offer": "-15% uz BIPACard"
   },
@@ -2236,7 +2236,7 @@
    "brand": "Super Jon",
    "name": "Alkohol+ocat",
    "type": "650 ml",
-   "category": "dom i blagdani",
+   "category": "kućanstvo",
    "price": 2.05,
    "card_offer": "-20% uz BIPACard"
   },
