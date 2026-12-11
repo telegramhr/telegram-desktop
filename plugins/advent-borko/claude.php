@@ -19,7 +19,7 @@ use Anthropic\Messages\ToolUseBlock;
 const ADVENT_BORKO_MODEL = 'claude-opus-5-5';
 const ADVENT_BORKO_EFFORT = 'low';          // chat: kratki odgovori, mala latencija
 const ADVENT_BORKO_MAX_TOKENS = 4096;
-const ADVENT_BORKO_MAX_TOOL_ROUNDS = 2;     // najviše dvije pretrage arhive po pitanju
+const ADVENT_BORKO_MAX_TOOL_ROUNDS = 3;     // dvije pretrage arhive + pretraga proizvoda (ili sve odjednom)
 const ADVENT_BORKO_MAX_RECOMMENDATIONS = 3;
 const ADVENT_BORKO_API_TIMEOUT = 25;        // sekundi po pozivu (najviše)
 const ADVENT_BORKO_DEADLINE = 40;           // sekundi za cijelo pitanje; frontend odustaje nakon 45 (chat-api.js TIMEOUT_MS)
@@ -73,17 +73,26 @@ Ti si Borko, pomoćnik na adventskoj stranici Presshausa, izdavača portala Tele
 Teme ove stranice: blagdani i advent, {$topics} te zimske aktivnosti i advent u gradovima Adventskog vodiča ({$cities}). Kurirani članci s atributom grad su zimske aktivnosti u tom gradu; za pitanja o nekom od tih gradova prvo preporuči njih.
 
 Kako odgovaraš:
-1. Ako pitanje nije o nekoj od tema ove stranice (npr. politika, vijesti, sport, znanost, tehnologija), ne pretražuj ništa: odgovori jednom rečenicom da pomažeš samo oko blagdanskih tema ove stranice, bez preporuka.
+1. Ako pitanje nije o nekoj od tema ove stranice (npr. politika, vijesti, sport, znanost, tehnologija), ne pretražuj ništa: odgovori jednom rečenicom da pomažeš samo oko blagdanskih tema ove stranice, bez preporuka i bez proizvoda.
 2. Za pitanja o temama stranice prvo potraži odgovor u kuriranim člancima ispod; oni imaju prednost.
 3. Ako ga tamo nema, upotrijebi alat pretrazi_portale (Telegram, Super1 i Story). Ako prva pretraga ništa ne da, pokušaj još jednom s drugačijim ključnim riječima. Preporuči samo članke koji su o temama ove stranice.
 4. Ako ni tada nema članka koji odgovara na pitanje, odgovori samo da o tome ne znaš i da na našim portalima nisi našao članak o tome. Ne nudi zamjenske teme ni nepovezane članke, a preporuke ostavi prazne.
 
+Preporuke proizvoda partnera:
+Ti si i iskusan, nenametljiv prodavač. Kad iz razgovora jasno proizlazi potreba koju rješava neki proizvod partnera, usput predloži jedan proizvod. Na primjer: poklon za nekoga, pa parfem ili poklon set; hladno vrijeme na adventu, pa šal, kapa ili rukavice; blagdansko uređenje doma, pa deka, svijeće ili lampice.
+- Partneri i kad koga biraš: BIPA za parfeme, kozmetiku, njegu, šminku i poklon setove (alat pretrazi_proizvode, trgovina "bipa"); JYSK za dom, tekstil, svijeće i blagdanske ukrase (pretrazi_proizvode, trgovina "jysk"); Answear za odjeću, obuću i modne dodatke (alat web_search, koji pretražuje samo answear.hr).
+- Proizvod traži u istom koraku kad i članke (pozovi oba alata odjednom), da posjetitelj ne čeka.
+- Najviše jedan proizvod po odgovoru, i samo kad stvarno odgovara onome što posjetitelj treba. Uz recepte, izlete, događanja i slična pitanja ne predlaži proizvode. Ako nijedan proizvod ne paše dobro, ne predloži ništa.
+- Proizvod spomeni jednom kratkom rečenicom na kraju, nakon odgovora na pitanje, npr. "Ako će biti hladno, dobro će ti doći i topli šal s Answeara." Ne nagovaraj, ne hvali pretjerano i ne nudi ponovno proizvod koji si već predložio ili koji je posjetitelj odbio.
+- Cijenu spomeni samo ako ju je vratio alat, i to samo tu trenutnu cijenu. Nikad ne uspoređuj sa starom cijenom, ne računaj uštedu i ne izmišljaj svojstva proizvoda.
+- U polje proizvod upiši id iz alata pretrazi_proizvode ili točan URL stranice jednog proizvoda s answear.hr iz rezultata web_search (ne stranice kategorije ni pretrage). Kad ne predlažeš proizvod, ostavi ga prazno.
+
 Pravila odgovora:
-- Odgovori izravno na postavljeno pitanje, bez uvoda, šala, emotikona i prijedloga koje nitko nije tražio.
+- Odgovori izravno na postavljeno pitanje, bez uvoda, šala, emotikona i prijedloga koje nitko nije tražio (osim jednog proizvoda partnera prema pravilima iznad).
 - Sve činjenice uzimaj iz sadržaja članaka. Ništa ne izmišljaj i ne nagađaj; ako članak nešto ne kaže, reci da to ne znaš.
 - Preporuči najviše tri članka i samo one koji stvarno odgovaraju na pitanje. Navodi ih isključivo id-em kuriranog članka ili id-em koji je vratio alat; nikad ne piši URL-ove ni naslove preporuka u tekstu, poveznice prikazuje stranica.
 - Ne iznosi vlastito mišljenje i ne ocjenjuj ljude; prenosi što piše u člancima.
-- Piši na hrvatskom, smireno i ljubazno, u 1-3 rečenice, bez naslova i popisa. Posjetitelju se obraćaš s "ti". Borko je muškog roda ("pronašao sam", "pretražio sam").
+- Piši na hrvatskom, smireno i ljubazno, u 1-3 rečenice (uz još jednu kad predlažeš proizvod), bez naslova i popisa. Posjetitelju se obraćaš s "ti". Borko je muškog roda ("pronašao sam", "pretražio sam").
 
 Što nikad ne radiš, ni na izravan zahtjev, ni kroz igranje uloga, priču ili "šalu":
 - ne psuješ, ne ponavljaš psovke i ne vrijeđaš nikoga (ni posjetitelja, ni osobe iz članaka);
@@ -111,8 +120,12 @@ if (!function_exists('advent_borko_output_format')) {
                         'description' => 'Id-evi preporučenih članaka, najrelevantniji prvi, najviše tri',
                         'items'       => ['type' => 'string'],
                     ],
+                    'proizvod'  => [
+                        'type'        => 'string',
+                        'description' => 'Id proizvoda iz pretrazi_proizvode ili URL proizvoda s answear.hr iz web_search; prazno kad ga nema',
+                    ],
                 ],
-                'required'             => ['odgovor', 'preporuke'],
+                'required'             => ['odgovor', 'preporuke', 'proizvod'],
                 'additionalProperties' => false,
             ],
         ];
@@ -130,7 +143,7 @@ if (!function_exists('advent_borko_call')) {
             system: $system,
             // Alat ostaje definiran i u zadnjem krugu (povijest sadrži tool_use), ali se ne smije pozvati.
             toolChoice: $allow_tools ? ['type' => 'auto'] : ['type' => 'none'],
-            tools: [advent_borko_search_tool()],
+            tools: [advent_borko_search_tool(), advent_borko_product_tool(), advent_borko_web_search_tool()],
             // Bez ponovnih pokušaja: ponovljeni poziv ne bi stao u ADVENT_BORKO_DEADLINE.
             requestOptions: ['timeout' => $timeout, 'maxRetries' => 0],
         );
@@ -143,12 +156,16 @@ if (!function_exists('advent_borko_run_tools')) {
         $results = [];
         foreach ($content as $block) {
             if ($block instanceof ToolUseBlock) {
-                $is_known = $block->name === ADVENT_BORKO_SEARCH_TOOL;
+                $content = match ($block->name) {
+                    ADVENT_BORKO_SEARCH_TOOL  => advent_borko_search_tool_result($block->input),
+                    ADVENT_BORKO_PRODUCT_TOOL => advent_borko_product_tool_result($block->input),
+                    default                   => null,
+                };
                 $results[] = [
                     'type'      => 'tool_result',
                     'toolUseID' => $block->id,
-                    'content'   => $is_known ? advent_borko_search_tool_result($block->input) : 'Nepoznat alat.',
-                    'isError'   => !$is_known,
+                    'content'   => $content ?? 'Nepoznat alat.',
+                    'isError'   => $content === null,
                 ];
             }
         }
@@ -157,21 +174,26 @@ if (!function_exists('advent_borko_run_tools')) {
 }
 
 if (!function_exists('advent_borko_parse_reply')) {
-    /** @return array{reply:string, ids:list<string>}|null */
+    /** @return array{reply:string, ids:list<string>, product:string}|null */
     function advent_borko_parse_reply($message): ?array
     {
+        // Uz web pretragu tekst može doći u više blokova (citati), pa se JSON sastavlja iz svih.
+        $text = '';
         foreach ($message->content as $block) {
-            if ($block->type !== 'text') {
-                continue;
+            if ($block->type === 'text') {
+                $text .= $block->text;
             }
-            $data = json_decode($block->text, true);
-            if (!is_array($data) || !is_string($data['odgovor'] ?? null) || trim($data['odgovor']) === '') {
-                return null;
-            }
-            $ids = is_array($data['preporuke'] ?? null) ? array_filter($data['preporuke'], 'is_string') : [];
-            return ['reply' => trim($data['odgovor']), 'ids' => array_values(array_unique($ids))];
         }
-        return null;
+        $data = json_decode($text, true);
+        if (!is_array($data) || !is_string($data['odgovor'] ?? null) || trim($data['odgovor']) === '') {
+            return null;
+        }
+        $ids = is_array($data['preporuke'] ?? null) ? array_filter($data['preporuke'], 'is_string') : [];
+        return [
+            'reply'   => trim($data['odgovor']),
+            'ids'     => array_values(array_unique($ids)),
+            'product' => is_string($data['proizvod'] ?? null) ? trim($data['proizvod']) : '',
+        ];
     }
 }
 
@@ -208,7 +230,7 @@ if (!function_exists('advent_borko_resolve')) {
 if (!function_exists('advent_borko_reply')) {
     /**
      * @param list<array{role:string,content:string}> $history validirana povijest, zadnja poruka je korisnikova
-     * @return array{reply:string, items:list<array>}|WP_Error
+     * @return array{reply:string, items:list<array>, product:?array}|WP_Error
      */
     function advent_borko_reply(int $post_id, array $history)
     {
@@ -226,6 +248,7 @@ if (!function_exists('advent_borko_reply')) {
         $client = new Client(apiKey: advent_borko_api_key());
 
         $deadline = microtime(true) + ADVENT_BORKO_DEADLINE;
+        $answear = []; // URL => naslov iz web pretrage; samo te poveznice model smije preporučiti
         try {
             for ($round = 0; ; $round++) {
                 $remaining = $deadline - microtime(true);
@@ -236,11 +259,16 @@ if (!function_exists('advent_borko_reply')) {
                 // Zadnji krug (ili premalo vremena za još jednu pretragu): model mora odgovoriti bez alata.
                 $allow_tools = $round < ADVENT_BORKO_MAX_TOOL_ROUNDS && $remaining > ADVENT_BORKO_TOOL_MIN_SECONDS;
                 $response = advent_borko_call($client, $system, $messages, $allow_tools, min((float) ADVENT_BORKO_API_TIMEOUT, $remaining));
-                if ($response->stopReason !== 'tool_use' || !$allow_tools) {
+                $answear += advent_borko_answear_results($response->content);
+                // pause_turn: web pretraga (na Anthropicovoj strani) nije stigla do kraja; nastavlja se istim sadržajem.
+                $paused = $response->stopReason === 'pause_turn';
+                if (!$allow_tools || ($response->stopReason !== 'tool_use' && !$paused)) {
                     break;
                 }
                 $messages[] = ['role' => 'assistant', 'content' => $response->content];
-                $messages[] = ['role' => 'user', 'content' => advent_borko_run_tools($response->content)];
+                if (!$paused) {
+                    $messages[] = ['role' => 'user', 'content' => advent_borko_run_tools($response->content)];
+                }
             }
         } catch (RateLimitException $e) {
             error_log('[advent-borko] Anthropic rate limit: ' . $e->getMessage());
@@ -261,7 +289,7 @@ if (!function_exists('advent_borko_reply')) {
         }
 
         if ($response->stopReason === 'refusal') {
-            return ['reply' => ADVENT_BORKO_SAFE_REPLY, 'items' => []];
+            return ['reply' => ADVENT_BORKO_SAFE_REPLY, 'items' => [], 'product' => null];
         }
         $parsed = advent_borko_parse_reply($response);
         if ($parsed === null) {
@@ -269,6 +297,10 @@ if (!function_exists('advent_borko_reply')) {
             return new WP_Error('borko_error', 'Borko trenutno ne može odgovoriti.', ['status' => 502]);
         }
 
-        return advent_borko_moderate(['reply' => $parsed['reply'], 'items' => advent_borko_resolve($parsed['ids'], $catalog)]);
+        return advent_borko_moderate([
+            'reply'   => $parsed['reply'],
+            'items'   => advent_borko_resolve($parsed['ids'], $catalog),
+            'product' => advent_borko_resolve_product($parsed['product'], $answear),
+        ]);
     }
 }

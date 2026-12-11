@@ -497,6 +497,31 @@
     border-color: var(--red);
     transform: translateY(-1px);
   }
+  /* Preporuka proizvoda partnera: ista kartica, uz sličicu i cijenu */
+  .bubble .chat-product {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    border-style: dashed;
+  }
+  .bubble .chat-product img {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    object-fit: cover;
+    background: #fff;
+  }
+  .bubble .chat-product div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .bubble .chat-product strong {
+    font-size: 13px;
+    color: #4a4235;
+  }
   .bubble.typing {
     color: #867b68;
     font-style: italic;

@@ -111,6 +111,7 @@ if (!function_exists('tg_advent_borko_fetch_meta')) {
 require_once __DIR__ . '/advent-borko/knowledge.php';
 require_once __DIR__ . '/advent-borko/story-search.php';
 require_once __DIR__ . '/advent-borko/archive-search.php';
+require_once __DIR__ . '/advent-borko/products.php';
 require_once __DIR__ . '/advent-borko/moderation.php';
 require_once __DIR__ . '/advent-borko/claude.php';
 require_once __DIR__ . '/advent-borko/rest.php';
