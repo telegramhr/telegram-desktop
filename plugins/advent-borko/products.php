@@ -16,9 +16,11 @@ require_once __DIR__ . '/products-bipa.php';
 require_once __DIR__ . '/products-jysk.php';
 
 const ADVENT_BORKO_PRODUCT_TOOL = 'pretrazi_proizvode';
-const ADVENT_BORKO_PRODUCT_LIMIT = 5;             // proizvoda po pretrazi koje model vidi
+const ADVENT_BORKO_PRODUCT_LIMIT = 8;             // proizvoda po pretrazi koje model vidi
 const ADVENT_BORKO_WEB_SEARCH_TOOL = 'web_search';
 const ADVENT_BORKO_ANSWEAR_HOST = 'answear.hr';
+// Vrste zimske odjeće za Answear: svako pitanje dobije jednu nasumično, da web pretraga ne vraća uvijek isti šal.
+const ADVENT_BORKO_ANSWEAR_WINTER = ['topli šal', 'zimska kapa', 'rukavice', 'pleteni džemper', 'zimska jakna', 'zimske čizme', 'termo čarape', 'pleteni set kapa i šal'];
 const ADVENT_BORKO_PRODUCT_UTM = [
     'utm_source'   => 'telegram.hr',
     'utm_medium'   => 'borko',
@@ -57,7 +59,9 @@ if (!function_exists('advent_borko_match_score')) {
 
 if (!function_exists('advent_borko_rank_products')) {
     /**
-     * @param list<array> $products proizvodi s ključem 'search' (tekst za pretragu)
+     * Jednako dobri pogoci dolaze svaki put drugim redom, da Borko ne nudi uvijek iste proizvode.
+     *
+     * @param list<array> $products proizvodi s ključem 'search' (tekst za pretragu) i po želji 'priority' (veći prvi)
      * @return list<array> do $limit proizvoda s barem jednim pogotkom, najbolji prvi
      */
     function advent_borko_rank_products(array $products, string $query, int $limit): array
@@ -67,14 +71,14 @@ if (!function_exists('advent_borko_rank_products')) {
             return [];
         }
         $scored = [];
-        foreach ($products as $i => $product) {
+        foreach ($products as $product) {
             $score = advent_borko_match_score($stems, $product['search']);
             if ($score > 0) {
-                $scored[] = ['score' => $score, 'i' => $i, 'product' => $product];
+                $scored[] = ['score' => $score, 'priority' => (int) ($product['priority'] ?? 0), 'product' => $product];
             }
         }
-        // Stabilno: isti broj pogodaka zadržava redoslijed izvora.
-        usort($scored, static fn(array $a, array $b): int => [$b['score'], $a['i']] <=> [$a['score'], $b['i']]);
+        shuffle($scored); // usort je stabilan, pa izjednačeni ostaju u nasumičnom redu
+        usort($scored, static fn(array $a, array $b): int => [$b['score'], $b['priority']] <=> [$a['score'], $a['priority']]);
         return array_column(array_slice($scored, 0, $limit), 'product');
     }
 }
@@ -150,6 +154,30 @@ if (!function_exists('advent_borko_product_mentioned')) {
     }
 }
 
+if (!function_exists('advent_borko_product_model')) {
+    /** Najdulja riječ naziva (obično ime modela ili marke): "Flis deka KRATTFIOL 200x220 siva" => "krattfiol". */
+    function advent_borko_product_model(string $title): string
+    {
+        $words = array_filter(explode(' ', trim(advent_borko_story_normalize($title))), static fn(string $w): bool => !preg_match('/\d/', $w));
+        return (string) array_reduce($words, static fn(string $carry, string $w): string => strlen($w) > strlen($carry) ? $w : $carry, '');
+    }
+}
+
+if (!function_exists('advent_borko_add_card')) {
+    /** Dodaje karticu ako već nije tu isti proizvod ni isti model u drugoj boji ili veličini. */
+    function advent_borko_add_card(array $cards, array $card): array
+    {
+        $model = advent_borko_product_model($card['title']);
+        foreach ($cards as $existing) {
+            if ($existing['id'] === $card['id'] || ($model !== '' && advent_borko_product_model($existing['title']) === $model)) {
+                return $cards;
+            }
+        }
+        $cards[$card['id']] = $card;
+        return $cards;
+    }
+}
+
 if (!function_exists('advent_borko_products_for_reply')) {
     /**
      * Kartice proizvoda za odgovor: prvo oni iz polja proizvodi, zatim proizvodi iz alata koje model spominje
@@ -168,7 +196,7 @@ if (!function_exists('advent_borko_products_for_reply')) {
                 error_log('[advent-borko] Model je preporučio nepoznat proizvod: ' . mb_substr($ref, 0, 200));
                 continue;
             }
-            $cards[$card['id']] = $card; // po id-u: sve BIPA kartice dijele isti URL (stranica letka)
+            $cards = advent_borko_add_card($cards, $card); // po id-u: sve BIPA kartice dijele isti URL (stranica letka)
         }
         $seen = advent_borko_seen_products() + $answear;
         foreach ($seen as $ref => $title) {
@@ -179,11 +207,21 @@ if (!function_exists('advent_borko_products_for_reply')) {
                 $card = advent_borko_resolve_product((string) $ref, $answear);
                 if ($card !== null && !isset($cards[$card['id']])) {
                     error_log('[advent-borko] Proizvod iz teksta dodan bez polja proizvodi: ' . $ref);
-                    $cards[$card['id']] = $card;
+                    $cards = advent_borko_add_card($cards, $card);
                 }
             }
         }
         return array_slice(array_values($cards), 0, $limit);
+    }
+}
+
+if (!function_exists('advent_borko_variety_hint')) {
+    /** Kratka uputa za ovaj zahtjev (izvan cacheiranog system prompta): koju vrstu odjeće tražiti na Answearu. */
+    function advent_borko_variety_hint(): string
+    {
+        $pick = ADVENT_BORKO_ANSWEAR_WINTER[array_rand(ADVENT_BORKO_ANSWEAR_WINTER)];
+        return 'Za ovaj odgovor: kad za hladno vrijeme predlažeš odjeću s Answeara, a posjetitelj nije tražio nešto određeno, '
+            . 'u web_search potraži "' . $pick . '" i izaberi jedan od rezultata, ne nužno prvi.';
     }
 }
 

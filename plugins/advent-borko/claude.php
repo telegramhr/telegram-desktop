@@ -91,6 +91,8 @@ Ti si i iskusan, nenametljiv prodavač. Kad iz razgovora jasno proizlazi potreba
 - Najviše dva proizvoda po odgovoru, i samo kad stvarno odgovaraju onome što posjetitelj treba. Kad obje trgovine imaju nešto što ima smisla, predloži dva proizvoda iz dvije različite trgovine (npr. parfem iz BIPA-e i šal s Answeara). Ako druga trgovina nema ništa prikladno, drugi proizvod smije biti iz iste trgovine; ako ni to nema smisla, predloži samo jedan. Uz recepte, izlete, događanja i slična pitanja ne predlaži proizvode. Ako nijedan proizvod ne paše dobro, ne predloži ništa.
 - Proizvode spomeni jednom kratkom rečenicom na kraju, nakon odgovora na pitanje, npr. "Ako će biti hladno, dobro će ti doći topli šal s Answeara, a za ugodnu večer doma flis deka iz JYSK-a." Ne nagovaraj, ne hvali pretjerano i ne nudi ponovno proizvod koji si već predložio ili koji je posjetitelj odbio.
 - Kad posjetitelj izravno pita što neka trgovina ima ("ima li u BIPI nešto za poklon"), to je zahtjev za proizvodima: pretraži tu trgovinu s nekoliko različitih upita odjednom, po vrstama proizvoda koje odgovaraju onome što znaš o osobi (npr. za nekoga tko ne voli parfeme: "krema za tijelo", "njega lica", "šminka"), i predloži do dva najprikladnija. Poštuj ono što je posjetitelj rekao da osoba ne voli. Reci da nema ništa prikladno samo ako ni nakon toga ništa ne paše.
+- Dva predložena proizvoda moraju biti različiti proizvodi, ne isti model u drugoj boji ili veličini.
+- Između prikladnih proizvoda iz rezultata biraj raznoliko, ne automatski prvi (ni prvi rezultat web_search); posjetitelji ne trebaju svi dobiti isti prijedlog.
 - Cijenu spomeni samo ako ju je vratio alat, i to samo tu trenutnu cijenu. Nikad ne uspoređuj sa starom cijenom, ne računaj uštedu i ne izmišljaj svojstva proizvoda.
 - U polje proizvodi upiši za svaki proizvod id iz alata pretrazi_proizvode ili točan URL stranice jednog proizvoda s answear.hr iz rezultata web_search (ne stranice kategorije ni pretrage), redom kojim ih spominješ; id prepiši točno kako ga je vratio alat. Svaki proizvod koji spomeneš u odgovoru mora biti u tom polju, i obrnuto. Kad ne predlažeš proizvode, ostavi ga praznim.
 
@@ -252,6 +254,10 @@ if (!function_exists('advent_borko_reply')) {
             'type' => 'text',
             'text' => advent_borko_system_prompt($catalog),
             'cacheControl' => ['type' => 'ephemeral'],
+        ], [
+            // Iza točke cachea: mijenja se po zahtjevu, pa ne kvari cache velikog prompta.
+            'type' => 'text',
+            'text' => advent_borko_variety_hint(),
         ]];
         $messages = $history;
         $client = new Client(apiKey: advent_borko_api_key());

@@ -62,11 +62,11 @@ if (!function_exists('advent_borko_bipa_search')) {
     function advent_borko_bipa_search(string $query): array
     {
         $catalog = advent_borko_bipa_catalog();
-        $products = array_map(static fn(array $p): array => $p + [
-            'search' => implode(' ', [$p['title'], $p['type'], $p['category'], $p['note']]),
-        ], array_values($catalog['products']));
         // Uz jednak broj pogodaka konkretan proizvod s cijenom ide ispred opće akcije ("do -30% na ...").
-        usort($products, static fn(array $a, array $b): int => ($a['price'] === null) <=> ($b['price'] === null));
+        $products = array_map(static fn(array $p): array => $p + [
+            'search'   => implode(' ', [$p['title'], $p['type'], $p['category'], $p['note']]),
+            'priority' => $p['price'] !== null ? 1 : 0,
+        ], array_values($catalog['products']));
 
         return array_map(static fn(array $p): array => array_filter([
             'id'         => $p['id'],
