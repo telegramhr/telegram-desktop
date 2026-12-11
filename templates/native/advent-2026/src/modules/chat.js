@@ -53,6 +53,50 @@ export function initChat({ chat: chatConfig }) {
     target.append(a);
   }
 
+  /** Preporuka proizvoda partnera (plaćena suradnja), označena kao takva; otvara se u novoj kartici. */
+  function productLink(target, product) {
+    if (!product || !isSafeUrl(product.url) || typeof product.title !== "string") return;
+    const a = document.createElement("a");
+    a.className = "chat-link chat-product";
+    a.href = product.url;
+    a.target = "_blank";
+    a.rel = "noopener sponsored";
+    if (isSafeUrl(product.image)) {
+      const img = document.createElement("img");
+      img.src = product.image;
+      img.alt = "";
+      img.width = 48;
+      img.height = 48;
+      img.loading = "lazy";
+      a.append(img);
+    }
+    const text = document.createElement("div");
+    const label = document.createElement("small");
+    label.textContent = `Preporuka partnera · ${String(product.shop || "")}`;
+    const title = document.createElement("span");
+    title.textContent = `${product.title} ↗`;
+    text.append(label, title);
+    if (typeof product.price === "string" && product.price) {
+      const price = document.createElement("strong");
+      price.textContent = product.price;
+      text.append(price);
+    }
+    a.append(text);
+    target.append(a);
+  }
+
+  /** Izvor podataka u odgovoru (DHMZ prognoza: licenca traži navođenje izvora). */
+  function sourceLine(target, source) {
+    if (!source || typeof source.label !== "string" || !isSafeUrl(source.url)) return;
+    const a = document.createElement("a");
+    a.className = "chat-source";
+    a.href = source.url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = source.label;
+    target.append(a);
+  }
+
   function setBusy(value) {
     busy = value;
     chat.setAttribute("aria-busy", String(value));
@@ -65,10 +109,12 @@ export function initChat({ chat: chatConfig }) {
     const typing = bubble("Borko razmišlja…", "typing");
     setBusy(true);
     try {
-      const { reply, items } = await askBorko(chatConfig, history);
+      const { reply, items, products, source } = await askBorko(chatConfig, history);
       typing.remove();
       const b = bubble(reply);
       items.forEach((item) => articleLink(b, item));
+      products.forEach((product) => productLink(b, product));
+      sourceLine(b, source);
       history = [...history, { role: "assistant", content: reply }];
     } catch (error) {
       typing.remove();

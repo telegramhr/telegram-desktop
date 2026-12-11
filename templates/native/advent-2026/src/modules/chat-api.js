@@ -22,7 +22,12 @@ export function trimHistory(history) {
 /**
  * @param {{ endpoint: string, postId: number }} chat
  * @param {{ role: "user"|"assistant", content: string }[]} history zadnja poruka je korisnikova
- * @returns {Promise<{ reply: string, items: { id: string, title: string, portal: string, url: string, image: string }[] }>}
+ * @returns {Promise<{
+ *   reply: string,
+ *   items: { id: string, title: string, portal: string, url: string, image: string }[],
+ *   products: { id: string, shop: string, title: string, price: string, image: string, url: string }[],
+ *   source: { label: string, url: string } | null
+ * }>}
  */
 export async function askBorko(chat, history) {
   const controller = new AbortController();
@@ -40,7 +45,13 @@ export async function askBorko(chat, history) {
     if (!response.ok || !body?.success || typeof body.data?.reply !== "string") {
       throw new BorkoError(body?.error?.message || "Borko trenutno ne može odgovoriti.", response.status);
     }
-    return { reply: body.data.reply, items: Array.isArray(body.data.items) ? body.data.items : [] };
+    const { reply, items, products, source } = body.data;
+    return {
+      reply,
+      items: Array.isArray(items) ? items : [],
+      products: Array.isArray(products) ? products : [],
+      source: source && typeof source === "object" ? source : null,
+    };
   } catch (error) {
     if (error instanceof BorkoError) throw error;
     const timedOut = error instanceof DOMException && error.name === "AbortError";
