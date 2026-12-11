@@ -112,6 +112,80 @@ if (!function_exists('advent_borko_web_search_tool')) {
     }
 }
 
+if (!function_exists('advent_borko_seen_products')) {
+    /**
+     * Proizvodi koje su alati u ovom zahtjevu vratili modelu: id ili URL => naziv. Služi kao mreža kad model
+     * proizvod spomene u tekstu, a zaboravi ga upisati u polje proizvodi (advent_borko_products_for_reply).
+     *
+     * @param array<string,string> $add
+     * @return array<string,string>
+     */
+    function advent_borko_seen_products(array $add = []): array
+    {
+        static $seen = [];
+        $seen = array_merge($seen, $add);
+        return $seen;
+    }
+}
+
+if (!function_exists('advent_borko_product_mentioned')) {
+    /**
+     * Spominje li tekst proizvod: barem 60 % riječi naziva (od 4+ slova, bez brojeva/dimenzija) i obavezno
+     * najdulja, koja je obično ime modela ili marke (KRATTFIOL, Lancome), da "flis deka" ne pogodi svaku deku.
+     */
+    function advent_borko_product_mentioned(string $title, string $text): bool
+    {
+        $words = array_filter(
+            explode(' ', trim(advent_borko_story_normalize($title))),
+            static fn(string $word): bool => strlen($word) >= 4 && !preg_match('/\d/', $word)
+        );
+        if (!$words) {
+            return false;
+        }
+        $haystack = advent_borko_story_normalize($text) . ' ';
+        $has = static fn(string $word): bool => str_contains($haystack, ' ' . $word);
+        $longest = array_reduce($words, static fn(string $carry, string $word): string => strlen($word) > strlen($carry) ? $word : $carry, '');
+        return $has($longest) && count(array_filter($words, $has)) >= (int) ceil(count($words) * 0.6);
+    }
+}
+
+if (!function_exists('advent_borko_products_for_reply')) {
+    /**
+     * Kartice proizvoda za odgovor: prvo oni iz polja proizvodi, zatim proizvodi iz alata koje model spominje
+     * u tekstu, a nije ih upisao (inače bi posjetitelj vidio proizvod bez poveznice).
+     *
+     * @param list<string> $refs
+     * @param array<string,string> $answear
+     * @return list<array>
+     */
+    function advent_borko_products_for_reply(array $refs, string $reply, array $answear, int $limit): array
+    {
+        $cards = [];
+        foreach ($refs as $ref) {
+            $card = advent_borko_resolve_product($ref, $answear);
+            if ($card === null) {
+                error_log('[advent-borko] Model je preporučio nepoznat proizvod: ' . mb_substr($ref, 0, 200));
+                continue;
+            }
+            $cards[$card['url']] = $card;
+        }
+        $seen = advent_borko_seen_products() + $answear;
+        foreach ($seen as $ref => $title) {
+            if (count($cards) >= $limit) {
+                break;
+            }
+            if (!in_array($ref, $refs, true) && advent_borko_product_mentioned($title, $reply)) {
+                $card = advent_borko_resolve_product((string) $ref, $answear);
+                if ($card !== null && !isset($cards[$card['url']])) {
+                    error_log('[advent-borko] Proizvod iz teksta dodan bez polja proizvodi: ' . $ref);
+                    $cards[$card['url']] = $card;
+                }
+            }
+        }
+        return array_slice(array_values($cards), 0, $limit);
+    }
+}
+
 if (!function_exists('advent_borko_product_tool_result')) {
     /** Rezultat alata pretrazi_proizvode kao JSON za model. */
     function advent_borko_product_tool_result(array $input): string
@@ -123,6 +197,7 @@ if (!function_exists('advent_borko_product_tool_result')) {
             'jysk'  => advent_borko_jysk_search($query),
             default => [],
         };
+        advent_borko_seen_products(array_column($products, 'naziv', 'id'));
         return (string) wp_json_encode(['proizvodi' => $products], JSON_UNESCAPED_UNICODE);
     }
 }

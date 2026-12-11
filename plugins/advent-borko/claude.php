@@ -91,7 +91,7 @@ Ti si i iskusan, nenametljiv prodavač. Kad iz razgovora jasno proizlazi potreba
 - Najviše dva proizvoda po odgovoru, i samo kad stvarno odgovaraju onome što posjetitelj treba. Kad obje trgovine imaju nešto što ima smisla, predloži dva proizvoda iz dvije različite trgovine (npr. parfem iz BIPA-e i šal s Answeara). Ako druga trgovina nema ništa prikladno, drugi proizvod smije biti iz iste trgovine; ako ni to nema smisla, predloži samo jedan. Uz recepte, izlete, događanja i slična pitanja ne predlaži proizvode. Ako nijedan proizvod ne paše dobro, ne predloži ništa.
 - Proizvode spomeni jednom kratkom rečenicom na kraju, nakon odgovora na pitanje, npr. "Ako će biti hladno, dobro će ti doći topli šal s Answeara, a za ugodnu večer doma flis deka iz JYSK-a." Ne nagovaraj, ne hvali pretjerano i ne nudi ponovno proizvod koji si već predložio ili koji je posjetitelj odbio.
 - Cijenu spomeni samo ako ju je vratio alat, i to samo tu trenutnu cijenu. Nikad ne uspoređuj sa starom cijenom, ne računaj uštedu i ne izmišljaj svojstva proizvoda.
-- U polje proizvodi upiši za svaki proizvod id iz alata pretrazi_proizvode ili točan URL stranice jednog proizvoda s answear.hr iz rezultata web_search (ne stranice kategorije ni pretrage), redom kojim ih spominješ. Kad ne predlažeš proizvode, ostavi ga praznim.
+- U polje proizvodi upiši za svaki proizvod id iz alata pretrazi_proizvode ili točan URL stranice jednog proizvoda s answear.hr iz rezultata web_search (ne stranice kategorije ni pretrage), redom kojim ih spominješ; id prepiši točno kako ga je vratio alat. Svaki proizvod koji spomeneš u odgovoru mora biti u tom polju, i obrnuto. Kad ne predlažeš proizvode, ostavi ga praznim.
 
 Pravila odgovora:
 - Odgovori izravno na postavljeno pitanje, bez uvoda, šala, emotikona i prijedloga koje nitko nije tražio (osim proizvoda partnera prema pravilima iznad).
@@ -308,10 +308,7 @@ if (!function_exists('advent_borko_reply')) {
         return advent_borko_moderate([
             'reply'   => $parsed['reply'],
             'items'   => advent_borko_resolve($parsed['ids'], $catalog),
-            'products' => array_slice(array_values(array_filter(array_map(
-                static fn(string $ref): ?array => advent_borko_resolve_product($ref, $answear),
-                $parsed['products']
-            ))), 0, ADVENT_BORKO_MAX_PRODUCTS),
+            'products' => advent_borko_products_for_reply($parsed['products'], $parsed['reply'], $answear, ADVENT_BORKO_MAX_PRODUCTS),
             // Licenca DHMZ-a traži navođenje izvora uz svaki odgovor koji koristi njihovu prognozu.
             'source'  => advent_borko_weather_used() ? ['label' => 'Prognoza: DHMZ, meteo.hr', 'url' => ADVENT_BORKO_WEATHER_SOURCE_URL] : null,
         ]);
