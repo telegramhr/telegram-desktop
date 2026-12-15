@@ -18,13 +18,13 @@ return [
     'videos' => [
         'video-1' => [
             'src'        => 'https://telegramhr.fra1.cdn.digitaloceanspaces.com/wp-content/uploads/2026/12/memmingen.mp4',
-            'src_mobile' => '',
+            'src_mobile' => 'https://telegramhr.fra1.cdn.digitaloceanspaces.com/wp-content/uploads/2026/12/memmingen-mob.mp4',
             'poster'     => 'video-poster',
             'label'      => 'Video: Memmingen',
         ],
         'video-2' => [
             'src'        => 'https://telegramhr.fra1.cdn.digitaloceanspaces.com/wp-content/uploads/2026/12/memmingen-tourismus.mp4',
-            'src_mobile' => '',
+            'src_mobile' => 'https://telegramhr.fra1.cdn.digitaloceanspaces.com/wp-content/uploads/2026/12/memmingen-tourismus-mob.mp4',
             'poster'     => 'video-poster',
             'label'      => 'Video: Memmingen Tourismus',
             /* Naslov i podnaslov iz dizajna su placeholderi — zamijeniti pravim tekstom. */
