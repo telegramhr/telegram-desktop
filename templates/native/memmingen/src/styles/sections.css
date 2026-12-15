@@ -161,6 +161,12 @@
   background: #000;
 }
 
+/* Poster drži omjer iz dizajna; kad video krene, okvir prelazi na 16:9 da nema crnih traka. */
+.mm-video.is-playing,
+.mm-video-section--second .mm-video.is-playing {
+  aspect-ratio: 16 / 9;
+}
+
 @media (min-width: 900px) {
   .mm-video-section--second {
     padding-block: 33px 64px;

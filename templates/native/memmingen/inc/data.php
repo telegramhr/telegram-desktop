@@ -11,22 +11,23 @@ return [
     'tracking_category' => 'memmingen',
 
     /*
-     * Videi se poslužuju iz DO Spaces bucketa, ne iz teme.
-     * Dok datoteke nisu uploadane ostavi 'ready' => false: poster se prikazuje, play gumb je neaktivan.
-     * Očekivani nazivi: {id}-1080.mp4 (desktop) i {id}-720.mp4 (mobitel), H.264 + faststart.
+     * Videi se poslužuju iz DO Spaces bucketa (CDN), ne iz teme. H.264 + faststart.
+     * 'src' je desktop verzija (1080p), 'src_mobile' manja verzija za ekrane do 900 px (720p, opcionalno).
+     * Prazan 'src' = poster s neaktivnim play gumbom.
      */
-    'video_base' => 'https://telegramhr.fra1.digitaloceanspaces.com/native/memmingen/',
     'videos' => [
         'video-1' => [
-            'ready'  => false,
-            'poster' => 'video-poster',
-            'label'  => 'Video: Memmingen',
+            'src'        => 'https://telegramhr.fra1.cdn.digitaloceanspaces.com/wp-content/uploads/2026/12/Memmingen-hr.mp4',
+            'src_mobile' => '',
+            'poster'     => 'video-poster',
+            'label'      => 'Video: Memmingen',
         ],
         'video-2' => [
-            'ready'  => false,
-            'poster' => 'video-poster',
-            'label'  => 'Video: Memmingen',
-            /* Naslov i podnaslov iz dizajna su placeholderi — zamijeniti kad stigne video. */
+            'src'        => 'https://telegramhr.fra1.cdn.digitaloceanspaces.com/wp-content/uploads/2026/12/memmingen-tourismus.mp4',
+            'src_mobile' => '',
+            'poster'     => 'video-poster',
+            'label'      => 'Video: Memmingen Tourismus',
+            /* Naslov i podnaslov iz dizajna su placeholderi — zamijeniti pravim tekstom. */
             'title'    => 'Još jedan video ide ovdje',
             'subtitle' => 'Lorem ipsum dolor sit amet',
         ],
