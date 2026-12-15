@@ -1,0 +1,124 @@
+/* 01 Hero: kolaž od 4 trake (2×2 na mobitelu) s ulaznom animacijom iz Figme. */
+.mm-hero {
+  position: relative;
+  height: 760px;
+  overflow: hidden;
+  background: var(--mm-forest);
+}
+
+.mm-hero__strips {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 2px;
+  background: var(--mm-sand);
+}
+
+.mm-hero__strip {
+  overflow: hidden;
+  animation: mm-rise 0.9s ease-out both;
+}
+
+.mm-hero__strip:nth-child(2) { animation-delay: 0.108s; }
+.mm-hero__strip:nth-child(3) { animation-delay: 0.252s; }
+.mm-hero__strip:nth-child(4) { animation-delay: 0.36s; }
+
+.mm-hero__strip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mm-hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, #141a176e 0%, #141a1730 30%, #141a17a8 100%);
+  animation: mm-scrim 0.9s ease-out both;
+}
+
+.mm-hero__text {
+  position: absolute;
+  inset: auto 20px 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: var(--mm-cream);
+}
+
+.mm-hero__logo {
+  width: 164px;
+  animation: mm-rise-20 0.612s ease-out 0.684s both;
+}
+
+.mm-hero__title {
+  margin-top: 14px;
+  font-family: var(--mm-serif);
+  font-weight: 600;
+  font-size: clamp(58px, 10.46px + 12.19vw, 186px);
+  line-height: 0.93;
+  font-variation-settings: "SOFT" 0, "WONK" 1;
+  animation: mm-rise-50 0.792s ease-out 0.864s both;
+}
+
+.mm-hero__subtitle {
+  margin-top: 16px;
+  max-width: 350px;
+  font-family: var(--mm-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(20px, 13.31px + 1.714vw, 38px);
+  line-height: 1.2;
+  color: #faf6eee6;
+  font-variation-settings: "SOFT" 0, "WONK" 1;
+}
+
+@media (min-width: 900px) {
+  .mm-hero {
+    height: 920px;
+  }
+
+  .mm-hero__strips {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 1fr;
+  }
+
+  .mm-hero__text {
+    bottom: 80px;
+  }
+
+  .mm-hero__logo {
+    width: 235px;
+  }
+
+  .mm-hero__title {
+    margin-top: 10px;
+  }
+
+  .mm-hero__subtitle {
+    margin-top: 30px;
+    max-width: none;
+  }
+}
+
+@keyframes mm-rise {
+  from { opacity: 0; transform: translateY(140px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes mm-rise-50 {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes mm-rise-20 {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes mm-scrim {
+  from { opacity: 0.2; }
+  to { opacity: 1; }
+}

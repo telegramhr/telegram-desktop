@@ -1,0 +1,295 @@
+/* Tokeni iz Figme (Memmingen). Tipografija skalira linearno od 390 px (mobile) do 1440 px (desktop). */
+:root {
+  --mm-paper: #fffdf8;
+  --mm-cream: #faf6ee;
+  --mm-sand: #f4eee3;
+  --mm-bone: #f3ecdd;
+  --mm-linen: #e7dcc9;
+  --mm-pebble: #cfc6b6;
+  --mm-ink: #1f1c19;
+  --mm-stone: #6b645b;
+  --mm-pine: #1f3b33;
+  --mm-forest: #16241f;
+  --mm-moss: #4f7a4b;
+  --mm-rust: #b4532e;
+  --mm-tape: #efe6d4f2;
+
+  --mm-serif: "Fraunces", Georgia, serif;
+  --mm-sans: "Instrument Sans", system-ui, sans-serif;
+
+  --mm-gutter: clamp(20px, 4.444vw, 64px);
+  --mm-max: 1312px;
+  --mm-bp: 900px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--mm-paper);
+}
+
+.mm {
+  color: var(--mm-ink);
+  font-family: var(--mm-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.mm *,
+.mm *::before,
+.mm *::after {
+  box-sizing: border-box;
+}
+
+.mm :where(h1, h2, h3, p, figure, ul, ol, dl, dd, blockquote) {
+  margin: 0;
+  padding: 0;
+}
+
+.mm :where(img) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.mm :where(button) {
+  font: inherit;
+  color: inherit;
+}
+
+.mm :where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--mm-rust);
+  outline-offset: 3px;
+}
+
+.mm-wrap {
+  width: min(var(--mm-max), 100% - 2 * var(--mm-gutter));
+  margin-inline: auto;
+}
+
+/* ---- Tipografija ---- */
+.mm-h2 {
+  font-family: var(--mm-serif);
+  font-weight: 400;
+  font-size: clamp(36px, 23.37px + 3.238vw, 70px);
+  line-height: 1.057;
+  letter-spacing: -0.025em;
+  font-variation-settings: "SOFT" 0, "WONK" 1;
+}
+
+.mm-h3 {
+  font-family: var(--mm-serif);
+  font-weight: 600;
+  font-size: clamp(24px, 21.03px + 0.762vw, 32px);
+  line-height: 1.25;
+  color: var(--mm-rust);
+  font-variation-settings: "SOFT" 0, "WONK" 1;
+}
+
+.mm-body {
+  font-size: clamp(16px, 15.26px + 0.19vw, 18px);
+  line-height: 1.56;
+}
+
+.mm-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1.25;
+  color: var(--mm-stone);
+}
+
+.mm-line {
+  display: block;
+}
+
+.mm-rust {
+  color: var(--mm-rust);
+}
+
+.mm-pine {
+  color: var(--mm-pine);
+}
+
+.mm-center {
+  text-align: center;
+}
+
+/* Sekcije: zajednički razmaci. */
+.mm-section {
+  position: relative;
+}
+
+/* ---- Polaroid (zračna luka, Marktplatz, Der Berggeist) ---- */
+.mm-polaroid {
+  --pw: 254px;
+  position: relative;
+  width: calc(var(--pw) * 1.1818);
+  aspect-ratio: 520 / 700;
+  flex: none;
+}
+
+.mm-polaroid--tilt {
+  rotate: -2.02deg;
+}
+
+.mm-polaroid__card {
+  position: absolute;
+  left: 52.66%;
+  top: 45.45%;
+  width: var(--pw);
+  padding: calc(var(--pw) * 0.04545);
+  padding-bottom: 0;
+  background: var(--mm-cream);
+  box-shadow: 6px 16px 30px #1a140d38;
+  transform: translate(-50%, -50%) rotate(-3deg);
+}
+
+.mm-polaroid__photo {
+  aspect-ratio: 400 / 440;
+  overflow: hidden;
+}
+
+.mm-polaroid__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mm-polaroid__caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--pw) * 0.1818);
+  font-family: var(--mm-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: max(12px, calc(var(--pw) * 0.0409));
+  line-height: 1;
+  color: var(--mm-stone);
+  text-align: center;
+  font-variation-settings: "SOFT" 0, "WONK" 1;
+}
+
+.mm-polaroid__tape {
+  position: absolute;
+  width: calc(var(--pw) * 0.3409);
+  height: calc(var(--pw) * 0.1);
+  background: var(--mm-tape);
+}
+
+.mm-polaroid__tape--top {
+  left: 11.82%;
+  top: 8.23%;
+  transform: translate(-50%, -50%) rotate(-24deg);
+}
+
+.mm-polaroid__tape--bottom {
+  left: 92.1%;
+  top: 82.2%;
+  transform: translate(-50%, -50%) rotate(-30deg);
+}
+
+@media (min-width: 900px) {
+  .mm-polaroid {
+    --pw: clamp(300px, 30.5vw, 440px);
+  }
+}
+
+/* ---- Cik-cak redovi (tekst + foto) ---- */
+.mm-zigzag {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.mm-row {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.mm-row__photo {
+  order: -1;
+  aspect-ratio: 622 / 440;
+  overflow: hidden;
+}
+
+.mm-row__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mm-row__text {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mm-row__photo--polaroid {
+  aspect-ratio: auto;
+  overflow: visible;
+  display: flex;
+  justify-content: center;
+}
+
+@media (min-width: 900px) {
+  .mm-zigzag {
+    gap: 96px;
+  }
+
+  .mm-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 4.7vw, 68px);
+    align-items: center;
+  }
+
+  .mm-row__photo {
+    order: 0;
+  }
+
+  .mm-row--flip .mm-row__photo {
+    order: -1;
+  }
+}
+
+/* ---- Fotografije preko cijele širine ---- */
+.mm-bleed {
+  height: 260px;
+  overflow: hidden;
+}
+
+.mm-bleed img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 900px) {
+  .mm-bleed {
+    height: auto;
+    aspect-ratio: 3 / 2;
+    max-height: 960px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .mm *,
+  .mm *::before,
+  .mm *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
