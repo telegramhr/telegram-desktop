@@ -17,7 +17,7 @@ return [
      */
     'videos' => [
         'video-1' => [
-            'src'        => 'https://telegramhr.fra1.cdn.digitaloceanspaces.com/wp-content/uploads/2026/12/Memmingen-hr.mp4',
+            'src'        => 'https://telegramhr.fra1.cdn.digitaloceanspaces.com/wp-content/uploads/2026/12/memmingen.mp4',
             'src_mobile' => '',
             'poster'     => 'video-poster',
             'label'      => 'Video: Memmingen',
