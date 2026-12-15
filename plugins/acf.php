@@ -1381,6 +1381,88 @@ U pravilu ostavite Normalno.',
     ));
 
     acf_add_local_field_group(array(
+        'key' => 'group_6759a1c2d4e10',
+        'title' => 'Tisak',
+        'fields' => array(
+            array(
+                'key' => 'field_6759a1c2d4e21',
+                'label' => 'Obavezno u tisak',
+                'name' => 'print_must',
+                'type' => 'true_false',
+                'instructions' => 'Članak ide u sljedeće tiskano izdanje i kad je još skica.',
+                'required' => 0,
+                'conditional_logic' => 0,
+                'wrapper' => array(
+                    'width' => '',
+                    'class' => '',
+                    'id' => '',
+                ),
+                'message' => '',
+                'default_value' => 0,
+                'ui' => 1,
+                'ui_on_text' => '',
+                'ui_off_text' => '',
+            ),
+            array(
+                'key' => 'field_6759a1c2d4e32',
+                'label' => 'Ne ide u tisak',
+                'name' => 'print_exclude',
+                'type' => 'true_false',
+                'instructions' => 'Članak se nikad ne stavlja u tiskano izdanje.',
+                'required' => 0,
+                'conditional_logic' => 0,
+                'wrapper' => array(
+                    'width' => '',
+                    'class' => '',
+                    'id' => '',
+                ),
+                'message' => '',
+                'default_value' => 0,
+                'ui' => 1,
+                'ui_on_text' => '',
+                'ui_off_text' => '',
+            ),
+            array(
+                'key' => 'field_6759a1c2d4e43',
+                'label' => 'Na naslovnicu',
+                'name' => 'print_front',
+                'type' => 'true_false',
+                'instructions' => 'Članak mora biti na naslovnici tiskanog izdanja (uključuje i Obavezno u tisak).',
+                'required' => 0,
+                'conditional_logic' => 0,
+                'wrapper' => array(
+                    'width' => '',
+                    'class' => '',
+                    'id' => '',
+                ),
+                'message' => '',
+                'default_value' => 0,
+                'ui' => 1,
+                'ui_on_text' => '',
+                'ui_off_text' => '',
+            ),
+        ),
+        'location' => array(
+            array(
+                array(
+                    'param' => 'post_type',
+                    'operator' => '==',
+                    'value' => 'post',
+                ),
+            ),
+        ),
+        'menu_order' => 0,
+        'position' => 'side',
+        'style' => 'default',
+        'label_placement' => 'top',
+        'instruction_placement' => 'label',
+        'hide_on_screen' => '',
+        'active' => true,
+        'description' => '',
+        'show_in_rest' => 1,
+    ));
+
+    acf_add_local_field_group(array(
         'key' => 'group_552f7d33b1e75',
         'title' => 'Galerijski članak',
         'fields' => array(
