@@ -29,12 +29,16 @@ $m = $memmingen;
         <?php include __DIR__ . '/template-parts/stories.php'; ?>
         <?php include __DIR__ . '/template-parts/popculture.php'; ?>
 
-        <section class="mm-video-section mm-video-section--second">
+        <section class="mm-video-section mm-video-section--second" aria-label="<?php echo esc_attr($m['videos']['video-2']['label']); ?>">
             <div class="mm-wrap">
-                <header class="mm-video-head">
-                    <h2 class="mm-h2"><?php echo esc_html($m['videos']['video-2']['title']); ?></h2>
-                    <p class="mm-body"><?php echo esc_html($m['videos']['video-2']['subtitle']); ?></p>
-                </header>
+                <?php if (!empty($m['videos']['video-2']['title'])) : ?>
+                    <header class="mm-video-head">
+                        <h2 class="mm-h2"><?php echo esc_html($m['videos']['video-2']['title']); ?></h2>
+                        <?php if (!empty($m['videos']['video-2']['subtitle'])) : ?>
+                            <p class="mm-body"><?php echo esc_html($m['videos']['video-2']['subtitle']); ?></p>
+                        <?php endif; ?>
+                    </header>
+                <?php endif; ?>
                 <?php $video_id = 'video-2'; include __DIR__ . '/template-parts/video.php'; ?>
             </div>
         </section>

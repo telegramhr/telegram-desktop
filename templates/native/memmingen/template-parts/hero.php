@@ -1,9 +1,12 @@
-<?php $hero = $m['hero']; ?>
+<?php
+/* Trake su uske i visoke, a fotke 3:2 s object-fit: cover — sizes je zato širina iscrtane fotke (visina × 1.5), ne širina trake. */
+$hero = $m['hero'];
+?>
 <header class="mm-hero">
     <div class="mm-hero__strips">
         <?php foreach ($hero['strips'] as $i => $strip) : ?>
             <div class="mm-hero__strip" style="--i:<?php echo (int) $i; ?>">
-                <?php echo mm_img($strip['img'], '(max-width: 899px) 50vw, 25vw', $strip['alt'], $i === 0 ? ['loading' => 'eager', 'fetchpriority' => 'high'] : ['loading' => 'eager']); ?>
+                <?php echo mm_img($strip['img'], '(max-width: 899px) 570px, 1380px', $strip['alt'], $i === 0 ? ['loading' => 'eager', 'fetchpriority' => 'high'] : ['loading' => 'eager']); ?>
             </div>
         <?php endforeach; ?>
     </div>

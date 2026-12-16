@@ -5,7 +5,7 @@
         <div class="mm-intro__gallery">
             <?php foreach ($intro['gallery'] as $i => $photo) : ?>
                 <figure class="mm-intro__photo">
-                    <?php echo mm_img($photo['img'], $i === 0 ? '(max-width: 899px) 90vw, 30vw' : '(max-width: 899px) 45vw, 30vw', $photo['alt']); ?>
+                    <?php echo mm_img($photo['img'], $i === 0 ? '(max-width: 899px) 630px, 810px' : '(max-width: 899px) 330px, 810px', $photo['alt']); ?>
                 </figure>
             <?php endforeach; ?>
         </div>

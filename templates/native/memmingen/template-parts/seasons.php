@@ -18,11 +18,11 @@ $items   = $seasons['items'];
                     <div class="mm-season__panel<?php echo $i === 0 ? ' is-active' : ''; ?>" id="mm-season-<?php echo esc_attr($item['id']); ?>"<?php echo $i === 0 ? '' : ' hidden'; ?>>
                         <div class="mm-season__photos">
                             <div class="mm-season__main">
-                                <?php echo mm_img($item['img'], '(max-width: 899px) 90vw, 760px', $item['alt']); ?>
+                                <?php echo mm_img($item['img'], '(max-width: 899px) 610px, 910px', $item['alt']); ?>
                                 <p class="mm-season__overlay" aria-hidden="true"><?php echo esc_html($item['name']); ?></p>
                             </div>
                             <figure class="mm-season__small">
-                                <?php echo mm_img($item['small'], '(max-width: 899px) 130px, 240px', $item['small_alt']); ?>
+                                <?php echo mm_img($item['small'], '(max-width: 899px) 230px, 400px', $item['small_alt']); ?>
                                 <figcaption><?php echo esc_html($item['caption']); ?></figcaption>
                             </figure>
                         </div>
