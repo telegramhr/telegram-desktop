@@ -273,10 +273,10 @@ body {
 }
 
 @media (min-width: 900px) {
+  /* Uvijek puna širina ekrana; visina prati 3:2 do 960 px, iznad toga se slika kropa (aspect-ratio + max-height bi suzio širinu na 1440). */
   .mm-bleed {
-    height: auto;
-    aspect-ratio: 3 / 2;
-    max-height: 960px;
+    width: 100%;
+    height: min(66.667vw, 960px);
   }
 }
 

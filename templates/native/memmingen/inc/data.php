@@ -27,9 +27,9 @@ return [
             'src_mobile' => 'https://telegramhr.fra1.cdn.digitaloceanspaces.com/wp-content/uploads/2026/12/memmingen-tourismus-mob.mp4',
             'poster'     => 'video-poster',
             'label'      => 'Video: Memmingen Tourismus',
-            /* Naslov i podnaslov iz dizajna su placeholderi — zamijeniti pravim tekstom. */
-            'title'    => 'Još jedan video ide ovdje',
-            'subtitle' => 'Lorem ipsum dolor sit amet',
+            /* Opcionalno: naslov i podnaslov iznad videa. Prazno = bez zaglavlja. */
+            'title'    => '',
+            'subtitle' => '',
         ],
     ],
 
