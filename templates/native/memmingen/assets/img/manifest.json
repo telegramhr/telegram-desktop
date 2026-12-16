@@ -1,0 +1,315 @@
+{
+ "berggeist": {
+  "w": 960,
+  "h": 1414,
+  "widths": [
+   640,
+   960
+  ]
+ },
+ "event-ikarus": {
+  "w": 800,
+  "h": 533,
+  "widths": [
+   640,
+   800
+  ]
+ },
+ "event-kinderfest": {
+  "w": 800,
+  "h": 533,
+  "widths": [
+   640,
+   800
+  ]
+ },
+ "event-wallenstein": {
+  "w": 1920,
+  "h": 1279,
+  "widths": [
+   640,
+   1280,
+   1920
+  ]
+ },
+ "hexenturm": {
+  "w": 1280,
+  "h": 960,
+  "widths": [
+   640,
+   1280
+  ]
+ },
+ "kolaz-a33": {
+  "w": 800,
+  "h": 533,
+  "widths": [
+   640,
+   800
+  ]
+ },
+ "kolaz-a42": {
+  "w": 800,
+  "h": 533,
+  "widths": [
+   640,
+   800
+  ]
+ },
+ "kolaz-a45": {
+  "w": 800,
+  "h": 533,
+  "widths": [
+   640,
+   800
+  ]
+ },
+ "kolaz-a57": {
+  "w": 800,
+  "h": 533,
+  "widths": [
+   640,
+   800
+  ]
+ },
+ "map-base": {
+  "w": 1536,
+  "h": 1024,
+  "widths": [
+   768,
+   1536
+  ]
+ },
+ "marktplatz": {
+  "w": 2400,
+  "h": 1600,
+  "widths": [
+   640,
+   1280,
+   1920,
+   2400
+  ]
+ },
+ "marquee-a34": {
+  "w": 800,
+  "h": 533,
+  "widths": [
+   640,
+   800
+  ]
+ },
+ "marquee-a41": {
+  "w": 800,
+  "h": 533,
+  "widths": [
+   640,
+   800
+  ]
+ },
+ "marquee-a44": {
+  "w": 800,
+  "h": 533,
+  "widths": [
+   640,
+   800
+  ]
+ },
+ "marquee-a68": {
+  "w": 800,
+  "h": 533,
+  "widths": [
+   640,
+   800
+  ]
+ },
+ "mediteranski-sarm": {
+  "w": 1920,
+  "h": 1280,
+  "widths": [
+   640,
+   1280,
+   1920
+  ]
+ },
+ "polaroid-marktplatz": {
+  "w": 960,
+  "h": 640,
+  "widths": [
+   640,
+   960
+  ]
+ },
+ "polaroid-zracna-luka": {
+  "w": 800,
+  "h": 455,
+  "widths": [
+   640,
+   800
+  ]
+ },
+ "popup-alpe": {
+  "w": 960,
+  "h": 720,
+  "widths": [
+   640,
+   960
+  ]
+ },
+ "popup-bodensko": {
+  "w": 960,
+  "h": 600,
+  "widths": [
+   640,
+   960
+  ]
+ },
+ "popup-legoland": {
+  "w": 960,
+  "h": 720,
+  "widths": [
+   640,
+   960
+  ]
+ },
+ "popup-munchen": {
+  "w": 960,
+  "h": 720,
+  "widths": [
+   640,
+   960
+  ]
+ },
+ "popup-neuschwanstein": {
+  "w": 640,
+  "h": 427,
+  "widths": [
+   640
+  ]
+ },
+ "popup-ulm": {
+  "w": 960,
+  "h": 596,
+  "widths": [
+   640,
+   960
+  ]
+ },
+ "povijest-slobode": {
+  "w": 800,
+  "h": 533,
+  "widths": [
+   640,
+   800
+  ]
+ },
+ "rathaus": {
+  "w": 800,
+  "h": 533,
+  "widths": [
+   640,
+   800
+  ]
+ },
+ "season-jesen": {
+  "w": 800,
+  "h": 533,
+  "widths": [
+   640,
+   800
+  ]
+ },
+ "season-ljeto-mala": {
+  "w": 800,
+  "h": 533,
+  "widths": [
+   640,
+   800
+  ]
+ },
+ "season-ljeto": {
+  "w": 800,
+  "h": 533,
+  "widths": [
+   640,
+   800
+  ]
+ },
+ "season-proljece-mala": {
+  "w": 800,
+  "h": 533,
+  "widths": [
+   640,
+   800
+  ]
+ },
+ "season-proljece": {
+  "w": 800,
+  "h": 533,
+  "widths": [
+   640,
+   800
+  ]
+ },
+ "season-zima-mala": {
+  "w": 800,
+  "h": 533,
+  "widths": [
+   640,
+   800
+  ]
+ },
+ "siebendacherhaus": {
+  "w": 1920,
+  "h": 1280,
+  "widths": [
+   640,
+   1280,
+   1920
+  ]
+ },
+ "traditionen": {
+  "w": 2400,
+  "h": 1600,
+  "widths": [
+   640,
+   1280,
+   1920,
+   2400
+  ]
+ },
+ "uvod-christkindlesmarkt": {
+  "w": 1920,
+  "h": 1280,
+  "widths": [
+   640,
+   1280,
+   1920
+  ]
+ },
+ "uvod-genuss": {
+  "w": 1920,
+  "h": 1280,
+  "widths": [
+   640,
+   1280,
+   1920
+  ]
+ },
+ "uvod-stadtbach": {
+  "w": 1920,
+  "h": 1280,
+  "widths": [
+   640,
+   1280,
+   1920
+  ]
+ },
+ "video-poster": {
+  "w": 800,
+  "h": 533,
+  "widths": [
+   640,
+   800
+  ]
+ }
+}
