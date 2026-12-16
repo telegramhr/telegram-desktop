@@ -13,6 +13,7 @@ if (!function_exists('mm_img')) {
      * @param string $alt   Alt tekst ('' za dekorativne slike).
      * @param array  $attrs Dodatni atributi; 'loading' => 'eager' za LCP sliku.
      */
+    /* $sizes = širina u kojoj se fotka stvarno iscrtava: kod object-fit: cover u uskom/visokom okviru to je visina × omjer fotke, ne širina okvira. */
     function mm_img(string $name, string $sizes, string $alt = '', array $attrs = []): string
     {
         static $manifest = null;

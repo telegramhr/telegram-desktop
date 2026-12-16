@@ -10,7 +10,7 @@
             <?php foreach ($events['slides'] as $i => $slide) : ?>
                 <article class="mm-carousel__slide<?php echo $i === 0 ? ' is-active' : ''; ?>" data-slide="<?php echo esc_attr($slide['id']); ?>"
                     role="group" aria-roledescription="slide" aria-label="<?php echo esc_attr(($i + 1) . ' / ' . count($events['slides'])); ?>"<?php echo $i === 0 ? '' : ' aria-hidden="true"'; ?>>
-                    <?php echo mm_img($slide['img'], '(max-width: 1440px) 100vw, 1312px', $slide['alt']); ?>
+                    <?php echo mm_img($slide['img'], '(max-width: 899px) 790px, 1340px', $slide['alt']); ?>
                     <div class="mm-carousel__text">
                         <h3 class="mm-carousel__title"><?php echo esc_html($slide['title']); ?></h3>
                         <p class="mm-body"><?php echo esc_html($slide['text']); ?></p>
