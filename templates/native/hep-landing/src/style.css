@@ -1,0 +1,11 @@
+/* Poveži budućnost (Telegram × HEP) — port koncepta Korlat/web/style.css.
+   Izvorni CSS koristi globalne selektore; ovdje je sve ograničeno na .hep-landing. */
+@import "./styles/fonts.css";
+@import "./styles/base.css";
+@import "./styles/layout.css";
+@import "./styles/dialog.css";
+
+body:has(.hep-landing) {
+  margin: 0;
+  background: #fff;
+}
