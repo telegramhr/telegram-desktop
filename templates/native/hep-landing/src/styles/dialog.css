@@ -1,0 +1,39 @@
+/* Prozor: tekst interaktivne točke ili vertikalni video (.portrait). */
+.hep-landing {
+  dialog {
+    border: none;
+    border-radius: 18px;
+    width: min(92vw, 480px);
+    padding: 0;
+    color: inherit;
+  }
+  dialog::backdrop {
+    background: #041a35a8;
+  }
+  dialog article {
+    padding: 26px;
+  }
+  dialog article p {
+    margin-bottom: 0;
+  }
+  .close {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    background: white;
+    border-radius: 50%;
+    font: 26px Arial;
+    width: 40px;
+    height: 40px;
+  }
+  dialog.portrait {
+    width: min(90vw, 46vh);
+    background: var(--night);
+  }
+  dialog.portrait video {
+    aspect-ratio: 9 / 16;
+    height: auto;
+    object-fit: contain;
+    background: var(--night);
+  }
+}

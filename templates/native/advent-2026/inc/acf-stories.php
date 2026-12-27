@@ -21,8 +21,10 @@ if (!defined('ADVENT_BORKO_CITIES')) {
         'zagreb'    => 'Zagreb',
         'zagrebacka_zupanija' => 'Zagrebačka županija',
         'osijek'    => 'Osijek',
+        'pula'      => 'Pula',
         'rijeka'    => 'Rijeka',
         'split'     => 'Split',
+        'makarska'  => 'Makarska',
         'dubrovnik' => 'Dubrovnik',
     ]);
 }

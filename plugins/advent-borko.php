@@ -2,8 +2,9 @@
 /**
  * Borko - advent (native advent-2026): kad urednik zalijepi URL članka u repeater,
  * admin JS preko AJAX-a povuče og:title, og:description i og:image i popuni polja ispod.
+ * Isti autofill koristi i repeater članaka nativea hep-landing.
  *
- * Polja su definirana u plugins/acf.php (tg_advent_borko_fields).
+ * Polja su definirana u plugins/acf.php (tg_advent_borko_fields, tg_hep_landing_fields).
  */
 
 if (!defined('ABSPATH')) {
@@ -111,6 +112,8 @@ if (!function_exists('tg_advent_borko_fetch_meta')) {
 require_once __DIR__ . '/advent-borko/knowledge.php';
 require_once __DIR__ . '/advent-borko/story-search.php';
 require_once __DIR__ . '/advent-borko/archive-search.php';
+require_once __DIR__ . '/advent-borko/products.php';
+require_once __DIR__ . '/advent-borko/weather.php';
 require_once __DIR__ . '/advent-borko/moderation.php';
 require_once __DIR__ . '/advent-borko/claude.php';
 require_once __DIR__ . '/advent-borko/rest.php';
@@ -160,8 +163,16 @@ if (!function_exists('tg_advent_borko_admin_js')) {
         <script>
         (function ($, config) {
             if (typeof acf === 'undefined' || !$) { return; }
-            var PREFIX = 'field_advent_borko_';
-            var URL_INPUT = '.acf-field[data-key^="' + PREFIX + '"][data-key$="_url"] input';
+            // Repeateri članaka s autofillom (naslov, opis, slika): advent-2026 i hep-landing. Red bez polja slike dobiva samo naslov i opis.
+            var PREFIXES = ['field_advent_borko_', 'field_hep_landing_'];
+            function fieldSelector(suffix) {
+                return PREFIXES.map(function (prefix) {
+                    return '.acf-field[data-key^="' + prefix + '"][data-key$="' + suffix + '"]';
+                });
+            }
+            var URL_INPUT = fieldSelector('_url').map(function (s) { return s + ' input'; }).join(', ');
+            var IMAGE_FIELD = fieldSelector('_ogimage').join(', ');
+            var IMAGE_INPUT = fieldSelector('_ogimage').map(function (s) { return s + ' input'; }).join(', ');
 
             function rowField(row, repeaterKey, suffix) {
                 return row.find('.acf-field[data-key="' + repeaterKey + suffix + '"]').first();
@@ -199,7 +210,9 @@ if (!function_exists('tg_advent_borko_admin_js')) {
 
                 var repeaterKey = urlField.attr('data-key').replace(/_url$/, '');
                 var row = urlInput.closest('.acf-row');
-                status(urlField, 'Povlačim naslov, opis i sliku…');
+                var imageField = rowField(row, repeaterKey, '_ogimage');
+                var hasImage = imageField.length > 0;
+                status(urlField, hasImage ? 'Povlačim naslov, opis i sliku…' : 'Povlačim naslov i opis…');
 
                 $.post(config.ajaxUrl, { action: 'tg_advent_borko_fetch', nonce: config.nonce, url: url })
                     .done(function (res) {
@@ -207,9 +220,9 @@ if (!function_exists('tg_advent_borko_admin_js')) {
                             status(urlField, (res && res.data && res.data.message) || 'Dohvat nije uspio.', true);
                             return;
                         }
-                        var imageField = rowField(row, repeaterKey, '_ogimage');
                         fill(rowField(row, repeaterKey, '_title').find('input').first(), res.data.title);
                         fill(rowField(row, repeaterKey, '_description').find('textarea').first(), res.data.description);
+                        if (!hasImage) { status(urlField, ''); return; }
                         fill(imageField.find('input').first(), res.data.image);
                         preview(imageField);
                         status(urlField, res.data.image ? '' : 'Članak nema sliku — možeš dodati drugu sliku ispod.');
@@ -226,13 +239,13 @@ if (!function_exists('tg_advent_borko_admin_js')) {
                 var input = $(this);
                 setTimeout(function () { fetchMeta(input); }, 0);
             });
-            $(document).on('change', '.acf-field[data-key^="' + PREFIX + '"][data-key$="_ogimage"] input', function () {
+            $(document).on('change', IMAGE_INPUT, function () {
                 preview($(this).closest('.acf-field'));
             });
 
             // Pregled slike za već spremljene redove.
             $(function () {
-                $('.acf-field[data-key^="' + PREFIX + '"][data-key$="_ogimage"]').each(function () { preview($(this)); });
+                $(IMAGE_FIELD).each(function () { preview($(this)); });
             });
         })(window.jQuery, <?php echo wp_json_encode($config); ?>);
         </script>

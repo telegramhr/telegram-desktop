@@ -11,7 +11,7 @@
         <!-- Putanja #route je u koordinatama karte 1536 × 1024; slika i SVG moraju zadržati isti omjer. -->
         <svg viewBox="0 0 1536 1024" role="img" aria-label="Borko vozi vlak s poklonima po adventskoj pruzi">
             <defs>
-                <path id="route" d="M 320 353 C 440 361 540 342 690 347 S 970 372 1110 378 C 1270 383 1369 408 1377 477 C 1387 556 1260 590 1110 598 C 910 608 700 603 490 613 C 320 620 205 657 200 720 C 191 778 259 811 330 866 C 389 928 540 922 680 925 C 865 927 980 917 1080 901 Q 1150 887 1210 889" />
+                <path id="route" d="M 320 353 C 440 361 540 342 690 347 S 970 372 1110 378 C 1270 383 1369 408 1377 477 C 1387 556 1260 590 1110 598 C 910 608 700 603 490 613 C 320 620 205 657 200 720 C 191 778 259 811 330 866 C 389 928 540 922 680 929 C 865 939 980 927 1080 901 Q 1150 881 1210 889" />
             </defs>
             <g id="train">
                 <image href="<?php echo esc_url($assets . '/borko-vlak-pokloni.webp'); ?>" x="-105" y="-102" width="210" height="107" />

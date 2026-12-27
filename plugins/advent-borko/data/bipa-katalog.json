@@ -1,0 +1,2608 @@
+{
+ "shop": "BIPA",
+ "url": "https://bipa.hr/letci/bipa-letak-do-30-12-2026/",
+ "valid_from": "2026-12-10",
+ "valid_to": "2026-12-30",
+ "source": "web-10-Letak_25_Xmas3-Digital.pdf",
+ "products": [
+  {
+   "id": "bipa-001",
+   "page": 1,
+   "brand": "Women'secret",
+   "name": "Do -30% na odabrane Women' secret mirise",
+   "type": null,
+   "category": "parfemi",
+   "price": null,
+   "offer": "do -30%"
+  },
+  {
+   "id": "bipa-002",
+   "page": 1,
+   "brand": "BIPA",
+   "name": "Vrećica gratis uz svaki kupljeni parfem; poklon kutija gratis uz svaki parfem iznad 40 €",
+   "type": null,
+   "category": "ostalo",
+   "price": null,
+   "offer": null
+  },
+  {
+   "id": "bipa-003",
+   "page": 2,
+   "brand": "Elizabeth Arden",
+   "name": "Green Tea Honey Drops",
+   "type": "Krema za tijelo, 500 ml",
+   "category": "njega tijela",
+   "price": 13.95,
+   "note": "27,90 €/1 l"
+  },
+  {
+   "id": "bipa-004",
+   "page": 2,
+   "brand": "Lancome",
+   "name": "La Vie Est Belle",
+   "type": "Eau de parfum, 30 ml",
+   "category": "parfemi",
+   "price": 53.95
+  },
+  {
+   "id": "bipa-005",
+   "page": 2,
+   "brand": "Carolina Herrera",
+   "name": "Good Girl",
+   "type": "Eau de parfum, 30 ml",
+   "category": "parfemi",
+   "price": 58.95
+  },
+  {
+   "id": "bipa-006",
+   "page": 2,
+   "brand": "Lancome",
+   "name": "La Vie Est Belle Vanille Set",
+   "type": "Eau de parfum 50 ml + eau de parfum 10 ml + maskara",
+   "category": "poklon setovi",
+   "price": 76.95,
+   "note": "novo"
+  },
+  {
+   "id": "bipa-007",
+   "page": 2,
+   "brand": "Giorgio Armani",
+   "name": "My Way",
+   "type": "Eau de parfum, 30 ml",
+   "category": "parfemi",
+   "price": 62.95
+  },
+  {
+   "id": "bipa-008",
+   "page": 2,
+   "brand": "Dolce&Gabbana",
+   "name": "Light Blue",
+   "type": "Eau de toilette, 25 ml",
+   "category": "parfemi",
+   "price": 29.95
+  },
+  {
+   "id": "bipa-009",
+   "page": 2,
+   "brand": "Prada",
+   "name": "Paradoxe",
+   "type": "Eau de parfum, 30 ml",
+   "category": "parfemi",
+   "price": 67.9
+  },
+  {
+   "id": "bipa-010",
+   "page": 2,
+   "brand": "Dolce&Gabbana",
+   "name": "The One",
+   "type": "Eau de parfum, 30 ml",
+   "category": "parfemi",
+   "price": 35.95
+  },
+  {
+   "id": "bipa-011",
+   "page": 2,
+   "brand": "Carolina Herrera",
+   "name": "Do -30% na odabrane Carolina Herrera La Bomba proizvode",
+   "type": null,
+   "category": "parfemi",
+   "price": null,
+   "offer": "do -30%"
+  },
+  {
+   "id": "bipa-012",
+   "page": 2,
+   "brand": "Kenzo",
+   "name": "Flower",
+   "type": "Eau de parfum, 30 ml",
+   "category": "parfemi",
+   "price": 36.95
+  },
+  {
+   "id": "bipa-013",
+   "page": 3,
+   "brand": "Versace",
+   "name": "Crystal Noir",
+   "type": "Eau de parfum, 30 ml",
+   "category": "parfemi",
+   "price": 56.95
+  },
+  {
+   "id": "bipa-014",
+   "page": 3,
+   "brand": "YSL",
+   "name": "Opium Black",
+   "type": "Eau de parfum, 30 ml",
+   "category": "parfemi",
+   "price": 60.95
+  },
+  {
+   "id": "bipa-015",
+   "page": 3,
+   "brand": "Prada",
+   "name": "Paradoxe",
+   "type": "Set eau de parfum, 50 ml + Eau de parfum, 10 ml",
+   "category": "poklon setovi",
+   "price": 97.95,
+   "note": "novo"
+  },
+  {
+   "id": "bipa-016",
+   "page": 3,
+   "brand": "Lancome",
+   "name": "Idole",
+   "type": "Eau de parfum, 25 ml",
+   "category": "parfemi",
+   "price": 52.95
+  },
+  {
+   "id": "bipa-017",
+   "page": 3,
+   "brand": "Chloe",
+   "name": "Nomade",
+   "type": "Eau de parfum, 30 ml",
+   "category": "parfemi",
+   "price": 50.95
+  },
+  {
+   "id": "bipa-018",
+   "page": 3,
+   "brand": "Yves Saint Laurent",
+   "name": "Black Opium",
+   "type": "Eau de parfum, 50 ml +eau de parfum, 10 ml + maskara",
+   "category": "poklon setovi",
+   "price": 97.95
+  },
+  {
+   "id": "bipa-019",
+   "page": 3,
+   "brand": "Narciso Rodriguez",
+   "name": "Do -35% na odabrane Narciso Rodriguez mirise",
+   "type": null,
+   "category": "parfemi",
+   "price": null,
+   "offer": "do -35%"
+  },
+  {
+   "id": "bipa-020",
+   "page": 3,
+   "brand": "Yves Saint Laurent",
+   "name": "Set",
+   "type": "Set, 4x7,5 ml",
+   "category": "poklon setovi",
+   "price": 71.95
+  },
+  {
+   "id": "bipa-021",
+   "page": 3,
+   "brand": "Guess",
+   "name": "Do -35% na odabrane Guess Seductive mirise",
+   "type": null,
+   "category": "parfemi",
+   "price": null,
+   "offer": "do -35%"
+  },
+  {
+   "id": "bipa-022",
+   "page": 3,
+   "brand": "Dolce&Gabbana",
+   "name": "Light Blue",
+   "type": "Set eau de toilette, 75 ml + losion za tijelo, 50 ml",
+   "category": "poklon setovi",
+   "price": 63.95
+  },
+  {
+   "id": "bipa-023",
+   "page": 4,
+   "brand": "Tom Ford",
+   "name": "Do -40% na odabrane Tom Ford mirise",
+   "type": null,
+   "category": "parfemi",
+   "price": null,
+   "offer": "do -40%"
+  },
+  {
+   "id": "bipa-024",
+   "page": 4,
+   "brand": "Davidoff",
+   "name": "Cool Water Wave",
+   "type": "Eau de toilette, 30 ml + losion za tijelo, 75 ml",
+   "category": "poklon setovi",
+   "price": 21.95
+  },
+  {
+   "id": "bipa-025",
+   "page": 4,
+   "brand": "Burberry",
+   "name": "Do -40% na odabrane Burberry mirise i setove",
+   "type": null,
+   "category": "parfemi",
+   "price": null,
+   "offer": "do -40%"
+  },
+  {
+   "id": "bipa-026",
+   "page": 4,
+   "brand": "Chanel",
+   "name": "Do -40% na odabrane Chanel mirise",
+   "type": null,
+   "category": "parfemi",
+   "price": null,
+   "offer": "do -40%"
+  },
+  {
+   "id": "bipa-027",
+   "page": 4,
+   "brand": "Moschino",
+   "name": "Gold Fresh Couture",
+   "type": "Eau de toilette, 30 ml",
+   "category": "parfemi",
+   "price": 38.95
+  },
+  {
+   "id": "bipa-028",
+   "page": 4,
+   "brand": "Chloe",
+   "name": "Chloe",
+   "type": "Set, eau de parfum, 50 ml + losion za tijelo, 100 ml",
+   "category": "poklon setovi",
+   "price": 79.95
+  },
+  {
+   "id": "bipa-029",
+   "page": 4,
+   "brand": "Calvin Klein",
+   "name": "Do -35% na odabrane Calvin Klein mirise",
+   "type": null,
+   "category": "parfemi",
+   "price": null,
+   "offer": "do -35%"
+  },
+  {
+   "id": "bipa-030",
+   "page": 5,
+   "brand": "House of Theom",
+   "name": "Do -25% na odabrane House of Theom mirise",
+   "type": null,
+   "category": "parfemi",
+   "price": null,
+   "offer": "do -25%"
+  },
+  {
+   "id": "bipa-031",
+   "page": 5,
+   "brand": "Sabrina Carpenter",
+   "name": "Do -30% na odabrane Sabrina Carpenter mirise",
+   "type": null,
+   "category": "parfemi",
+   "price": null,
+   "offer": "do -30%"
+  },
+  {
+   "id": "bipa-032",
+   "page": 5,
+   "brand": "Cacharel",
+   "name": "Noa Vapo",
+   "type": "Eau de toilette, 30 ml",
+   "category": "parfemi",
+   "price": 24.95
+  },
+  {
+   "id": "bipa-033",
+   "page": 5,
+   "brand": "Elizabeth Arden",
+   "name": "White Tea Eau Florale",
+   "type": "Eau de toilette, 30 ml",
+   "category": "parfemi",
+   "price": 23.95
+  },
+  {
+   "id": "bipa-034",
+   "page": 5,
+   "brand": "Christina Aguilera",
+   "name": "Xtina After Dark",
+   "type": "Eau de parfum, 30 ml",
+   "category": "parfemi",
+   "price": 20.95
+  },
+  {
+   "id": "bipa-035",
+   "page": 5,
+   "brand": "Lacoste",
+   "name": "Pour Femme",
+   "type": "Eau de parfum, 50 ml",
+   "category": "parfemi",
+   "price": 47.95,
+   "note": "959,00 €/1 l"
+  },
+  {
+   "id": "bipa-036",
+   "page": 5,
+   "brand": "No Error",
+   "name": "Do -25% na odabrani No Error nakit",
+   "type": null,
+   "category": "ostalo",
+   "price": null,
+   "offer": "do -25%"
+  },
+  {
+   "id": "bipa-037",
+   "page": 5,
+   "brand": "La Rive",
+   "name": "Do -35% na odabrane La Rive mirise",
+   "type": null,
+   "category": "parfemi",
+   "price": null,
+   "offer": "do -35%",
+   "note": "novo"
+  },
+  {
+   "id": "bipa-038",
+   "page": 6,
+   "brand": "Giorgio Armani",
+   "name": "Code",
+   "type": "Set, eau de toilette, 50 ml + gel za tuširanje, 75 ml",
+   "category": "poklon setovi",
+   "price": 84.95
+  },
+  {
+   "id": "bipa-039",
+   "page": 6,
+   "brand": "Dolce&Gabbana",
+   "name": "Light Blue Man",
+   "type": "Eau de toilette, 40 ml",
+   "category": "parfemi",
+   "price": 45.95
+  },
+  {
+   "id": "bipa-040",
+   "page": 6,
+   "brand": "Paco Rabanne",
+   "name": "1 Million",
+   "type": "Eau de toilette, 100 ml",
+   "category": "parfemi",
+   "price": 74.95,
+   "note": "749,50 €/1 l"
+  },
+  {
+   "id": "bipa-041",
+   "page": 6,
+   "brand": "Giorgio Armani",
+   "name": "Code Men",
+   "type": "Eau de toilette, 50 ml",
+   "category": "parfemi",
+   "price": 64.95,
+   "note": "1299,00 €/1 l"
+  },
+  {
+   "id": "bipa-042",
+   "page": 6,
+   "brand": "Hugo Boss",
+   "name": "Bottled Men",
+   "type": "Eau de toilette, 30 ml",
+   "category": "parfemi",
+   "price": 43.55
+  },
+  {
+   "id": "bipa-043",
+   "page": 6,
+   "brand": "Hugo Boss",
+   "name": "Krink Collab",
+   "type": "Eau de parfum, 75 ml",
+   "category": "parfemi",
+   "price": 51.95,
+   "note": "692,67 €/1 l"
+  },
+  {
+   "id": "bipa-044",
+   "page": 6,
+   "brand": "Davidoff",
+   "name": "Cool Water",
+   "type": "Eau de toilette, 125 ml",
+   "category": "parfemi",
+   "price": 31.95,
+   "note": "255,60 €/1 l"
+  },
+  {
+   "id": "bipa-045",
+   "page": 6,
+   "brand": "Pepe Jeans",
+   "name": "Him",
+   "type": "Eau de toilette, 50 ml",
+   "category": "parfemi",
+   "price": 26.95,
+   "note": "539,00 €/1 l"
+  },
+  {
+   "id": "bipa-046",
+   "page": 6,
+   "brand": "UFC",
+   "name": "Ultimate",
+   "type": "Eau de parfum, 100 ml",
+   "category": "parfemi",
+   "price": 34.95,
+   "note": "349,50 €/1 l"
+  },
+  {
+   "id": "bipa-047",
+   "page": 6,
+   "brand": "Versace",
+   "name": "Eros Man",
+   "type": "Eau de toilette, 30 ml",
+   "category": "parfemi",
+   "price": 49.95
+  },
+  {
+   "id": "bipa-048",
+   "page": 6,
+   "brand": "Versace",
+   "name": "Eau Fraiche Extreme",
+   "type": "Eau de parfum, 50 ml",
+   "category": "parfemi",
+   "price": 69.95
+  },
+  {
+   "id": "bipa-049",
+   "page": 6,
+   "brand": "Versace",
+   "name": "Dylan Blue",
+   "type": "Eau de toilette, 30 ml",
+   "category": "parfemi",
+   "price": 49.95
+  },
+  {
+   "id": "bipa-050",
+   "page": 7,
+   "brand": "Lattafa",
+   "name": "Do -35% na odabrane Lattafa mirise",
+   "type": null,
+   "category": "parfemi",
+   "price": null,
+   "offer": "do -35%"
+  },
+  {
+   "id": "bipa-051",
+   "page": 7,
+   "brand": "Michael Kors",
+   "name": "Do -30% na odabrane Michael Kors mirise",
+   "type": null,
+   "category": "parfemi",
+   "price": null,
+   "offer": "do -30%"
+  },
+  {
+   "id": "bipa-052",
+   "page": 7,
+   "brand": "Afnan",
+   "name": "Do -30% na odabrane Afnan mirise",
+   "type": null,
+   "category": "parfemi",
+   "price": null,
+   "offer": "do -30%"
+  },
+  {
+   "id": "bipa-053",
+   "page": 7,
+   "brand": "French Avenue",
+   "name": "Do -30% na odabrane French Avenue mirise",
+   "type": null,
+   "category": "parfemi",
+   "price": null,
+   "offer": "do -30%"
+  },
+  {
+   "id": "bipa-054",
+   "page": 7,
+   "brand": "Antonio Banderas",
+   "name": "Do -30% na odabrane Antonio Banderas mirise",
+   "type": null,
+   "category": "parfemi",
+   "price": null,
+   "offer": "do -30%"
+  },
+  {
+   "id": "bipa-055",
+   "page": 8,
+   "brand": "Maybelline",
+   "name": "Do -20% na odabrane Maybelline proizvode dekorativne kozmetike za usne",
+   "type": null,
+   "category": "šminka",
+   "price": null,
+   "offer": "do -20%"
+  },
+  {
+   "id": "bipa-056",
+   "page": 8,
+   "brand": "Max Factor",
+   "name": "Do -30% na odabrane Max Factor proizvode dekorativne kozmetike za lice",
+   "type": null,
+   "category": "šminka",
+   "price": null,
+   "offer": "do -30%",
+   "note": "novo"
+  },
+  {
+   "id": "bipa-057",
+   "page": 8,
+   "brand": "NYX",
+   "name": "Do -20% na odabrane NYX proizvode dekorativne kozmetike",
+   "type": null,
+   "category": "šminka",
+   "price": null,
+   "offer": "do -20%"
+  },
+  {
+   "id": "bipa-058",
+   "page": 8,
+   "brand": "Bourjois",
+   "name": "Do -30% na odabrane Bourjois proizvode dekorativne kozmetike",
+   "type": null,
+   "category": "šminka",
+   "price": null,
+   "offer": "do -30%"
+  },
+  {
+   "id": "bipa-059",
+   "page": 8,
+   "brand": "Adaktar",
+   "name": "Do -20% na odabrane Adaktar proizvode dekorativne kozmetike",
+   "type": null,
+   "category": "šminka",
+   "price": null,
+   "offer": "do -20%"
+  },
+  {
+   "id": "bipa-060",
+   "page": 8,
+   "brand": "Real Techniques",
+   "name": "Do -25% na odabrane Real Techniques proizvode dekorativne kozmetike",
+   "type": null,
+   "category": "šminka",
+   "price": null,
+   "offer": "do -25%",
+   "note": "novo"
+  },
+  {
+   "id": "bipa-061",
+   "page": 9,
+   "brand": "Wet n Wild",
+   "name": "Do -25% na odabrane Wet'n' Wild proizvode dekorativne kozmetike",
+   "type": null,
+   "category": "šminka",
+   "price": null,
+   "offer": "do -25%"
+  },
+  {
+   "id": "bipa-062",
+   "page": 9,
+   "brand": "IsaDora",
+   "name": "Do -35% na odabrane Isadora proizvode dekorativne kozmetike",
+   "type": null,
+   "category": "šminka",
+   "price": null,
+   "offer": "do -35%"
+  },
+  {
+   "id": "bipa-063",
+   "page": 9,
+   "brand": "Aura",
+   "name": "Absolute Matte",
+   "type": "Tekući ruž za usne, odabrane nijanse",
+   "category": "šminka",
+   "price": 5.95
+  },
+  {
+   "id": "bipa-064",
+   "page": 9,
+   "brand": "Pupa",
+   "name": "Do -25% na odabrane Pupa proizvode dekorativne kozmetike",
+   "type": null,
+   "category": "šminka",
+   "price": null,
+   "offer": "do -25%",
+   "note": "novo"
+  },
+  {
+   "id": "bipa-065",
+   "page": 9,
+   "brand": "Noelle",
+   "name": "Do -30% na odabrane Noelle proizvode za nanošenje šminke",
+   "type": null,
+   "category": "šminka",
+   "price": null,
+   "offer": "do -30%"
+  },
+  {
+   "id": "bipa-066",
+   "page": 9,
+   "brand": "Revolution",
+   "name": "Do -25% na odabrane Revolution proizvode dekorativne kozmetike",
+   "type": null,
+   "category": "šminka",
+   "price": null,
+   "offer": "do -25%"
+  },
+  {
+   "id": "bipa-067",
+   "page": 9,
+   "brand": null,
+   "name": "Do -20% na odabrane blagdanske setove dekorativne kozmetike",
+   "type": null,
+   "category": "poklon setovi",
+   "price": null,
+   "offer": "do -20%"
+  },
+  {
+   "id": "bipa-068",
+   "page": 10,
+   "brand": "Rimmel",
+   "name": "Do -30% na odabrane Rimmel proizvode dekorativne kozmetike",
+   "type": null,
+   "category": "šminka",
+   "price": null,
+   "offer": "do -30%"
+  },
+  {
+   "id": "bipa-069",
+   "page": 10,
+   "brand": "Golden Rose",
+   "name": "Do -20% na odabrane Golden Rose proizvode dekorativne kozmetike",
+   "type": null,
+   "category": "šminka",
+   "price": null,
+   "offer": "do -20%"
+  },
+  {
+   "id": "bipa-070",
+   "page": 10,
+   "brand": "Milani",
+   "name": "Do -25% na odabrane Milani proizvode dekorativne kozmetike",
+   "type": null,
+   "category": "šminka",
+   "price": null,
+   "offer": "do -25%"
+  },
+  {
+   "id": "bipa-071",
+   "page": 10,
+   "brand": "NAM",
+   "name": "Do -25% na odabrane NAM proizvode dekorativne kozmetike",
+   "type": null,
+   "category": "šminka",
+   "price": null,
+   "offer": "do -25%"
+  },
+  {
+   "id": "bipa-072",
+   "page": 10,
+   "brand": "Active Luxe",
+   "name": "Active Luxe",
+   "type": "Maskare za trepavice, odabrane vrste",
+   "category": "šminka",
+   "price": 10.45
+  },
+  {
+   "id": "bipa-073",
+   "page": 10,
+   "brand": "Aura",
+   "name": "Fix and Mist",
+   "type": "Fiksator za šminku, 80 ml",
+   "category": "šminka",
+   "price": 3.75,
+   "note": "47,25 €/1 l"
+  },
+  {
+   "id": "bipa-074",
+   "page": 11,
+   "brand": "Aura",
+   "name": "Do -25% na odabrane Aura umjetne trepavice",
+   "type": null,
+   "category": "šminka",
+   "price": null,
+   "offer": "do -25%",
+   "note": "novo"
+  },
+  {
+   "id": "bipa-075",
+   "page": 11,
+   "brand": "Depend",
+   "name": "Depend",
+   "type": "Ljepilo za umjetne trepavice, crno",
+   "category": "šminka",
+   "price": 2.15
+  },
+  {
+   "id": "bipa-076",
+   "page": 11,
+   "brand": "Hi Hybrid",
+   "name": "Do -20% na odabrane Hi Hybrid proizvode za nokte",
+   "type": null,
+   "category": "šminka",
+   "price": null,
+   "offer": "do -20%",
+   "note": "uz kupnju Hi Hybrid proizvoda za nokte iznad 15 eura, Hi Hybrid Nail Care Smoothing Scrub gratis"
+  },
+  {
+   "id": "bipa-077",
+   "page": 11,
+   "brand": "Depend",
+   "name": "Gel IQ",
+   "type": "UV lak za nokte, odabrane nijanse",
+   "category": "šminka",
+   "price": 4.25
+  },
+  {
+   "id": "bipa-078",
+   "page": 11,
+   "brand": "Depend",
+   "name": "French Look",
+   "type": "Umjetni nokti, odabrane vrste",
+   "category": "šminka",
+   "price": 6.95
+  },
+  {
+   "id": "bipa-079",
+   "page": 11,
+   "brand": "Juliana Nails",
+   "name": "Do -30% na odabrane Juliana Nails proizvode za nokte",
+   "type": null,
+   "category": "šminka",
+   "price": null,
+   "offer": "do -30%"
+  },
+  {
+   "id": "bipa-080",
+   "page": 11,
+   "brand": "Essie",
+   "name": "Do -30% na odabrane Essie proizvode za nokte",
+   "type": null,
+   "category": "šminka",
+   "price": null,
+   "offer": "do -30%"
+  },
+  {
+   "id": "bipa-081",
+   "page": 11,
+   "brand": "Paese",
+   "name": "Do -35% na odabrane Paese proizvode dekorativne kozmetike",
+   "type": null,
+   "category": "šminka",
+   "price": null,
+   "offer": "do -35%"
+  },
+  {
+   "id": "bipa-082",
+   "page": 13,
+   "brand": "Schauma",
+   "name": "Schauma",
+   "type": "Šampon za kosu, odabrane vrste, 400 ml;350 ml",
+   "category": "kosa",
+   "price": 2.85,
+   "note": "Sjajna ponuda; 7,13/ 8,14 €/1 l"
+  },
+  {
+   "id": "bipa-083",
+   "page": 13,
+   "brand": "Gliss",
+   "name": "Gliss",
+   "type": "Šampon/regenerator u spreju, odabrane vrste, 400/200 ml",
+   "category": "kosa",
+   "price": 4.55,
+   "note": "11,38/ 22,75 €/1 l"
+  },
+  {
+   "id": "bipa-084",
+   "page": 13,
+   "brand": "Pantene",
+   "name": "Do -25% na odabrane Pantene proizvode za njegu kose",
+   "type": null,
+   "category": "kosa",
+   "price": null,
+   "offer": "do -25%",
+   "note": "novo"
+  },
+  {
+   "id": "bipa-085",
+   "page": 13,
+   "brand": "Syoss",
+   "name": "Syoss",
+   "type": "Šampon/regenerator za kosu, odabrane vrste, 440/250 ml",
+   "category": "kosa",
+   "price": 4.55,
+   "note": "10,34/ 18,20 €/1 l"
+  },
+  {
+   "id": "bipa-086",
+   "page": 13,
+   "brand": "Keune",
+   "name": "Do -30% na odabrane Keune proizvode za njegu kose",
+   "type": null,
+   "category": "kosa",
+   "price": null,
+   "offer": "do -30%"
+  },
+  {
+   "id": "bipa-087",
+   "page": 13,
+   "brand": "Batiste",
+   "name": "Batiste",
+   "type": "Šampon za suho pranje kose, odabrane vrste, 200 ml",
+   "category": "kosa",
+   "price": 4.25,
+   "note": "novo; 21,25 €/1 l"
+  },
+  {
+   "id": "bipa-088",
+   "page": 13,
+   "brand": "Syoss",
+   "name": "Oleo",
+   "type": "Boja za kosu, odabrane nijanse",
+   "category": "kosa",
+   "price": 5.45
+  },
+  {
+   "id": "bipa-089",
+   "page": 13,
+   "brand": "Garnier",
+   "name": "Olia",
+   "type": "Boja za kosu, odabrane nijanse",
+   "category": "kosa",
+   "price": 7.25
+  },
+  {
+   "id": "bipa-090",
+   "page": 13,
+   "brand": "Taft",
+   "name": "Taft",
+   "type": "Lak/pjena za kosu, odabrane vrste, 250/200 ml",
+   "category": "kosa",
+   "price": 2.95,
+   "note": "Sjajna ponuda; 11,80/ 14,75 €/1 l"
+  },
+  {
+   "id": "bipa-091",
+   "page": 14,
+   "brand": "Head & Shoulders",
+   "name": "Šampon za kosu",
+   "type": "Šampon za kosu, odabrane vrste, 400 ml",
+   "category": "kosa",
+   "price": 3.95
+  },
+  {
+   "id": "bipa-092",
+   "page": 14,
+   "brand": "Alpecin",
+   "name": "Alpecin proizvodi za njegu kose (pronađi u Bipi)",
+   "type": null,
+   "category": "kosa",
+   "price": null,
+   "offer": null,
+   "note": "novo"
+  },
+  {
+   "id": "bipa-093",
+   "page": 14,
+   "brand": "Afrodita",
+   "name": "Essence of Nature",
+   "type": "Šampon/regenerator za kosu, 320/175 ml",
+   "category": "kosa",
+   "price": 5.45
+  },
+  {
+   "id": "bipa-094",
+   "page": 14,
+   "brand": "Ziaja",
+   "name": "Na odabrane Ziaja proizvode za njegu kose",
+   "type": null,
+   "category": "kosa",
+   "price": null,
+   "offer": "do -30%"
+  },
+  {
+   "id": "bipa-095",
+   "page": 14,
+   "brand": "L'Oréal Professionnel",
+   "name": "Na odabrane L'Oréal Professionnel proizvode za njegu kose",
+   "type": null,
+   "category": "kosa",
+   "price": null,
+   "offer": "do -15%"
+  },
+  {
+   "id": "bipa-096",
+   "page": 14,
+   "brand": "Garnier",
+   "name": "Botanic Therapy",
+   "type": "Šampon za kosu, odabrane vrste, 400 ml",
+   "category": "kosa",
+   "price": 4.15
+  },
+  {
+   "id": "bipa-097",
+   "page": 14,
+   "brand": "Moroccanoil",
+   "name": "Na odabrane Moroccanoil proizvode za njegu kose",
+   "type": null,
+   "category": "kosa",
+   "price": null,
+   "offer": "do -15%"
+  },
+  {
+   "id": "bipa-098",
+   "page": 14,
+   "brand": "Revlon",
+   "name": "Na odabrane Revlon proizvode za njegu kose",
+   "type": null,
+   "category": "kosa",
+   "price": null,
+   "offer": "do -15%"
+  },
+  {
+   "id": "bipa-099",
+   "page": 14,
+   "brand": "Olaplex",
+   "name": "Na odabrane Olaplex proizvode za njegu kose",
+   "type": null,
+   "category": "kosa",
+   "price": null,
+   "offer": "do -15%"
+  },
+  {
+   "id": "bipa-100",
+   "page": 15,
+   "brand": "Palmolive",
+   "name": "Gel za tuširanje",
+   "type": "Gel za tuširanje, odabrane vrste, 500 ml",
+   "category": "njega tijela",
+   "price": 3.1,
+   "note": "sjajna ponuda"
+  },
+  {
+   "id": "bipa-101",
+   "page": 15,
+   "brand": "Lactovit",
+   "name": "Na odabrane Lactovit deo proizvode",
+   "type": null,
+   "category": "njega tijela",
+   "price": null,
+   "offer": "do -30%"
+  },
+  {
+   "id": "bipa-102",
+   "page": 15,
+   "brand": "Nashe",
+   "name": "Na odabrane Nashe proizvode",
+   "type": null,
+   "category": "njega tijela",
+   "price": null,
+   "offer": "do -30%"
+  },
+  {
+   "id": "bipa-103",
+   "page": 15,
+   "brand": "Gillette",
+   "name": "Venus",
+   "type": "Jednokratne britvice, 6 kom",
+   "category": "njega tijela",
+   "price": 5.35
+  },
+  {
+   "id": "bipa-104",
+   "page": 15,
+   "brand": "Olival",
+   "name": "Na odabrane Olival proizvode",
+   "type": null,
+   "category": "njega tijela",
+   "price": null,
+   "offer": "do -20%"
+  },
+  {
+   "id": "bipa-105",
+   "page": 15,
+   "brand": "Axe",
+   "name": "Deo sprej",
+   "type": "Deo sprej, odabrane vrste, 150 ml",
+   "category": "muška njega",
+   "price": 3.65
+  },
+  {
+   "id": "bipa-106",
+   "page": 15,
+   "brand": "Afrodita",
+   "name": "Na odabrane Afrodita proizvode za njegu tijela",
+   "type": null,
+   "category": "njega tijela",
+   "price": null,
+   "offer": "do -25%",
+   "note": "uz kupnju bilo kojeg Afrodita proizvoda iz linije Body Hugs, notes gratis"
+  },
+  {
+   "id": "bipa-107",
+   "page": 16,
+   "brand": "Dove",
+   "name": "Na odabrane Dove proizvode",
+   "type": null,
+   "category": "njega tijela",
+   "price": null,
+   "offer": "do -40%"
+  },
+  {
+   "id": "bipa-108",
+   "page": 16,
+   "brand": "Vichy",
+   "name": "Na odabrane Vichy roll on i deo sprej proizvode",
+   "type": null,
+   "category": "njega tijela",
+   "price": null,
+   "offer": "do -15%"
+  },
+  {
+   "id": "bipa-109",
+   "page": 16,
+   "brand": "Yves Rocher",
+   "name": "Na odabrane Yves Rocher proizvode",
+   "type": null,
+   "category": "njega tijela",
+   "price": null,
+   "offer": "do -30%"
+  },
+  {
+   "id": "bipa-110",
+   "page": 16,
+   "brand": "Lactovit",
+   "name": "Gel za tuširanje",
+   "type": "Gel za tuširanje, odabrane vrste, 300 ml",
+   "category": "njega tijela",
+   "price": 1.95
+  },
+  {
+   "id": "bipa-111",
+   "page": 17,
+   "brand": "Rituals",
+   "name": "Na odabrane Rituals proizvode",
+   "type": null,
+   "category": "njega tijela",
+   "price": null,
+   "offer": "do -15%"
+  },
+  {
+   "id": "bipa-112",
+   "page": 17,
+   "brand": "Ziaja",
+   "name": "Na odabrane Ziaja kreme za ruke",
+   "type": null,
+   "category": "njega tijela",
+   "price": null,
+   "offer": "1+1 gratis",
+   "note": "proizvodi se mogu kombinirati, jeftiniji proizvod je gratis"
+  },
+  {
+   "id": "bipa-113",
+   "page": 17,
+   "brand": "Wilkinson",
+   "name": "Na odabrane Wilkinson sistemske brijače i patrone",
+   "type": null,
+   "category": "njega tijela",
+   "price": null,
+   "offer": "do -30%"
+  },
+  {
+   "id": "bipa-114",
+   "page": 17,
+   "brand": "Fresh&Happy",
+   "name": "Tekući sapun",
+   "type": "Tekući sapun, odabrane vrste, 500 ml",
+   "category": "njega tijela",
+   "price": 1.45
+  },
+  {
+   "id": "bipa-115",
+   "page": 17,
+   "brand": "Melem",
+   "name": "Na odabrane Melem proizvode",
+   "type": null,
+   "category": "njega tijela",
+   "price": null,
+   "offer": "do -25%"
+  },
+  {
+   "id": "bipa-116",
+   "page": 17,
+   "brand": "Borotalco",
+   "name": "Na odabrane Borotalco dezodoranse",
+   "type": null,
+   "category": "njega tijela",
+   "price": null,
+   "offer": "do -25%"
+  },
+  {
+   "id": "bipa-117",
+   "page": 17,
+   "brand": "Biobaza",
+   "name": "Na odabrane Biobaza proizvode",
+   "type": null,
+   "category": "njega tijela",
+   "price": null,
+   "offer": "do -25%"
+  },
+  {
+   "id": "bipa-118",
+   "page": 18,
+   "brand": "Nivea",
+   "name": "Na odabrane Nivea Q10 proizvode za njegu lica",
+   "type": null,
+   "category": "njega lica",
+   "price": null,
+   "offer": "do -35%"
+  },
+  {
+   "id": "bipa-119",
+   "page": 18,
+   "brand": "Ziaja",
+   "name": "Na odabrane Ziaja proizvode za njegu lica",
+   "type": null,
+   "category": "njega lica",
+   "price": null,
+   "offer": "1+1 gratis",
+   "note": "proizvodi se mogu kombinirati, jeftiniji proizvod je gratis"
+  },
+  {
+   "id": "bipa-120",
+   "page": 18,
+   "brand": "Mixa",
+   "name": "Na odabrane Mixa proizvode za njegu lica",
+   "type": null,
+   "category": "njega lica",
+   "price": null,
+   "offer": "do -25%"
+  },
+  {
+   "id": "bipa-121",
+   "page": 18,
+   "brand": "L'Adria",
+   "name": "Na odabrane L'Adria proizvode za njegu lica",
+   "type": null,
+   "category": "njega lica",
+   "price": null,
+   "offer": "do -20%"
+  },
+  {
+   "id": "bipa-122",
+   "page": 18,
+   "brand": "Skintegra / Skinlick",
+   "name": "Na odabrane Skintegra i Skinlick proizvode",
+   "type": null,
+   "category": "njega lica",
+   "price": null,
+   "offer": "do -20%",
+   "note": "novo"
+  },
+  {
+   "id": "bipa-123",
+   "page": 18,
+   "brand": "La Piel",
+   "name": "Na odabrane La Piel proizvode za njegu lica i dekorativne kozmetike",
+   "type": null,
+   "category": "njega lica",
+   "price": null,
+   "offer": "do -20%"
+  },
+  {
+   "id": "bipa-124",
+   "page": 19,
+   "brand": "Manyo",
+   "name": "Pure",
+   "type": "Ulje za čišćenje lica, 200 ml",
+   "category": "njega lica",
+   "price": 23.45,
+   "note": "novo; korejska kozmetika"
+  },
+  {
+   "id": "bipa-125",
+   "page": 19,
+   "brand": "Etud",
+   "name": "Soon Jung",
+   "type": "Čistač za lice, 150 ml",
+   "category": "njega lica",
+   "price": 12.95,
+   "note": "novo; korejska kozmetika"
+  },
+  {
+   "id": "bipa-126",
+   "page": 19,
+   "brand": "Lagom",
+   "name": "PH",
+   "type": "Pjena za čišćenje lica, 120 ml",
+   "category": "njega lica",
+   "price": 14.95,
+   "note": "novo; korejska kozmetika"
+  },
+  {
+   "id": "bipa-127",
+   "page": 19,
+   "brand": "I'm From",
+   "name": "Rice",
+   "type": "Tonik za lice, 150 ml",
+   "category": "njega lica",
+   "price": 19.95,
+   "note": "novo; korejska kozmetika"
+  },
+  {
+   "id": "bipa-128",
+   "page": 19,
+   "brand": "Anua",
+   "name": "Azelaic Hyaluron",
+   "type": "Serum za lice, 30 ml",
+   "category": "njega lica",
+   "price": 25.95,
+   "note": "novo; korejska kozmetika"
+  },
+  {
+   "id": "bipa-129",
+   "page": 19,
+   "brand": "Arencia",
+   "name": "Vitamin C",
+   "type": "Serum za lice, 30 ml",
+   "category": "njega lica",
+   "price": 19.95,
+   "note": "novo; korejska kozmetika"
+  },
+  {
+   "id": "bipa-130",
+   "page": 19,
+   "brand": "Eqqualberry",
+   "name": "Vitamin",
+   "type": "Serum za lice, 30 ml",
+   "category": "njega lica",
+   "price": 24.95,
+   "note": "novo; korejska kozmetika"
+  },
+  {
+   "id": "bipa-131",
+   "page": 19,
+   "brand": "Iunik",
+   "name": "Beta-Glucan",
+   "type": "Serum za lice, 30 ml",
+   "category": "njega lica",
+   "price": 19.95,
+   "note": "novo; korejska kozmetika"
+  },
+  {
+   "id": "bipa-132",
+   "page": 19,
+   "brand": "Mary&May",
+   "name": "Tranexamic",
+   "type": "Okoloočna krema, 30 g",
+   "category": "njega lica",
+   "price": 14.95,
+   "note": "novo; korejska kozmetika"
+  },
+  {
+   "id": "bipa-133",
+   "page": 19,
+   "brand": "Dr.Althea",
+   "name": "PDRN Reju 5000",
+   "type": "Krema za lice, 20 g",
+   "category": "njega lica",
+   "price": 26.95,
+   "note": "novo; korejska kozmetika"
+  },
+  {
+   "id": "bipa-134",
+   "page": 19,
+   "brand": "Etude",
+   "name": "Soon Ju Barrier",
+   "type": "Krema za lice, 60 ml",
+   "category": "njega lica",
+   "price": 17.95,
+   "note": "novo; korejska kozmetika"
+  },
+  {
+   "id": "bipa-135",
+   "page": 19,
+   "brand": "Anua",
+   "name": "PDRN Hyalunic Acid 100",
+   "type": "Krema za lice, 60 ml",
+   "category": "njega lica",
+   "price": 28.95,
+   "note": "novo; korejska kozmetika"
+  },
+  {
+   "id": "bipa-136",
+   "page": 20,
+   "brand": "Medicube",
+   "name": "Na odabrane Medicube proizvode za njegu lica",
+   "type": null,
+   "category": "njega lica",
+   "price": null,
+   "offer": "do -20%"
+  },
+  {
+   "id": "bipa-137",
+   "page": 20,
+   "brand": "Purito",
+   "name": "Na odabrane Purito proizvode za njegu lica",
+   "type": null,
+   "category": "njega lica",
+   "price": null,
+   "offer": "do -20%"
+  },
+  {
+   "id": "bipa-138",
+   "page": 20,
+   "brand": "Hada Labo",
+   "name": "Na odabrane Hada Labo proizvode za njegu lica",
+   "type": null,
+   "category": "njega lica",
+   "price": null,
+   "offer": "do -20%",
+   "note": "novo"
+  },
+  {
+   "id": "bipa-139",
+   "page": 20,
+   "brand": "Beauty of Joseon",
+   "name": "Na odabrane Beauty of Joseon proizvode za njegu lica",
+   "type": null,
+   "category": "njega lica",
+   "price": null,
+   "offer": "do -20%"
+  },
+  {
+   "id": "bipa-140",
+   "page": 20,
+   "brand": "Razni",
+   "name": "Na odabrane korejske maske za lice",
+   "type": null,
+   "category": "njega lica",
+   "price": null,
+   "offer": "do -25%"
+  },
+  {
+   "id": "bipa-141",
+   "page": 20,
+   "brand": "COSRX",
+   "name": "Na odabrane COSRX proizvode za njegu lica",
+   "type": null,
+   "category": "njega lica",
+   "price": null,
+   "offer": "do -25%"
+  },
+  {
+   "id": "bipa-142",
+   "page": 21,
+   "brand": "Sensodyne",
+   "name": "Na odabrane Sensodyne proizvode",
+   "type": null,
+   "category": "ostalo",
+   "price": null,
+   "offer": "do -19%"
+  },
+  {
+   "id": "bipa-143",
+   "page": 21,
+   "brand": "Elmex",
+   "name": "Pasta za zube",
+   "type": "Pasta za zube, odabrane vrste, 75 ml",
+   "category": "ostalo",
+   "price": 4.25
+  },
+  {
+   "id": "bipa-144",
+   "page": 21,
+   "brand": "Tello",
+   "name": "Na odabrane Tello proizvode",
+   "type": null,
+   "category": "ostalo",
+   "price": null,
+   "offer": "do -40%"
+  },
+  {
+   "id": "bipa-145",
+   "page": 21,
+   "brand": "Colgate",
+   "name": "Na odabrane Colgate proizvode",
+   "type": null,
+   "category": "ostalo",
+   "price": null,
+   "offer": "do -30%"
+  },
+  {
+   "id": "bipa-146",
+   "page": 21,
+   "brand": "Waterpik",
+   "name": "Na odabrane Waterpik proizvode",
+   "type": null,
+   "category": "ostalo",
+   "price": null,
+   "offer": "do -25%"
+  },
+  {
+   "id": "bipa-147",
+   "page": 21,
+   "brand": "Oral B",
+   "name": "Na odabrane Oral B proizvode",
+   "type": null,
+   "category": "ostalo",
+   "price": null,
+   "offer": "do -25%"
+  },
+  {
+   "id": "bipa-148",
+   "page": 21,
+   "brand": "Himalaya",
+   "name": "Na odabrane Himalaya proizvode",
+   "type": null,
+   "category": "ostalo",
+   "price": null,
+   "offer": "do -30%"
+  },
+  {
+   "id": "bipa-149",
+   "page": 21,
+   "brand": "L'Angelica",
+   "name": "Pasta za zube",
+   "type": "Pasta za zube, odabrane vrste, 75 ml",
+   "category": "ostalo",
+   "price": 2.55
+  },
+  {
+   "id": "bipa-150",
+   "page": 21,
+   "brand": "Libresse",
+   "name": "Ultra Normal Duo",
+   "type": "Higijenski ulošci, 20/1",
+   "category": "ostalo",
+   "price": 2.15,
+   "note": "sjajna ponuda"
+  },
+  {
+   "id": "bipa-151",
+   "page": 21,
+   "brand": "Libresse",
+   "name": "Extra Complete 2u1",
+   "type": "Higijenski ulošci, 24/1",
+   "category": "ostalo",
+   "price": 1.75,
+   "note": "sjajna ponuda"
+  },
+  {
+   "id": "bipa-152",
+   "page": 21,
+   "brand": "Always",
+   "name": "Na odabrane Always higijenske i dnevne uloške",
+   "type": null,
+   "category": "ostalo",
+   "price": null,
+   "offer": "2+1 gratis"
+  },
+  {
+   "id": "bipa-153",
+   "page": 22,
+   "brand": "Oral B",
+   "name": "Vitality Pro",
+   "type": "Električna četkica, odabrane vrste",
+   "category": "ostalo",
+   "price": 31.85
+  },
+  {
+   "id": "bipa-154",
+   "page": 22,
+   "brand": "Oral B",
+   "name": "Pro Kids",
+   "type": "Električna četkica, Frozen",
+   "category": "dječje",
+   "price": 31.85
+  },
+  {
+   "id": "bipa-155",
+   "page": 22,
+   "brand": "Oral B",
+   "name": "iO S2",
+   "type": "Električna četkica, odabrane vrste",
+   "category": "ostalo",
+   "price": 63.75
+  },
+  {
+   "id": "bipa-156",
+   "page": 22,
+   "brand": "Oral B",
+   "name": "Zamjenski nastavci Gentle Care",
+   "type": "Zamjenski nastavci Gentle Care, 4 kom",
+   "category": "ostalo",
+   "price": 26.95
+  },
+  {
+   "id": "bipa-157",
+   "page": 22,
+   "brand": "Philips",
+   "name": "Sonicare",
+   "type": "Električna četkica HX7108/01",
+   "category": "ostalo",
+   "price": 69.95
+  },
+  {
+   "id": "bipa-158",
+   "page": 22,
+   "brand": "Philips",
+   "name": "Sonicare",
+   "type": "Električna četkica HX7110/01",
+   "category": "ostalo",
+   "price": 89.95
+  },
+  {
+   "id": "bipa-159",
+   "page": 22,
+   "brand": "Philips",
+   "name": "Sonicare",
+   "type": "Električna četkica HX7110/01",
+   "category": "ostalo",
+   "price": 34.95,
+   "note": "na slici Sonicare 2100"
+  },
+  {
+   "id": "bipa-160",
+   "page": 22,
+   "brand": "Philips",
+   "name": "Sonicare",
+   "type": "Zamjenski nastavci, HX6052/87",
+   "category": "ostalo",
+   "price": 19.95
+  },
+  {
+   "id": "bipa-161",
+   "page": 23,
+   "brand": "Proteini.si",
+   "name": "Na odabrane Proteini.si proizvode",
+   "type": null,
+   "category": "ostalo",
+   "price": null,
+   "offer": "do -20%"
+  },
+  {
+   "id": "bipa-162",
+   "page": 23,
+   "brand": "Mr. Brownie",
+   "name": "Brownie kolačić",
+   "type": "Odabrane vrste, 100G",
+   "category": "ostalo",
+   "price": 0.95,
+   "note": "sjajna ponuda"
+  },
+  {
+   "id": "bipa-163",
+   "page": 23,
+   "brand": "Lov",
+   "name": "Bites",
+   "type": "Odabrane vrste, 70G",
+   "category": "ostalo",
+   "price": 2.05
+  },
+  {
+   "id": "bipa-164",
+   "page": 23,
+   "brand": "True Dates",
+   "name": "Datulje",
+   "type": "Odabrane vrste, 100 g",
+   "category": "ostalo",
+   "price": 1.85
+  },
+  {
+   "id": "bipa-165",
+   "page": 23,
+   "brand": "Grancereale",
+   "name": "Na odabrane Grancereale kekse",
+   "type": null,
+   "category": "ostalo",
+   "price": null,
+   "offer": "do -20%"
+  },
+  {
+   "id": "bipa-166",
+   "page": 23,
+   "brand": "Teekanne",
+   "name": "Na odabrane Teekanne čajeve",
+   "type": null,
+   "category": "ostalo",
+   "price": null,
+   "offer": "do -25%"
+  },
+  {
+   "id": "bipa-167",
+   "page": 23,
+   "brand": "Kraš",
+   "name": "Na odabrane Kraš proizvode",
+   "type": null,
+   "category": "ostalo",
+   "price": null,
+   "offer": "do -25%"
+  },
+  {
+   "id": "bipa-168",
+   "page": 23,
+   "brand": "Boom Box",
+   "name": "Na odabrane Boom Box proizvode",
+   "type": null,
+   "category": "ostalo",
+   "price": null,
+   "offer": "do -25%"
+  },
+  {
+   "id": "bipa-169",
+   "page": 23,
+   "brand": "Gullon",
+   "name": "Na odabrane Gullon kekse bez dodatka šećera i glutena",
+   "type": null,
+   "category": "ostalo",
+   "price": null,
+   "offer": "do -20%"
+  },
+  {
+   "id": "bipa-170",
+   "page": 24,
+   "brand": "Violeta",
+   "name": "Na odabrane Violeta proizvode za bebe",
+   "type": null,
+   "category": "dječje",
+   "price": null,
+   "offer": "do -25%"
+  },
+  {
+   "id": "bipa-171",
+   "page": 24,
+   "brand": "Becutan",
+   "name": "Na odabrane Becutan proizvode za bebe",
+   "type": null,
+   "category": "dječje",
+   "price": null,
+   "offer": "do -20%"
+  },
+  {
+   "id": "bipa-172",
+   "page": 24,
+   "brand": "Avent",
+   "name": "Prsna ručna izdajalica s bočicom",
+   "type": "Prsna ručna izdajalica s bočicom",
+   "category": "dječje",
+   "price": 41.95
+  },
+  {
+   "id": "bipa-173",
+   "page": 24,
+   "brand": "Sudocrem",
+   "name": "Zaštitna krema",
+   "type": "Zaštitna krema, 125 g",
+   "category": "dječje",
+   "price": 6.65
+  },
+  {
+   "id": "bipa-174",
+   "page": 24,
+   "brand": "Frutek",
+   "name": "Voćna kašica za bebe",
+   "type": "Voćna kašica za bebe, odabrane vrste, 190 g",
+   "category": "dječje",
+   "price": 1.35
+  },
+  {
+   "id": "bipa-175",
+   "page": 24,
+   "brand": "HiPP",
+   "name": "Pur",
+   "type": "Zamjensko mlijeko, 2 ili 3, 500 g",
+   "category": "dječje",
+   "price": 9.55
+  },
+  {
+   "id": "bipa-176",
+   "page": 24,
+   "brand": "Lino",
+   "name": "Moj prvi flips",
+   "type": "25 g",
+   "category": "dječje",
+   "price": 1.35
+  },
+  {
+   "id": "bipa-177",
+   "page": 24,
+   "brand": "Plazma",
+   "name": "Na odabrane Plazma kekse",
+   "type": null,
+   "category": "dječje",
+   "price": null,
+   "offer": "do -20%"
+  },
+  {
+   "id": "bipa-178",
+   "page": 24,
+   "brand": "Melem",
+   "name": "Na odabrane Melem proizvode za bebe, djecu i mame",
+   "type": null,
+   "category": "dječje",
+   "price": null,
+   "offer": "do -25%"
+  },
+  {
+   "id": "bipa-179",
+   "page": 24,
+   "brand": "Pampers",
+   "name": "Na odabrane Pampers pelene gaćice i vlažne maramice",
+   "type": null,
+   "category": "dječje",
+   "price": null,
+   "offer": "do -50%"
+  },
+  {
+   "id": "bipa-180",
+   "page": 25,
+   "brand": "Whiskas",
+   "name": "Mokra hrana za mačke",
+   "type": "Mokra hrana za mačke, odabrane vrste, 4x8 g",
+   "category": "ostalo",
+   "price": 1.95
+  },
+  {
+   "id": "bipa-181",
+   "page": 25,
+   "brand": "Whiskas",
+   "name": "Mokra hrana za mačke",
+   "type": "Mokra hrana za mačke, odabrane vrste, 85 g",
+   "category": "ostalo",
+   "price": 0.65
+  },
+  {
+   "id": "bipa-182",
+   "page": 25,
+   "brand": "Proof",
+   "name": "Na odabranu Proof hranu za pse i mačke",
+   "type": null,
+   "category": "ostalo",
+   "price": null,
+   "offer": "do -30%",
+   "note": "novo"
+  },
+  {
+   "id": "bipa-183",
+   "page": 25,
+   "brand": "Cesar",
+   "name": "Mokra hrana za pse",
+   "type": "Mokra hrana za pse, odabrane vrste, 150 g",
+   "category": "ostalo",
+   "price": 1.2
+  },
+  {
+   "id": "bipa-184",
+   "page": 25,
+   "brand": "Gourmet",
+   "name": "Na odabranu Gourmet Gold mokru hranu za mačke",
+   "type": null,
+   "category": "ostalo",
+   "price": null,
+   "offer": "do -20%"
+  },
+  {
+   "id": "bipa-185",
+   "page": 26,
+   "brand": "Persil",
+   "name": "Deterdžent za pranje rublja",
+   "type": "Deterdžent za pranje rublja, prašak, gel, 4,95 kg, 4,5 l",
+   "category": "kućanstvo",
+   "price": 19.95,
+   "note": "sjajna ponuda"
+  },
+  {
+   "id": "bipa-186",
+   "page": 26,
+   "brand": "Lenor",
+   "name": "Omekšivač za rublje",
+   "type": "Omekšivač za rublje, odabrane vrste, 1,239 l",
+   "category": "kućanstvo",
+   "price": 3.65
+  },
+  {
+   "id": "bipa-187",
+   "page": 26,
+   "brand": "Violeta",
+   "name": "Na odabrane Violeta proizvode za čišćenje kućanstva",
+   "type": null,
+   "category": "kućanstvo",
+   "price": null,
+   "offer": "do -30%"
+  },
+  {
+   "id": "bipa-188",
+   "page": 26,
+   "brand": "Ariel",
+   "name": "Deterdžent za rublje",
+   "type": "Deterdžent za rublje, prašak, gel,kapsule, odabrane vrste, 1,65; 2,20kg; 1,35; 1,575, 1,80 l; 26, 30 kom",
+   "category": "kućanstvo",
+   "price": 9.75
+  },
+  {
+   "id": "bipa-189",
+   "page": 26,
+   "brand": "The Pink Stuff",
+   "name": "Na odabrane The Pink Stuff proizvode za čišćenje",
+   "type": null,
+   "category": "kućanstvo",
+   "price": null,
+   "offer": "do -25%"
+  },
+  {
+   "id": "bipa-190",
+   "page": 26,
+   "brand": "Perwoll",
+   "name": "Specijalni deterdžent za rublje",
+   "type": "Specijalni deterdžent za rublje, gel, odabrane vrste, 3L",
+   "category": "kućanstvo",
+   "price": 9.95,
+   "note": "sjajna ponuda"
+  },
+  {
+   "id": "bipa-191",
+   "page": 26,
+   "brand": "Čarli",
+   "name": "Na odabrane Čarli deterdžente za ručno pranje posuđa",
+   "type": null,
+   "category": "kućanstvo",
+   "price": null,
+   "offer": "do -25%"
+  },
+  {
+   "id": "bipa-192",
+   "page": 26,
+   "brand": "Arf",
+   "name": "Tekuće abrazivno sredstvo za čišćenje",
+   "type": "Tekuće abrazivno sredstvo za čišćenje, odabrane vrste, 400 ml",
+   "category": "kućanstvo",
+   "price": 1.55
+  },
+  {
+   "id": "bipa-193",
+   "page": 26,
+   "brand": "Bref",
+   "name": "Osvježivač WC školjke",
+   "type": "Osvježivač WC školjke, odabrane vrste, 2x50g",
+   "category": "kućanstvo",
+   "price": 2.75
+  },
+  {
+   "id": "bipa-194",
+   "page": 27,
+   "brand": "Finish",
+   "name": "do -35% na odabrana Finish sredstva za strojno pranje posuđa",
+   "type": null,
+   "category": "kućanstvo",
+   "price": null,
+   "offer": "do -35%"
+  },
+  {
+   "id": "bipa-195",
+   "page": 27,
+   "brand": "Dash",
+   "name": "do -40% na odabrane Dash proizvode",
+   "type": null,
+   "category": "kućanstvo",
+   "price": null,
+   "offer": "do -40%"
+  },
+  {
+   "id": "bipa-196",
+   "page": 27,
+   "brand": "Ornel",
+   "name": "do -30% na odabrane Ornel omekšivače",
+   "type": null,
+   "category": "kućanstvo",
+   "price": null,
+   "offer": "do -30%"
+  },
+  {
+   "id": "bipa-197",
+   "page": 27,
+   "brand": "Silan",
+   "name": "Omekšivač za rublje",
+   "type": "odabrane vrste, 1,1; 1,408 l",
+   "category": "kućanstvo",
+   "price": 2.95,
+   "note": "sjajna ponuda"
+  },
+  {
+   "id": "bipa-198",
+   "page": 27,
+   "brand": "Chanteclair",
+   "name": "do -20% na odabrane Chanteclair proizvode za čišćenje",
+   "type": null,
+   "category": "kućanstvo",
+   "price": null,
+   "offer": "do -20%"
+  },
+  {
+   "id": "bipa-199",
+   "page": 27,
+   "brand": "Likvi",
+   "name": "do -15% na odabrane Likvi proizvode za pranje posuđa",
+   "type": null,
+   "category": "kućanstvo",
+   "price": null,
+   "offer": "do -15%"
+  },
+  {
+   "id": "bipa-200",
+   "page": 27,
+   "brand": "Ecover",
+   "name": "do -15% na odabrane Ecover proizvode",
+   "type": null,
+   "category": "kućanstvo",
+   "price": null,
+   "offer": "do -15%"
+  },
+  {
+   "id": "bipa-201",
+   "page": 28,
+   "brand": "Somat",
+   "name": "Tablete, gel za pranje posuđa",
+   "type": "odabrane vrste, 80,88 kom, 2,06 l",
+   "category": "kućanstvo",
+   "price": 18.95,
+   "note": "sjajna ponuda; velika pakiranja; 1 pranje = 0,24; 0,22; 0,17 €"
+  },
+  {
+   "id": "bipa-202",
+   "page": 28,
+   "brand": "Frosch",
+   "name": "Tekući deterdžent aloe vera",
+   "type": "5 l, 75 pranja",
+   "category": "kućanstvo",
+   "price": 19.95,
+   "note": "sjajna ponuda; velika pakiranja; 1 pranje = 0,27 €"
+  },
+  {
+   "id": "bipa-203",
+   "page": 28,
+   "brand": "Jar",
+   "name": "Deterdžent za pranje posuđa lemon&lime",
+   "type": "2x660 ml",
+   "category": "kućanstvo",
+   "price": 4.45,
+   "note": "sjajna ponuda; velika pakiranja"
+  },
+  {
+   "id": "bipa-204",
+   "page": 28,
+   "brand": "Blista",
+   "name": "Vlažne maramice",
+   "type": "2+1, 150 kom",
+   "category": "kućanstvo",
+   "price": 2.45,
+   "note": "sjajna ponuda; velika pakiranja"
+  },
+  {
+   "id": "bipa-205",
+   "page": 28,
+   "brand": "Sanitar",
+   "name": "Osvježivač wc školjke flower",
+   "type": "3x40 g",
+   "category": "kućanstvo",
+   "price": 6.1,
+   "note": "1+1 gratis; cijena za 2 kom; velika pakiranja"
+  },
+  {
+   "id": "bipa-206",
+   "page": 28,
+   "brand": "KH7",
+   "name": "Duo Pack",
+   "type": "Odstranjivač mrlja i kamenca, 2x750 ml",
+   "category": "kućanstvo",
+   "price": 6.25,
+   "note": "sjajna ponuda; super ponuda; velika pakiranja"
+  },
+  {
+   "id": "bipa-207",
+   "page": 29,
+   "brand": "Zewa",
+   "name": "Exclusive Almond Milk",
+   "type": "Toaletni papir, 8/1, 4-slojni",
+   "category": "kućanstvo",
+   "price": 3.9
+  },
+  {
+   "id": "bipa-208",
+   "page": 29,
+   "brand": "Zewa",
+   "name": "Extra Long",
+   "type": "Kuhinjske role, 2-slojne",
+   "category": "kućanstvo",
+   "price": 3.45,
+   "note": "1+1 gratis; cijena za 2 kom"
+  },
+  {
+   "id": "bipa-209",
+   "page": 29,
+   "brand": "Braun",
+   "name": "do -20% na odabrane Braun proizvode",
+   "type": null,
+   "category": "ostalo",
+   "price": null,
+   "offer": "do -20%"
+  },
+  {
+   "id": "bipa-210",
+   "page": 29,
+   "brand": "Revlon",
+   "name": "do -20% na odabrane Revlon proizvode",
+   "type": null,
+   "category": "kosa",
+   "price": null,
+   "offer": "do -20%"
+  },
+  {
+   "id": "bipa-211",
+   "page": 29,
+   "brand": "Vileda",
+   "name": "do -30% na odabrane Vileda proizvode za čišćenje",
+   "type": null,
+   "category": "kućanstvo",
+   "price": null,
+   "offer": "do -30%"
+  },
+  {
+   "id": "bipa-212",
+   "page": 29,
+   "brand": "Glade",
+   "name": "do -25% na odabrane Glade osvježivače prostora",
+   "type": null,
+   "category": "kućanstvo",
+   "price": null,
+   "offer": "do -25%"
+  },
+  {
+   "id": "bipa-213",
+   "page": 29,
+   "brand": "Airwick",
+   "name": "do -20% na odabrane Airwick osvježivače prostora",
+   "type": null,
+   "category": "kućanstvo",
+   "price": null,
+   "offer": "do -20%"
+  },
+  {
+   "id": "bipa-214",
+   "page": 29,
+   "brand": "Vigo",
+   "name": "Krpa mikrofibra za prozore",
+   "type": "1/1",
+   "category": "kućanstvo",
+   "price": 0.95
+  },
+  {
+   "id": "bipa-215",
+   "page": 29,
+   "brand": "Ohropax",
+   "name": "Color",
+   "type": "Čepići za uši, 8/1",
+   "category": "ostalo",
+   "price": 4.95,
+   "note": "sjajna ponuda"
+  },
+  {
+   "id": "bipa-216",
+   "page": 29,
+   "brand": "Violeta",
+   "name": "Osvježivač prostora i tkanina",
+   "type": "Mystic/Gold, 480 ml",
+   "category": "kućanstvo",
+   "price": 3.45,
+   "note": "novo"
+  },
+  {
+   "id": "bipa-217",
+   "page": 30,
+   "brand": "Syoss",
+   "name": "Lak/pjena za kosu",
+   "type": "odabrane vrste, 300/250 ml",
+   "category": "kosa",
+   "price": 6.25,
+   "card_offer": "-25% uz BIPACard"
+  },
+  {
+   "id": "bipa-218",
+   "page": 30,
+   "brand": "Syoss",
+   "name": "do -25% na odabrane Syoss Styling proizvode za kosu",
+   "type": null,
+   "category": "kosa",
+   "price": null,
+   "offer": "do -25%",
+   "card_offer": "do -25% uz BIPACard",
+   "note": "BIPACard popust"
+  },
+  {
+   "id": "bipa-219",
+   "page": 30,
+   "brand": "Nivea",
+   "name": "do -35% na odabrane Nivea čistače za lice",
+   "type": null,
+   "category": "njega lica",
+   "price": null,
+   "offer": "do -35%",
+   "card_offer": "do -35% uz BIPACard",
+   "note": "BIPACard popust"
+  },
+  {
+   "id": "bipa-220",
+   "page": 30,
+   "brand": "Ziaja",
+   "name": "do -50% na odabrane Ziaja proizvode za njegu usana",
+   "type": null,
+   "category": "njega lica",
+   "price": null,
+   "offer": "do -50%",
+   "card_offer": "do -50% uz BIPACard",
+   "note": "BIPACard popust"
+  },
+  {
+   "id": "bipa-221",
+   "page": 30,
+   "brand": "Lombard",
+   "name": "Buffer 6 lica",
+   "type": "Rašpica za nokte",
+   "category": "ostalo",
+   "price": 4.75,
+   "card_offer": "-35% uz BIPACard"
+  },
+  {
+   "id": "bipa-222",
+   "page": 30,
+   "brand": "Aura",
+   "name": "Bite Block",
+   "type": "Tretman protiv grickanja noktiju",
+   "category": "ostalo",
+   "price": 7.65,
+   "card_offer": "-30% uz BIPACard"
+  },
+  {
+   "id": "bipa-223",
+   "page": 30,
+   "brand": "Libresse",
+   "name": "Maxi Goodnight Clip Duo",
+   "type": "Higijenski ulošci, 20/1",
+   "category": "ostalo",
+   "price": 3.95,
+   "card_offer": "-38% uz BIPACard"
+  },
+  {
+   "id": "bipa-224",
+   "page": 30,
+   "brand": "Ambi Pur",
+   "name": "Refill, flower/gold orchid",
+   "type": "2x20 ml",
+   "category": "kućanstvo",
+   "price": 10.15,
+   "card_offer": "-35% uz BIPACard"
+  },
+  {
+   "id": "bipa-225",
+   "page": 30,
+   "brand": "Philips",
+   "name": "IPL LUMEASC1997/00",
+   "type": null,
+   "category": "ostalo",
+   "price": 429.0,
+   "card_offer": "-40% uz BIPACard"
+  },
+  {
+   "id": "bipa-226",
+   "page": 30,
+   "brand": "Bioshout",
+   "name": "Sprej za odstranjivanje mrlja",
+   "type": "500 ml",
+   "category": "kućanstvo",
+   "price": 6.45,
+   "card_offer": "-20% uz BIPACard"
+  },
+  {
+   "id": "bipa-227",
+   "page": 30,
+   "brand": "Frosch",
+   "name": "Za čišćenje i odmašćivanje, aktiv soda",
+   "type": "500 ml",
+   "category": "kućanstvo",
+   "price": 3.25,
+   "card_offer": "-15% uz BIPACard"
+  },
+  {
+   "id": "bipa-228",
+   "page": 30,
+   "brand": "Super Jon",
+   "name": "Alkohol+ocat",
+   "type": "650 ml",
+   "category": "kućanstvo",
+   "price": 2.05,
+   "card_offer": "-20% uz BIPACard"
+  },
+  {
+   "id": "bipa-229",
+   "page": 31,
+   "brand": "Fa",
+   "name": "do -35% na odabrane Fa pjene za kupanje",
+   "type": null,
+   "category": "njega tijela",
+   "price": null,
+   "offer": "do -35%",
+   "card_offer": "do -35% uz BIPACard",
+   "note": "BIPACard popust"
+  },
+  {
+   "id": "bipa-230",
+   "page": 31,
+   "brand": "Gillette",
+   "name": "King C",
+   "type": "Gel za pranje lica i brade, 350 ml",
+   "category": "muška njega",
+   "price": 11.4,
+   "card_offer": "-25% uz BIPACard"
+  },
+  {
+   "id": "bipa-231",
+   "page": 31,
+   "brand": "Ziaja",
+   "name": "Piling za tijelo, baltic home",
+   "type": "300 ml",
+   "category": "njega tijela",
+   "price": 6.9,
+   "card_offer": "-30% uz BIPACard"
+  },
+  {
+   "id": "bipa-232",
+   "page": 31,
+   "brand": "Tiziana Terenzi",
+   "name": "Kirke",
+   "type": "Eau de parfum, 100 ml",
+   "category": "parfemi",
+   "price": 199.4,
+   "card_offer": "-30% uz BIPACard"
+  },
+  {
+   "id": "bipa-233",
+   "page": 31,
+   "brand": "Avent",
+   "name": "Bočica čarobna mini, roza ili plava",
+   "type": "200ml",
+   "category": "dječje",
+   "price": 8.55,
+   "card_offer": "-25% uz BIPACard"
+  },
+  {
+   "id": "bipa-234",
+   "page": 31,
+   "brand": "N.A.",
+   "name": "do -15% na odabrane N.A. voćne prutiće",
+   "type": null,
+   "category": "ostalo",
+   "price": null,
+   "offer": "do -15%",
+   "card_offer": "do -15% uz BIPACard",
+   "note": "BIPACard popust"
+  },
+  {
+   "id": "bipa-235",
+   "page": 31,
+   "brand": "Subrina",
+   "name": "Butter Colour",
+   "type": "boja za kosu, odabrane nijanse",
+   "category": "kosa",
+   "price": null,
+   "offer": "-35%",
+   "note": "ušteda ekskluzivno uz mojaBIPA aplikaciju"
+  },
+  {
+   "id": "bipa-236",
+   "page": 31,
+   "brand": "Adaktar",
+   "name": "Laminator",
+   "type": "gel za obrve",
+   "category": "šminka",
+   "price": null,
+   "offer": "dodatnih -15%",
+   "note": "ušteda ekskluzivno uz mojaBIPA aplikaciju"
+  },
+  {
+   "id": "bipa-237",
+   "page": 31,
+   "brand": "Golden Tree",
+   "name": "Night Time Burn",
+   "type": "30/1",
+   "category": "ostalo",
+   "price": null,
+   "offer": "-35%",
+   "note": "ušteda ekskluzivno uz mojaBIPA aplikaciju"
+  },
+  {
+   "id": "bipa-238",
+   "page": 31,
+   "brand": "Nivea",
+   "name": "Deo",
+   "type": "na odabrane proizvode",
+   "category": "njega tijela",
+   "price": null,
+   "offer": "do -30%",
+   "note": "ušteda ekskluzivno uz mojaBIPA aplikaciju"
+  },
+  {
+   "id": "bipa-239",
+   "page": 32,
+   "brand": "Look by Bipa",
+   "name": "Color Matte",
+   "type": "Ruž za usne, odabrane nijanse",
+   "category": "šminka",
+   "price": 3.45,
+   "note": "BIPA marka"
+  },
+  {
+   "id": "bipa-240",
+   "page": 32,
+   "brand": "Look by Bipa",
+   "name": "Color Intense",
+   "type": "Olovka za usne, odabrane nijanse",
+   "category": "šminka",
+   "price": 1.95,
+   "note": "BIPA marka"
+  },
+  {
+   "id": "bipa-241",
+   "page": 32,
+   "brand": "Look by Bipa",
+   "name": "Melting Cream",
+   "type": "Kremasto rumenilo, odabrane nijanse",
+   "category": "šminka",
+   "price": 3.25,
+   "note": "BIPA marka"
+  },
+  {
+   "id": "bipa-242",
+   "page": 32,
+   "brand": "Look by Bipa",
+   "name": "Marvellous Volume Extra Black",
+   "type": "Maskara za trepavice",
+   "category": "šminka",
+   "price": 3.95,
+   "note": "BIPA marka"
+  },
+  {
+   "id": "bipa-243",
+   "page": 32,
+   "brand": "Look by Bipa",
+   "name": "Compact",
+   "type": "Bronzer za lice, odabrane nijanse",
+   "category": "šminka",
+   "price": 3.6,
+   "note": "BIPA marka"
+  },
+  {
+   "id": "bipa-244",
+   "page": 32,
+   "brand": "Look by Bipa",
+   "name": "Spužvica za nanošenje šminke",
+   "type": null,
+   "category": "šminka",
+   "price": 3.3,
+   "note": "BIPA marka"
+  },
+  {
+   "id": "bipa-245",
+   "page": 32,
+   "brand": "Look by Bipa",
+   "name": "Grickalica za nokte, mala",
+   "type": null,
+   "category": "ostalo",
+   "price": 1.95,
+   "note": "BIPA marka"
+  },
+  {
+   "id": "bipa-246",
+   "page": 32,
+   "brand": "Look by Bipa",
+   "name": "Pinceta s nakošenim vrhom",
+   "type": null,
+   "category": "ostalo",
+   "price": 1.95,
+   "note": "BIPA marka"
+  },
+  {
+   "id": "bipa-247",
+   "page": 32,
+   "brand": "Look by Bipa",
+   "name": "Soft+Easy",
+   "type": "Odstranjivač laka za nokte, 150 ml",
+   "category": "šminka",
+   "price": 2.3,
+   "note": "BIPA marka"
+  },
+  {
+   "id": "bipa-248",
+   "page": 33,
+   "brand": "Xiaomi",
+   "name": "Vacuum Cleaner P30 EU 70302",
+   "type": null,
+   "category": "ostalo",
+   "price": 89.95,
+   "card_offer": "62,95 € uz BIPACard"
+  },
+  {
+   "id": "bipa-249",
+   "page": 33,
+   "brand": "Xiaomi",
+   "name": "do -35% na Xiaomi proizvode uz mojaBIPA aplikaciju, BIPACard i BCdigital karticu",
+   "type": null,
+   "category": "ostalo",
+   "price": null,
+   "offer": "do -35%",
+   "note": "od 15.10. do 30.12.2026."
+  },
+  {
+   "id": "bipa-250",
+   "page": 34,
+   "brand": "L'Oréal",
+   "name": "do -30% na odabrane L'Oréal proizvode",
+   "type": null,
+   "category": "ostalo",
+   "price": null,
+   "offer": "do -30%",
+   "note": "Brend Trend"
+  },
+  {
+   "id": "bipa-251",
+   "page": 34,
+   "brand": "Bruno Banani / David Beckham",
+   "name": "do -30% na odabrane Bruno Banani i David Beckham mirise",
+   "type": null,
+   "category": "parfemi",
+   "price": null,
+   "offer": "do -30%",
+   "note": "Brand days; od 17.12. do 23.12.2026."
+  },
+  {
+   "id": "bipa-252",
+   "page": 35,
+   "brand": "Disimi",
+   "name": "do -30% na odabranu Disimi zimsku kolekciju",
+   "type": null,
+   "category": "ostalo",
+   "price": null,
+   "offer": "do -30%"
+  },
+  {
+   "id": "bipa-253",
+   "page": 35,
+   "brand": "Nur Die",
+   "name": "do -30% na odabrane Nur Die proizvode",
+   "type": null,
+   "category": "ostalo",
+   "price": null,
+   "offer": "do -30%"
+  },
+  {
+   "id": "bipa-254",
+   "page": 35,
+   "brand": "Adda Collins, Lil Big, Zeen",
+   "name": "do -15% na odabrane Adda Collins, Lil Big i Zeen proizvode",
+   "type": null,
+   "category": "ostalo",
+   "price": null,
+   "offer": "do -15%"
+  },
+  {
+   "id": "bipa-255",
+   "page": 36,
+   "brand": "",
+   "name": "do -30% na odabrane božićne proizvode",
+   "type": null,
+   "category": "dom i blagdani",
+   "price": null,
+   "offer": "do -30%",
+   "note": "od 10.12.2026. do 7.1.2027."
+  },
+  {
+   "id": "bipa-256",
+   "page": 36,
+   "brand": "Police",
+   "name": "To Be Born To Shine Woman",
+   "type": "Eau de toilette, 40 ml",
+   "category": "parfemi",
+   "price": 8.0,
+   "note": "rasprodaja; dostupno u odabranim BIPA poslovnicama"
+  },
+  {
+   "id": "bipa-257",
+   "page": 36,
+   "brand": "Police",
+   "name": "To Be Born To Shine Man",
+   "type": "Eau de toilette, 40 ml",
+   "category": "parfemi",
+   "price": 9.0,
+   "note": "rasprodaja; dostupno u odabranim BIPA poslovnicama"
+  },
+  {
+   "id": "bipa-258",
+   "page": 36,
+   "brand": "Clean",
+   "name": "Air",
+   "type": "Eau de parfum, 30 ml",
+   "category": "parfemi",
+   "price": 14.0,
+   "note": "rasprodaja; dostupno u odabranim BIPA poslovnicama"
+  },
+  {
+   "id": "bipa-259",
+   "page": 36,
+   "brand": "Naomi Campbell",
+   "name": "Here To Stay W",
+   "type": "Eau de toilette, 30 ml",
+   "category": "parfemi",
+   "price": 22.0,
+   "note": "rasprodaja"
+  },
+  {
+   "id": "bipa-260",
+   "page": 36,
+   "brand": "Bruno Banani",
+   "name": "Summer Le F",
+   "type": "Eau de toilette spray, 40 ml",
+   "category": "parfemi",
+   "price": 24.0,
+   "note": "rasprodaja; dostupno u odabranim BIPA poslovnicama"
+  },
+  {
+   "id": "bipa-261",
+   "page": 36,
+   "brand": "Pepe Jeans",
+   "name": "& Tonic For Him",
+   "type": "Eau de parfum, 100 ml",
+   "category": "parfemi",
+   "price": 37.0,
+   "note": "rasprodaja"
+  },
+  {
+   "id": "bipa-262",
+   "page": 37,
+   "brand": "",
+   "name": "-30% na proizvode za njegu lica i setove",
+   "type": null,
+   "category": "njega lica",
+   "price": null,
+   "offer": "-30%",
+   "note": "Happy vikend od 10.12. do 13.12.2026.; uz kupnju iznad 6 €"
+  },
+  {
+   "id": "bipa-263",
+   "page": 37,
+   "brand": "Hugo Boss",
+   "name": "Alive Woman",
+   "type": "Eau de parfum, 30 ml, + body losion, 50 ml",
+   "category": "poklon setovi",
+   "price": 46.25,
+   "note": "izdvajamo; Happy vikend -30%"
+  }
+ ],
+ "price_note": "Cijene su trenutne cijene iz letka (EUR). Stare (sidrene) cijene i postotci popusta namjerno nisu uključeni."
+}
