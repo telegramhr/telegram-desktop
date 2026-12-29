@@ -9,8 +9,15 @@ $hep_asset = static function (string $file) use ($assets): string {
 };
 
 // The Korlat illustration stays unversioned so it keeps matching the preload URL in index.php.
-// Every photo on the page (cards, dialog, video poster) is a crop of this one image.
+// Card and dialog photos (and the poster of a video set in the admin) are crops of this one image.
 $hep_image = $assets . '/korlat.webp';
+
+// The bundled video plays until a video URL is set in the admin; without either, the sample story is shown.
+if ($hep['video']['url'] === '' && file_exists(__DIR__ . '/assets/hep.mp4')) {
+    $hep['video']['url']    = $hep_asset('hep.mp4');
+    $hep['video']['poster'] = $hep_asset('hep-poster.webp');
+    $hep['video']['title']  = 'Voda i sunce: HE Dubrava';
+}
 ?>
 <div class="hep-landing">
     <?php include __DIR__ . '/template-parts/header.php'; ?>

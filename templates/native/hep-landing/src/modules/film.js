@@ -46,11 +46,12 @@ function renderVideo(host, video, autoplay) {
   el.playsInline = true;
   el.autoplay = autoplay;
   el.preload = "metadata";
+  if (video.poster) el.poster = video.poster;
   el.setAttribute("aria-label", video.title);
   host.append(el);
 }
 
-/** Ogledna priča: prikazuje se dok u inc/data.php nije upisan URL videa. */
+/** Ogledna priča: prikazuje se samo kad nema ni videa iz admina ni priloženog videa. */
 function renderPreview(host, data, titleId) {
   const { slides } = data.video;
   if (!slides.length) return;

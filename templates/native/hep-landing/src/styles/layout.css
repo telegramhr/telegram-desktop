@@ -190,6 +190,10 @@
     border: 0;
     background: #00192e;
   }
+  /* Uspravni kadar u širokom okviru: položaj drži ljude među panelima. */
+  .film .film-poster {
+    object-position: center 58%;
+  }
   .film span {
     position: absolute;
     inset: 0;
@@ -335,7 +339,7 @@
     }
     .inline video {
       aspect-ratio: 9 / 16;
-      background: #00192e;
+      background: none; /* tamna podloga se vidi kao crta na rubu zbog zaokruživanja piksela */
       object-fit: contain;
     }
     footer {

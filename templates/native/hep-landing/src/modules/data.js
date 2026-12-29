@@ -1,11 +1,12 @@
 import { isSafeUrl } from "./dom.js";
 
-const EMPTY = { image: "", spots: [], video: { url: "", title: "", slides: [] } };
+const EMPTY = { image: "", spots: [], video: { url: "", poster: "", title: "", slides: [] } };
 
 function parseVideo(video) {
   if (!video || typeof video !== "object") return EMPTY.video;
   return {
     url: isSafeUrl(video.url) ? video.url : "",
+    poster: isSafeUrl(video.poster) ? video.poster : "",
     title: typeof video.title === "string" ? video.title : "",
     slides: Array.isArray(video.slides) ? video.slides : [],
   };

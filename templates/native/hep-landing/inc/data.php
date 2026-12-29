@@ -12,7 +12,8 @@
  * Članci (stories) i video unose se u adminu: Native oprema → tabovi "Članci" i "Video"
  * (inc/acf.php). Kartica članka iz admina prikazuje sliku članka (s portala ili ručno odabranu);
  * izrez ilustracije koristi se samo za ogledne kartice i kad članak nema sliku. Dok u adminu nema nijednog članka, prikazuju se ogledni $hep_stories ispod
- * s privremenim HEP poveznicama; dok nema videa, prikazuje se ogledna priča (slides).
+ * s privremenim HEP poveznicama; dok nema videa, prikazuje se priloženi video
+ * assets/hep.mp4 s posterom assets/hep-poster.webp (postavlja content.php).
  *
  * Interaktivne točke (spots):
  *  - id        stabilni slug; koristi ga gumb na ilustraciji (.spot-<id>) i ogledna priča
@@ -23,7 +24,9 @@
  *
  * Video:
  *  - url     URL vertikalnog videa 9:16 iz admina: MP4 datoteka ili YouTube poveznica (watch, shorts, youtu.be).
- *            Dok je prazan, prikazuje se ogledna priča (slides).
+ *            Dok je prazan, prikazuje se priloženi assets/hep.mp4, a bez njega ogledna priča (slides).
+ *  - poster  slika prije pokretanja; samo za priloženi video (inače ilustracija Korlata)
+ *  - title   naziv videa za čitače ekrana
  *  - slides  koraci ogledne priče; tekst se uzima iz točke `spot`, `position` je background-position postera
  */
 
@@ -89,7 +92,8 @@ $hep_spots = [
 
 $hep_video = [
     'url'    => hep_landing_video_url($hep_post_id),
-    'title'  => 'Korlat izbliza',
+    'poster' => '',
+    'title'  => 'Pogledaj priču',
     'slides' => [
         ['title' => 'Energija sunca', 'spot' => 'solar', 'position' => 'center'],
         ['title' => 'Snaga vjetra',   'spot' => 'wind',  'position' => '70% center'],
