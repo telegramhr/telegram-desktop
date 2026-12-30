@@ -3387,6 +3387,111 @@ random : Nasumično',
             return $fields;
         }
     }
+    // HEP landing (native hep-landing): tabovi "Članci" i "Video", vidljivi samo kad je Template = hep-landing/index.
+    // Nazivi polja dolaze iz inc/acf.php.
+    require_once dirname(__DIR__) . '/templates/native/hep-landing/inc/acf.php';
+    if (!function_exists('tg_hep_landing_fields')) {
+        function tg_hep_landing_fields() {
+            $when_template = array(
+                array(
+                    array('field' => 'field_5cd92649b827c', 'operator' => '==', 'value' => HEP_LANDING_TEMPLATE),
+                ),
+            );
+            $tab = static function ($key, $label) use ($when_template) {
+                return array(
+                    'key' => 'field_hep_landing_tab_' . $key,
+                    'label' => $label,
+                    'name' => '',
+                    'type' => 'tab',
+                    'conditional_logic' => $when_template,
+                    'placement' => 'top',
+                    'endpoint' => 0,
+                );
+            };
+            $repeater = 'field_hep_landing_clanci';
+
+            return array(
+                $tab('clanci', 'Članci'),
+                array(
+                    'key' => $repeater,
+                    'label' => 'Članci',
+                    'name' => HEP_LANDING_STORIES,
+                    'type' => 'repeater',
+                    'instructions' => 'Kartice u sekciji "Budućnost je već ovdje". Dizajn je rađen za tri članka. Redoslijed ovdje = redoslijed na stranici. Dok nije unesen nijedan članak, prikazuju se ogledne kartice s privremenim poveznicama.',
+                    'required' => 0,
+                    'conditional_logic' => $when_template,
+                    'layout' => 'block',
+                    'button_label' => 'Dodaj članak',
+                    'collapsed' => $repeater . '_title',
+                    'min' => 0,
+                    'max' => 0,
+                    'sub_fields' => array(
+                        array(
+                            'key' => $repeater . '_url',
+                            'label' => 'URL članka',
+                            'name' => 'url',
+                            'type' => 'url',
+                            'instructions' => 'Zalijepi link — naslov, opis i slika povuku se automatski.',
+                            'required' => 1,
+                            'placeholder' => 'https://www.telegram.hr/...',
+                            'parent_repeater' => $repeater,
+                        ),
+                        array(
+                            'key' => $repeater . '_title',
+                            'label' => 'Naslov',
+                            'name' => 'title',
+                            'type' => 'text',
+                            'required' => 1,
+                            'parent_repeater' => $repeater,
+                        ),
+                        array(
+                            'key' => $repeater . '_description',
+                            'label' => 'Opis',
+                            'name' => 'description',
+                            'type' => 'textarea',
+                            'required' => 0,
+                            'rows' => 3,
+                            'new_lines' => '',
+                            'parent_repeater' => $repeater,
+                        ),
+                        array(
+                            'key' => $repeater . '_ogimage',
+                            'label' => 'Slika s portala',
+                            'name' => 'og_image',
+                            'type' => 'url',
+                            'instructions' => 'Popunjava se automatski iz URL-a članka.',
+                            'required' => 0,
+                            'parent_repeater' => $repeater,
+                        ),
+                        array(
+                            'key' => $repeater . '_image',
+                            'label' => 'Druga slika (neobavezno)',
+                            'name' => 'image',
+                            'type' => 'image',
+                            'instructions' => 'Ako se postavi, koristi se umjesto slike s portala.',
+                            'required' => 0,
+                            'return_format' => 'id',
+                            'preview_size' => 'medium',
+                            'library' => 'all',
+                            'parent_repeater' => $repeater,
+                        ),
+                    ),
+                ),
+                $tab('video', 'Video'),
+                array(
+                    'key' => 'field_hep_landing_video',
+                    'label' => 'Link na video',
+                    'name' => HEP_LANDING_VIDEO,
+                    'type' => 'url',
+                    'instructions' => 'Vertikalni video (9:16) za sekciju "Pogledaj priču": YouTube poveznica (i Shorts) ili izravan URL MP4 datoteke. Dok je polje prazno, prikazuje se priloženi HEP video (HE Dubrava).',
+                    'required' => 0,
+                    'conditional_logic' => $when_template,
+                    'placeholder' => 'https://www.youtube.com/shorts/... ili https://.../video.mp4',
+                ),
+            );
+        }
+    }
+
     // Autofill naslova/opisa/slike iz URL-a članka (AJAX + og: tagovi).
     require_once __DIR__ . '/advent-borko.php';
 
@@ -3457,7 +3562,7 @@ random : Nasumično',
                 'layout' => 'vertical',
                 'save_other_choice' => 0,
             ),
-        ), tg_advent_borko_fields()),
+        ), tg_advent_borko_fields(), tg_hep_landing_fields()),
         'location' => array(
             array(
                 array(

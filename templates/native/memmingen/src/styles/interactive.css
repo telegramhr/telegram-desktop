@@ -1,0 +1,740 @@
+/* 11 Događanja: crossfade carousel */
+.mm-events {
+  background: var(--mm-forest);
+  color: var(--mm-cream);
+  padding-block: 56px;
+}
+
+.mm-events__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  max-width: 1078px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.mm-events__head .mm-body {
+  max-width: 817px;
+  color: #faf6eed9;
+}
+
+.mm-carousel {
+  position: relative;
+  margin-top: 32px;
+  aspect-ratio: 350 / 525;
+  overflow: hidden;
+  background: #000;
+}
+
+.mm-carousel__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease-in-out, visibility 0s linear 0.6s;
+}
+
+.mm-carousel__slide.is-active {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.6s ease-in-out, visibility 0s;
+}
+
+.mm-carousel__slide > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mm-carousel__slide::after {
+  content: "";
+  position: absolute;
+  inset: 9.5% 0 0;
+  background: linear-gradient(to bottom, #0000 0%, #000 73.313%);
+}
+
+.mm-carousel__text {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 24px;
+  width: min(302px, 100% - 48px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.mm-carousel__title {
+  font-size: clamp(28px, 22.06px + 1.524vw, 44px);
+  font-weight: 400;
+  line-height: 1.19;
+  letter-spacing: -0.02em;
+}
+
+.mm-carousel__arrow {
+  position: absolute;
+  z-index: 2;
+  top: 32.4%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #2f2f2f99;
+  transform: translateY(-50%);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.mm-carousel__arrow:hover {
+  background: #2f2f2fcc;
+}
+
+.mm-carousel__arrow img {
+  width: 30px;
+  height: 30px;
+}
+
+.mm-carousel__arrow--prev { left: 12px; }
+.mm-carousel__arrow--next { right: 12px; }
+
+.mm-carousel__arrow--prev img {
+  transform: scaleX(-1);
+}
+
+@media (min-width: 900px) {
+  .mm-events {
+    padding-block: 100px;
+  }
+
+  .mm-carousel {
+    margin-top: 62px;
+    aspect-ratio: 1312 / 891;
+  }
+
+  .mm-carousel__slide::after {
+    inset: 45.7% 0 0;
+  }
+
+  .mm-carousel__text {
+    bottom: clamp(32px, 6vw, 87px);
+    width: min(947px, 100% - 240px);
+  }
+
+  .mm-carousel__arrow {
+    top: 45.7%;
+    width: 48px;
+    height: 48px;
+  }
+
+  .mm-carousel__arrow img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .mm-carousel__arrow--prev { left: 32px; }
+  .mm-carousel__arrow--next { right: 32px; }
+}
+
+/* 12 Godišnja doba: fotografije, vremenska crta s ručicom, tekst. */
+.mm-seasons {
+  background: var(--mm-sand);
+  padding-block: 40px;
+}
+
+.mm-seasons__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  text-align: center;
+}
+
+.mm-seasons__head .mm-body {
+  max-width: 706px;
+}
+
+/* Aktivni panel je display: contents, pa su fotke i tekst izravna djeca grida
+   i na mobitelu vremenska crta može stati između njih. */
+.mm-season {
+  display: grid;
+  grid-template-areas: "photos" "timeline" "text";
+  row-gap: 40px;
+  margin-top: 40px;
+}
+
+.mm-season__panels,
+.mm-season__panel.is-active {
+  display: contents;
+}
+
+.mm-season__panel[hidden] {
+  display: none;
+}
+
+.mm-season__panel.is-active > * {
+  animation: mm-fade 0.45s ease-in-out;
+}
+
+.mm-season__photos {
+  grid-area: photos;
+  position: relative;
+  padding-bottom: 24.3%;
+}
+
+.mm-season__main {
+  position: relative;
+  aspect-ratio: 350 / 400;
+}
+
+.mm-season__main > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mm-season__main::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, #141a1700 55%, #141a17a6 100%);
+}
+
+.mm-season__overlay {
+  position: absolute;
+  z-index: 1;
+  left: 16px;
+  bottom: 16px;
+  font-size: clamp(40px, 28.11px + 3.048vw, 72px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--mm-cream);
+}
+
+.mm-season__small {
+  position: absolute;
+  z-index: 2;
+  left: 60.57%;
+  top: 0;
+  /* margin-top u % računa se od širine: 310 px od vrha glavne fotke 350 × 400. */
+  margin-top: calc(100% * 310 / 350);
+  width: 37.14%;
+}
+
+.mm-season__small img {
+  width: 100%;
+  aspect-ratio: 130 / 150;
+  object-fit: cover;
+  border: 10px solid var(--mm-sand);
+}
+
+.mm-season__small figcaption {
+  margin-top: 10px;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--mm-stone);
+}
+
+.mm-season__text {
+  grid-area: text;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mm-season__text .mm-label {
+  padding-bottom: 16px;
+  border-bottom: 1px solid #1f1c1933;
+}
+
+.mm-season__title {
+  font-size: clamp(40px, 28.11px + 3.048vw, 72px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.mm-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mm-tags li {
+  padding: 7px 14px;
+  border: 1px solid var(--mm-pine);
+  border-radius: 20px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--mm-pine);
+}
+
+.mm-timeline {
+  grid-area: timeline;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  user-select: none;
+}
+
+.mm-timeline__hint {
+  color: #6b645bcc;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+.mm-timeline__track {
+  --handle: 12.5%;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: 3px;
+  padding-inline: 1px;
+}
+
+.mm-timeline__track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 29px;
+  height: 2px;
+  background: var(--mm-pebble);
+}
+
+.mm-timeline__segment {
+  position: relative;
+  height: 92px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.mm-timeline__months {
+  position: absolute;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 15px;
+  color: #6b645bcc;
+}
+
+.mm-timeline__months span {
+  position: relative;
+  text-align: center;
+}
+
+.mm-timeline__months span::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 24px;
+  width: 1px;
+  height: 12px;
+  background: #1f1c194d;
+}
+
+.mm-timeline__months span:first-child::after {
+  top: 21px;
+  height: 18px;
+}
+
+.mm-timeline__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 29px;
+  height: 2px;
+  border-radius: 3px;
+  background: #1f3b3359;
+  transition: background 0.3s ease, height 0.3s ease, top 0.3s ease;
+}
+
+.mm-timeline__name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 61px;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  color: #1f1c1999;
+  transition: color 0.3s ease;
+}
+
+.mm-timeline__segment.is-active .mm-timeline__bar {
+  top: 27px;
+  height: 6px;
+  background: var(--mm-rust);
+}
+
+.mm-timeline__segment.is-active .mm-timeline__name {
+  font-size: 16px;
+  color: var(--mm-rust);
+}
+
+.mm-timeline__segment:hover .mm-timeline__name {
+  color: var(--mm-rust);
+}
+
+.mm-timeline__handle {
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--handle) - 13px);
+  top: 17px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+  transition: left 0.35s ease;
+}
+
+.mm-timeline__track.is-dragging .mm-timeline__handle {
+  cursor: grabbing;
+  transition: none;
+}
+
+.mm-timeline__handle img {
+  position: absolute;
+  left: -10px;
+  top: -6px;
+  width: 54px;
+  height: 54px;
+  max-width: none;
+  transform: scale(0.765);
+  transform-origin: 27px 23px;
+  pointer-events: none;
+}
+
+@media (min-width: 900px) {
+  .mm-seasons {
+    padding-block: 60px 80px;
+  }
+
+  .mm-season {
+    grid-template-columns: minmax(0, 860fr) minmax(0, 392fr);
+    grid-template-areas: "photos text" "timeline timeline";
+    column-gap: clamp(32px, 4.17vw, 60px);
+    row-gap: 24px;
+    margin-top: 84px;
+  }
+
+  .mm-season__photos {
+    padding-bottom: 10.1%;
+  }
+
+  .mm-season__main {
+    width: 88.37%;
+    aspect-ratio: 760 / 600;
+  }
+
+  .mm-season__overlay {
+    left: 32px;
+    bottom: 32px;
+  }
+
+  .mm-season__small {
+    left: 72.09%;
+    margin-top: calc(88.37% * 400 / 760);
+    width: 27.9%;
+  }
+
+  .mm-season__small img {
+    aspect-ratio: 240 / 260;
+  }
+
+  .mm-season__small figcaption {
+    margin-top: 12px;
+  }
+
+  .mm-season__text {
+    gap: 20px;
+    padding-top: 50px;
+  }
+
+  .mm-timeline {
+    gap: 25px;
+  }
+
+  .mm-timeline__hint {
+    letter-spacing: 0.2em;
+  }
+
+  .mm-timeline__months {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+  }
+
+  .mm-timeline__track {
+    column-gap: 8px;
+    padding-inline: 4px;
+  }
+
+  .mm-timeline__segment {
+    height: 92px;
+  }
+
+  .mm-timeline__name,
+  .mm-timeline__segment.is-active .mm-timeline__name {
+    font-size: 18px;
+  }
+
+  .mm-timeline__handle {
+    left: calc(var(--handle) - 17px);
+    top: 13px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .mm-timeline__handle img {
+    transform: none;
+  }
+}
+
+@keyframes mm-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 13 Izleti: statična karta s markerima i popupima */
+.mm-trips {
+  background: var(--mm-paper);
+  padding-block: 104px 40px;
+}
+
+.mm-trips .mm-wrap {
+  position: relative;
+}
+
+.mm-trips__plane {
+  position: absolute;
+  right: 0;
+  top: -92px;
+  width: 88px;
+  height: 88px;
+  pointer-events: none;
+}
+
+.mm-trips__head {
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+  max-width: 1025px;
+}
+
+.mm-map {
+  position: relative;
+  margin-top: 32px;
+}
+
+.mm-map__view {
+  position: relative;
+  aspect-ratio: 350 / 320;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--mm-bone);
+}
+
+.mm-map__base {
+  position: absolute;
+  left: -41.14%;
+  top: -19.69%;
+  width: 184.29%;
+  aspect-ratio: 1536 / 1024;
+}
+
+.mm-map__base > img {
+  width: 100%;
+  height: 100%;
+}
+
+.mm-map__pin {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 30px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  transform: translate(-50%, -100%);
+}
+
+button.mm-map__pin {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+button.mm-map__pin:hover {
+  transform: translate(-50%, -100%) translateY(-3px);
+}
+
+.mm-map__pin::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 9px;
+  top: 33px;
+  width: 30px;
+  height: 12px;
+  background: url("../../assets/svg/marker-shadow.svg") no-repeat center / contain;
+}
+
+.mm-map__pin img {
+  position: relative;
+  width: 30px;
+  height: 40px;
+}
+
+.mm-map__marker--active,
+.mm-map__pin.is-active .mm-map__marker:not(.mm-map__marker--active) {
+  display: none;
+}
+
+.mm-map__pin.is-active .mm-map__marker--active {
+  display: block;
+}
+
+.mm-map__home-label {
+  position: absolute;
+  left: 31px;
+  top: 6px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: var(--mm-rust);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.mm-map__credit {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 2px 5px;
+  background: #ffffffcc;
+  color: #333;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.mm-map__credit a {
+  color: inherit;
+}
+
+.mm-map__popup {
+  position: relative;
+  z-index: 5;
+  margin-top: 16px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--mm-cream);
+  box-shadow: 0 12px 30px #1f1a0f47;
+  animation: mm-fade 0.25s ease-out;
+}
+
+.mm-map__popup > img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.mm-map__popup-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 20px 18px;
+}
+
+.mm-map__popup-title {
+  font-family: var(--mm-serif);
+  font-weight: 400;
+  font-size: clamp(22px, 19.03px + 0.762vw, 30px);
+  line-height: 1.467;
+  font-variation-settings: "SOFT" 0, "WONK" 1;
+}
+
+.mm-map__popup-desc {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #4a443c;
+}
+
+.mm-map__popup-credit {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--mm-stone);
+}
+
+.mm-map__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  padding: 0 0 2px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--mm-cream);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@media (min-width: 900px) {
+  .mm-trips {
+    padding-block: 64px;
+  }
+
+  .mm-trips__plane {
+    right: 6px;
+    top: 108px;
+    width: clamp(140px, 16.67vw, 240px);
+    height: auto;
+  }
+
+  .mm-trips__head {
+    max-width: min(1025px, 78%);
+  }
+
+  .mm-map {
+    margin-top: 56px;
+  }
+
+  .mm-map__view {
+    aspect-ratio: 1312 / 760;
+  }
+
+  .mm-map__base {
+    left: -7.85%;
+    top: -22.37%;
+    width: 117.07%;
+  }
+
+  .mm-map__popup {
+    position: absolute;
+    width: 300px;
+    margin-top: 0;
+  }
+}
+
+.mm-map__popup .mm-label {
+  letter-spacing: 0.15em;
+}

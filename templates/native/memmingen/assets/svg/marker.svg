@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="30" height="40" viewBox="0 0 30 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="marker &#226;&#128;&#147; Dvorac Neuschwanstein" clip-path="url(#clip0_0_125)">
+<path id="Vector" d="M15 1C7.3 1 1 7.3 1 15C1 25.5 15 39 15 39C15 39 29 25.5 29 15C29 7.3 22.7 1 15 1Z" fill="#1F3B33" stroke-width="2.5" stroke="#FAF6EE"/>
+<path id="Vector_2" d="M15 20.5C18.0376 20.5 20.5 18.0376 20.5 15C20.5 11.9624 18.0376 9.5 15 9.5C11.9624 9.5 9.5 11.9624 9.5 15C9.5 18.0376 11.9624 20.5 15 20.5Z" fill="#FAF6EE"/>
+</g>
+<defs>
+<clipPath id="clip0_0_125">
+<rect width="30" height="40" fill="white"/>
+</clipPath>
+</defs>
+</svg>

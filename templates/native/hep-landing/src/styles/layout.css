@@ -1,0 +1,349 @@
+/* Raspored: hero s interaktivnim točkama, članci, video i podnožje. Prijelom na 850 px. */
+.hep-landing {
+  /* Hero */
+  header {
+    position: relative;
+    overflow: hidden;
+    background: var(--sky);
+  }
+  .top {
+    position: absolute;
+    z-index: 2;
+    left: 6%;
+    top: 2.6vw;
+  }
+  .top h1 {
+    font-size: 4.65vw;
+    line-height: 0.99;
+    white-space: nowrap;
+    letter-spacing: -0.04em;
+    margin: 1.75vw 0 0.95vw;
+  }
+  .top p {
+    font-size: 1.48vw;
+    margin: 0;
+    max-width: 35vw;
+    font-weight: 600;
+    line-height: 1.28;
+  }
+  .land {
+    position: relative;
+    aspect-ratio: 1.75;
+  }
+  .land > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    object-position: center top;
+  }
+  .land::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      linear-gradient(#fff9, transparent 28%),
+      radial-gradient(ellipse 52% 43% at 20% 12%, #effaffdb, transparent);
+    pointer-events: none;
+  }
+  .caption {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    color: white;
+    padding: 6vw 6% 2.4vw;
+    background: linear-gradient(transparent, #051a33cb);
+    pointer-events: none;
+  }
+  .caption p {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  /* Interaktivne točke */
+  .spot {
+    position: absolute;
+    z-index: 3;
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    background: white;
+    border-radius: 32px;
+    padding: 5px 16px 5px 5px;
+    box-shadow: 0 3px 14px #052d5b30;
+    font-weight: 600;
+    font-size: clamp(15px, 1.15vw, 21px);
+    white-space: nowrap;
+    transition: background var(--duration-fast), color var(--duration-fast);
+  }
+  .spot::before {
+    content: "+";
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: white;
+    font: 22px Arial;
+  }
+  .spot:hover {
+    background: var(--navy);
+    color: white;
+  }
+  .spot-wind {
+    left: 71%;
+    top: 21%;
+  }
+  .spot-solar {
+    left: 13%;
+    top: 69%;
+  }
+  .spot-grid {
+    right: 5%;
+    top: 66%;
+  }
+  .spot-park {
+    left: 50%;
+    top: 56%;
+    transform: translate(-50%, -50%);
+    border-radius: 16px;
+    background: var(--navy-park);
+    color: white;
+    line-height: 1.18;
+    padding: 9px 16px 9px 9px;
+    text-align: left;
+  }
+  .spot-park small {
+    display: block;
+    font-weight: 400;
+    font-size: 14px;
+    margin-top: 3px;
+  }
+  .spot-park::before {
+    background: white;
+    color: #064fc0;
+  }
+  .spot-park:hover {
+    background: var(--blue-park-hover);
+  }
+
+  /* Sadržaj */
+  main,
+  footer {
+    width: min(88%, 1300px);
+    margin: auto;
+  }
+  .stories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.3vw;
+  }
+  .story {
+    display: block;
+  }
+  .story:hover img {
+    scale: 1.05;
+  }
+  .story p {
+    margin: 0 0 0.7em;
+  }
+  .story strong {
+    color: var(--blue-link);
+    font-size: 16px;
+  }
+
+  /* Video */
+  .film-title {
+    letter-spacing: normal;
+  }
+  .film-title span {
+    letter-spacing: 0.045em;
+  }
+  .film {
+    width: 100%;
+    aspect-ratio: 3.2;
+    position: relative;
+    overflow: hidden;
+    background: #083457;
+    display: block;
+  }
+  .film img,
+  video {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  /* YouTube player (vertikalni video) */
+  iframe {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    border: 0;
+    background: #00192e;
+  }
+  /* Uspravni kadar u širokom okviru: položaj drži ljude među panelima. */
+  .film .film-poster {
+    object-position: center 58%;
+  }
+  .film span {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    background: #00254e25;
+    color: white;
+  }
+  .film span::before {
+    content: "▶";
+    font: 26px Arial;
+    padding-left: 4px;
+    width: 70px;
+    height: 74px;
+    border-radius: 50%;
+    background: #002546b3;
+    display: grid;
+    place-items: center;
+    border: 2px solid white;
+  }
+  .inline {
+    display: none;
+  }
+  .preview {
+    aspect-ratio: 9 / 16;
+    height: auto;
+    display: grid;
+    align-content: center;
+    color: white;
+    padding: 10%;
+    background:
+      linear-gradient(#03193133, #041932d9),
+      var(--poster) center / cover;
+  }
+  .preview p {
+    font-size: 18px;
+  }
+  .preview button {
+    justify-self: start;
+    color: white;
+    border: 1px solid #fff9;
+    border-radius: 30px;
+    padding: 9px 16px;
+  }
+
+  footer {
+    margin-top: 60px;
+    border-top: 1px solid var(--rule);
+    padding: 32px 0 44px;
+  }
+  footer .logos {
+    justify-content: center;
+  }
+
+  @media (min-width: 851px) {
+    .top {
+      left: 9%;
+      top: 2.1vw;
+    }
+    .top h1 {
+      font-size: 4.15vw;
+      line-height: 1.04;
+      margin: 1.35vw 0 0.85vw;
+    }
+    .top p {
+      font-size: 1.42vw;
+      max-width: 34vw;
+    }
+  }
+
+  @media (max-width: 850px) {
+    header {
+      background: linear-gradient(var(--sky-mobile-top), var(--sky-mobile) 220px);
+    }
+    .top {
+      position: relative;
+      left: 0;
+      padding: 24px 6% 12px;
+    }
+    .top h1 {
+      font-size: clamp(39px, 11vw, 62px);
+      white-space: normal;
+      max-width: 7em;
+      margin: 21px 0 12px;
+    }
+    .top p {
+      font-size: 18px;
+      max-width: 380px;
+    }
+    .land {
+      aspect-ratio: 1 / 1.14;
+      min-height: 440px;
+    }
+    .land > img {
+      object-position: 90% center;
+    }
+    .land::before {
+      background: linear-gradient(var(--sky-mobile), transparent 22%);
+    }
+    .caption {
+      display: block;
+      padding: 70px 6% 16px;
+      text-align: center;
+    }
+    .caption p {
+      font-size: 14px;
+      margin: 6px 0 0;
+    }
+    .spot {
+      font-size: 14px;
+      gap: 5px;
+      padding-right: 10px;
+    }
+    .spot-wind {
+      left: auto;
+      right: 5%;
+      top: 19%;
+    }
+    .spot-solar {
+      left: 4%;
+      top: 56%;
+    }
+    .spot-grid {
+      right: 4%;
+      top: 71%;
+    }
+    .spot-park {
+      top: 43%;
+      left: 47%;
+      padding-right: 16px;
+    }
+    .stories {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .film {
+      display: none;
+    }
+    .inline {
+      display: block;
+      max-width: 430px;
+      margin: auto;
+    }
+    .inline video {
+      aspect-ratio: 9 / 16;
+      background: none; /* tamna podloga se vidi kao crta na rubu zbog zaokruživanja piksela */
+      object-fit: contain;
+    }
+    footer {
+      margin-top: 32px;
+    }
+  }
+}
